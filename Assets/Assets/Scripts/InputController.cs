@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class InputController : MonoBehaviour
 {
     public static Vector3 CurrentMousePosition;
+    public static bool Click = false;
+    public static bool ClickDown = false;
     public static Vector3 PlayerToPointerDirection => CurrentMousePosition - LevelController.playerPosition;
 
     private Camera mainCamera;
@@ -13,10 +15,10 @@ public class InputController : MonoBehaviour
         mainCamera = Camera.main;
     }
 
-    // Update is called once per frame
     void Update()
     {
         CurrentMousePosition = MousePosition();
+        ProcessClickInput();
     }
 
     private Vector3 MousePosition()
@@ -31,5 +33,11 @@ public class InputController : MonoBehaviour
             return ray.GetPoint(dist);
         }
         return Vector3.zero;
+    }
+
+    private void ProcessClickInput()
+    {
+        ClickDown = Mouse.current.leftButton.wasPressedThisFrame;
+        Click = Mouse.current.leftButton.isPressed;
     }
 }

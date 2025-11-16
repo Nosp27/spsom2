@@ -27,6 +27,7 @@ public class ShipMovement : MonoBehaviour
     private Vector3 targetDirection;
     private float currentSpeed;
     private bool isMoving;
+    private float speedMultiplier = 1f;
 
     void Start()
     {
@@ -54,6 +55,16 @@ public class ShipMovement : MonoBehaviour
         ApplyVisualTilt();
     }
 
+    public void SetTarget(Vector3 target, float speedMultiplier=1)
+    {
+        if (inputControlled)
+        {
+            return;
+        }
+        targetDirection = target - transform.position;
+        this.speedMultiplier = Mathf.Clamp01(speedMultiplier);
+    }
+    
     private void UpdateTarget()
     {
         if (!inputControlled)
@@ -73,7 +84,7 @@ public class ShipMovement : MonoBehaviour
         }
         else
         {
-            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * speedMultiplier, acceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
             velocity = Vector3.Lerp(velocity, desiredVelocity, acceleration * Time.fixedDeltaTime);
 
@@ -103,7 +114,6 @@ public class ShipMovement : MonoBehaviour
     private void ApplyVisualTilt()
     {
         float turnIntensity = -angularVelocityValue;
-        print(rb.angularVelocity);
         float targetBankAngle = Mathf.Clamp(-turnIntensity * tiltAmount, -maxTiltAngle, maxTiltAngle);
 
         Quaternion targetTilt = Quaternion.Euler(0, 0, targetBankAngle);
@@ -112,7 +122,6 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateEngineParticles()
     {
-        // Control engine particles based on movement
         float engineIntensity = currentSpeed / maxSpeed;
 
         foreach (var particles in engineParticles)

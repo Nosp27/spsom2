@@ -1,51 +1,49 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class VisibilityController : MonoBehaviour
 {
-    public static VisibilityController C;
-
+    public bool playerControlled;
     public float range = 50;
     public float viewAllRange = 5;
     public float viewAngle = 90;
     public LayerMask obstacleMask;
-    private static GameObject player => LevelController.C.player;
-    public GameObject[] hidables;
-
-    void Start()
-    {
-        if (C)
-        {
-            throw new Exception("VisibilityController: standalone corrupted!");
-        }
-
-        C = this;
-    }
+    public List<Hideable> hidables = new();
 
     void Update()
     {
+        if (!playerControlled)
+        {
+            return;
+        }
+        
         foreach (var h in hidables)
         {
             EnsureHidable(h);
         }
     }
 
-    void EnsureHidable(GameObject hidable)
+    void EnsureHidable(Hideable hidable)
     {
-        if (CanSeePoint(hidable.transform.position))
+        if (!playerControlled || !hidable)
         {
-            hidable.SetActive(true);
+            return;
+        }
+        
+        if (CanSeePoint(transform.position, hidable.transform.position))
+        {
+            hidable.SetVisible(true);
         }
         else
         {
-            hidable.SetActive(false);
+            hidable.SetVisible(false);
         }
     }
 
-    bool CanSeePoint(Vector3 point)
+    public bool CanSeePoint(Vector3 source, Vector3 point)
     {
-        var playerPos = LevelController.playerPosition;
-        var distance = Vector3.Distance(point, playerPos);
+        var distance = Vector3.Distance(point, source);
         if (distance > range)
         {
             return false;
@@ -56,13 +54,13 @@ public class VisibilityController : MonoBehaviour
             return true;
         }
 
-        var dir = point - playerPos;
-        if (Vector3.Angle(InputController.PlayerToPointerDirection, dir) > viewAngle / 2)
+        var dir = point - source;
+        if (playerControlled && Vector3.Angle(InputController.PlayerToPointerDirection, dir) > viewAngle / 2)
         {
             return false;
         }
         
-        Ray ray = new Ray(playerPos, dir);
+        Ray ray = new Ray(source, dir);
         var inSight = !Physics.Raycast(ray, distance, obstacleMask);
         if (inSight)
         {

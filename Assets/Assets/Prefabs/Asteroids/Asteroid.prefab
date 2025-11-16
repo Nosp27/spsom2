@@ -99,6 +99,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8843545902716683865}
   - component: {fileID: 2449597237874406080}
+  - component: {fileID: -7197957503651078810}
   m_Layer: 0
   m_Name: Asteroid
   m_TagString: Untagged
@@ -150,6 +151,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!114 &-7197957503651078810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2541873665122226378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  initialHealth: 100
+  currentHealth: 100
 --- !u!1 &4066079329223916545
 GameObject:
   m_ObjectHideFlags: 0

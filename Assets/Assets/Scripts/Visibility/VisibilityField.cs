@@ -7,11 +7,11 @@ public class VisibilityField : MonoBehaviour
     public int rayCount = 30;
     public int edgeResolveIterations = 4;
     public float edgeDistanceThreshold = 0.5f;
-    
-    float viewRadius => VisibilityController.C.range;
-    LayerMask obstacleMask => VisibilityController.C.obstacleMask;
+    public VisibilityController controller;
+    float viewRadius => controller.range;
+    LayerMask obstacleMask => controller.obstacleMask;
 
-    float viewAngle => VisibilityController.C.viewAngle;
+    float viewAngle => controller.viewAngle;
     
     private Mesh mesh;
     private Vector3 origin;
@@ -26,6 +26,11 @@ public class VisibilityField : MonoBehaviour
 
     void LateUpdate()
     {
+        if (!controller)
+        {
+            return;
+        }
+        
         DrawFieldOfView();
     }
 

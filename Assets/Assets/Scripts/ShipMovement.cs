@@ -28,21 +28,9 @@ public class ShipMovement : MonoBehaviour
 
     void Update()
     {
-        // --- Acquire target position ---
         if (isPlayer)
         {
-            if (playerCamera == null)
-                playerCamera = Camera.main;
-
-            Vector3 mousePos = Mouse.current.position.value;
-            Ray ray = playerCamera.ScreenPointToRay(mousePos);
-            
-            Plane plane = new Plane(Vector3.up, new Vector3(0, transform.position.y, 0));
-
-            if (plane.Raycast(ray, out float dist))
-            {
-                targetPosition = ray.GetPoint(dist);
-            }
+            targetPosition = InputController.CurrentMousePosition;
         }
 
         MoveShip();

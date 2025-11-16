@@ -1,70 +1,142 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class ShipMovement : MonoBehaviour
 {
-    [Header("Movement")]
-    public float maxSpeed = 12f;
-    public float acceleration = 25f;
-    public float damping = 2f;
-    public float driftRetention = 0.95f;    // 0.90 = heavy drift, 0.99 = very slippery
+    public bool inputControlled = true;
+    
+    [Header("Movement Settings")] [SerializeField]
+    private float maxSpeed = 25f;
 
-    [Header("Rotation")]
-    public float rotationSpeed = 10f;
-    public bool rotateTowardsVelocity = true;
+    [SerializeField] private float acceleration = 8f;
+    [SerializeField] private float deceleration = 6f;
 
-    [Header("Player Control")]
-    public bool isPlayer = false;
-    public Camera playerCamera;
+    [Header("Rotation Settings")] [SerializeField]
+    private float rotationSpeed = 2.5f;
 
-    private Vector3 currentVelocity;
-    private Vector3 targetPosition;
+    [SerializeField] private float lateralDriftCompensation = 2f;
 
+    [Header("Visual Feedback")]
+    [SerializeField] private float tiltAmount = .5f;
+    [SerializeField] private float maxTiltAngle = 20f;
+    [SerializeField] private ParticleSystem[] engineParticles;
+    [SerializeField] private GameObject mesh;
 
-    public void SetTarget(Vector3 position)
+    private Rigidbody rb;
+    private Vector3 velocity;
+    private float angularVelocityValue;
+    private Vector3 targetDirection;
+    private float currentSpeed;
+    private bool isMoving;
+
+    void Start()
     {
-        targetPosition = position;
+        rb = GetComponent<Rigidbody>();
+        rb.linearDamping = 0f;
+        rb.angularDamping = 0.5f;
+
+        if (rb == null)
+        {
+            Debug.LogError("Rigidbody component required!");
+            return;
+        }
     }
 
     void Update()
     {
-        if (isPlayer)
-        {
-            targetPosition = InputController.CurrentMousePosition;
-        }
-
-        MoveShip();
-        RotateShip();
+        UpdateTarget();
+        UpdateEngineParticles();
     }
 
-    void MoveShip()
+    void FixedUpdate()
     {
-        var oldVecocity = currentVelocity;
-        // Direction towards target
-        Vector3 dir = (targetPosition - transform.position);
-        if (dir.sqrMagnitude > 0.01f)
-        {
-            // Accelerate toward target
-            Vector3 desiredVelocity = dir.normalized * maxSpeed;
-            currentVelocity = Vector3.Lerp(currentVelocity, desiredVelocity, acceleration * Time.deltaTime);
-        }
-
-        // Light space damping (keeps drifting feeling)
-        currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero, damping * Time.deltaTime);
-        currentVelocity = Vector3.Lerp(oldVecocity, currentVelocity, driftRetention);
-
-        transform.position += currentVelocity * Time.deltaTime;
+        HandleMovement();
+        HandleRotation();
+        ApplyVisualTilt();
     }
 
-    void RotateShip()
+    private void UpdateTarget()
     {
-        if (!rotateTowardsVelocity) return;
-
-        if (currentVelocity.sqrMagnitude > 0.01f)
+        if (!inputControlled)
         {
-            Quaternion targetRot = Quaternion.LookRotation(currentVelocity, Vector3.up);
-            transform.rotation =
-                Quaternion.Lerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
+            return;
+        }
+        targetDirection = InputController.PlayerToPointerDirection;
+    }
+
+    private void HandleMovement()
+    {
+        isMoving = targetDirection.magnitude >= 1;
+        if (!isMoving)
+        {
+            velocity = Vector3.Lerp(velocity, Vector3.zero, deceleration * Time.fixedDeltaTime);
+            currentSpeed = Mathf.Lerp(currentSpeed, 0f, deceleration * Time.fixedDeltaTime);
+        }
+        else
+        {
+            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+            Vector3 desiredVelocity = transform.forward * currentSpeed;
+            velocity = Vector3.Lerp(velocity, desiredVelocity, acceleration * Time.fixedDeltaTime);
+
+            Vector3 lateralVelocity = Vector3.ProjectOnPlane(velocity, transform.forward);
+            velocity -= lateralVelocity * (lateralDriftCompensation * Time.fixedDeltaTime);
+        }
+
+        rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
+    }
+
+    private void HandleRotation()
+    {
+        if (targetDirection.magnitude > 0.1f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(targetDirection, Vector3.up);
+            Quaternion newRotation = Quaternion.Slerp(rb.rotation, targetRotation,
+                rotationSpeed * Time.fixedDeltaTime);
+
+            var delta = rb.rotation * Quaternion.Inverse(newRotation);
+            delta.ToAngleAxis(out float angle, out Vector3 axis);
+            angularVelocityValue = Vector3.Dot(angle * axis, Vector3.up);
+
+            rb.MoveRotation(newRotation);
+        }
+    }
+
+    private void ApplyVisualTilt()
+    {
+        float turnIntensity = -angularVelocityValue;
+        print(rb.angularVelocity);
+        float targetBankAngle = Mathf.Clamp(-turnIntensity * tiltAmount, -maxTiltAngle, maxTiltAngle);
+
+        Quaternion targetTilt = Quaternion.Euler(0, 0, targetBankAngle);
+        mesh.transform.localRotation = targetTilt;
+    }
+
+    private void UpdateEngineParticles()
+    {
+        // Control engine particles based on movement
+        float engineIntensity = currentSpeed / maxSpeed;
+
+        foreach (var particles in engineParticles)
+        {
+            var emission = particles.emission;
+            emission.rateOverTime = Mathf.Lerp(10f, 100f, engineIntensity);
+
+            var main = particles.main;
+            main.startSpeed = Mathf.Lerp(1f, 5f, engineIntensity);
+        }
+    }
+
+    void OnDrawGizmos()
+    {
+        if (Application.isPlaying)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(transform.position, transform.position + velocity);
+
+            Gizmos.color = Color.green;
+            Gizmos.DrawLine(transform.position, transform.position + transform.forward * 3f);
+
+            Gizmos.color = Color.blue;
+            Gizmos.DrawLine(transform.position, transform.position + targetDirection);
         }
     }
 }

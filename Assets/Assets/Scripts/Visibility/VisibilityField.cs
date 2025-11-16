@@ -35,7 +35,6 @@ public class VisibilityField : MonoBehaviour
         viewPoints.Clear();
 
         float faceAngle = Quaternion.FromToRotation(Vector3.forward, InputController.PlayerToPointerDirection).eulerAngles.y;
-        print(faceAngle);
         float stepAngle = viewAngle / rayCount;
         float startAngle = faceAngle - viewAngle / 2f;
         

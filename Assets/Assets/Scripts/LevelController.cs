@@ -1,26 +1,19 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class LevelController : MonoBehaviour
 {
-    public static LevelController C;
-    public static Vector3 playerPosition => C.player.transform.position;
-    public GameObject player { get; private set; }
+    public static Vector3 playerPosition => player.transform.position;
+    public static GameObject player { get; private set; }
 
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform enemySpawnPoint;
     [SerializeField] private GameObject playerShipPrefab;
     [SerializeField] private GameObject enemyShipPrefab;
-
-    
     
     private void Awake()
     {
-        if (C)
-        {
-            throw new Exception("LevelController: standalone corrupted!");
-        }
-        C = this;
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("PlayerProjectile"));
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("NonPlayerProjectile"));
     }
@@ -36,6 +29,9 @@ public class LevelController : MonoBehaviour
         player = Instantiate(playerShipPrefab, spawnPoint.position, Quaternion.identity);
         FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
         player.name = $"(player) {player.name}";
+        
+        var cam = FindAnyObjectByType<CinemachineCamera>();
+        cam.Target.TrackingTarget = player.transform;
     }
     
     void SpawnEnemyShip()
@@ -55,5 +51,10 @@ public class LevelController : MonoBehaviour
         {
             Gizmos.DrawWireSphere(enemySpawnPoint.position, 3);
         }
+    }
+
+    public static void Gameover()
+    {
+        
     }
 }

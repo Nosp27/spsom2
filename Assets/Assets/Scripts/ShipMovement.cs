@@ -122,30 +122,38 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateEngineParticles()
     {
-        float engineIntensity = currentSpeed / maxSpeed;
+        float engineIntensity = Mathf.Clamp01(velocity.magnitude / maxSpeed);
+        engineIntensity *= engineIntensity;
 
         foreach (var particles in engineParticles)
         {
             var emission = particles.emission;
-            emission.rateOverTime = Mathf.Lerp(10f, 100f, engineIntensity);
-
+            emission.rateOverTime = Mathf.Lerp(8f, 25f, engineIntensity);
+            
             var main = particles.main;
-            main.startSpeed = Mathf.Lerp(1f, 5f, engineIntensity);
+            main.startSpeed = Mathf.Lerp(8f, 15f, engineIntensity);
+            main.startSizeMultiplier = Mathf.Lerp(.7f, 1f, engineIntensity);
+            main.startLifetime = Mathf.Lerp(0.2f, 0.4f, engineIntensity);
         }
     }
 
-    void OnDrawGizmos()
-    {
-        if (Application.isPlaying)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawLine(transform.position, transform.position + velocity);
-
-            Gizmos.color = Color.green;
-            Gizmos.DrawLine(transform.position, transform.position + transform.forward * 3f);
-
-            Gizmos.color = Color.blue;
-            Gizmos.DrawLine(transform.position, transform.position + targetDirection);
-        }
-    }
+//     void OnDrawGizmos()
+//     {
+//         if (Application.isPlaying)
+//         {
+//             Gizmos.color = Color.red;
+//             Gizmos.DrawLine(transform.position, transform.position + velocity);
+//
+//             Gizmos.color = Color.green;
+//             Gizmos.DrawLine(transform.position, transform.position + transform.forward * maxSpeed);
+//
+//             Gizmos.color = Color.blue;
+//             Gizmos.DrawLine(transform.position, transform.position + targetDirection);
+//             GUIStyle style = new GUIStyle();
+//             style.normal.textColor = Color.white;
+// #if UNITY_EDITOR
+//             UnityEditor.Handles.Label(transform.position + Vector3.up * 3f, $"v {velocity.magnitude/maxSpeed}", style);
+// #endif
+//         }
+//     }
 }

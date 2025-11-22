@@ -12,9 +12,9 @@ TagManager:
   - Water
   - UI
   - Dynamic
-  - 
-  - 
-  - 
+  - PlayerProjectile
+  - NonPlayerProjectile
+  - Enemy
   - 
   - 
   - 

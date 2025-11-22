@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class MeshRandomizer : MonoBehaviour
+{
+    [SerializeField] private Mesh[] meshes;
+    [SerializeField] private bool randomizeOnInit;
+    void Start()
+    {
+        if (randomizeOnInit)
+        {
+            Randomize();
+        }
+    }
+
+    public void Randomize()
+    {
+        var mf = GetComponent<MeshFilter>();
+        var col = GetComponent<MeshCollider>();
+        var newmesh = meshes[Random.Range(0, meshes.Length)];
+        mf.mesh = newmesh;
+        col.sharedMesh = newmesh;
+    }
+}

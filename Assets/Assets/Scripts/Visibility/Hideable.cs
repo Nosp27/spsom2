@@ -1,25 +1,100 @@
-using System;
 using UnityEngine;
 
 public class Hideable : MonoBehaviour
 {
-    private MeshRenderer[] renderers;
+    public bool isVisible { get; private set; }
+    public bool pinnable = true;
+    private float visibilityChangeSpeed = 5;
+    private Renderer[] renderers;
+    public bool controlColor = true;
+    private bool pinned;
+    private float unpinAt;
+    private bool isRendered => isVisible || (pinned && pinnable);
+
     void Start()
     {
-        LevelController.C.player.GetComponent<VisibilityController>().hidables.Add(this);
-        renderers = GetComponentsInChildren<MeshRenderer>();
+        VisibilityController.allHidables.Add(this);
+        renderers = GetComponentsInChildren<Renderer>();
     }
 
     private void OnDestroy()
     {
-        LevelController.C.player.GetComponent<VisibilityController>().hidables.Remove(this);
+        VisibilityController.allHidables.Remove(this);
     }
 
     public void SetVisible(bool visibility)
     {
-        foreach (var mr in renderers)
+        isVisible = visibility;
+        UpdateVisibility();
+    }
+
+    public void PinFor(float sec)
+    {
+        if (pinned)
+            return;
+
+        pinned = true;
+        UpdateVisibility();
+        unpinAt = Mathf.Max(Time.time + sec, unpinAt);
+    }
+
+    public void MaybeUnpinByTTL()
+    {
+        if (Time.time > unpinAt)
         {
-            mr.enabled = visibility;
+            pinned = false;
+            UpdateVisibility();
+        }
+    }
+
+    void Update()
+    {
+        SyncColor();
+        if (pinned)
+        {
+            MaybeUnpinByTTL();
+        }
+    }
+
+    private void UpdateVisibility()
+    {
+        if (controlColor)
+            return;
+        foreach (var r in renderers)
+        {
+            r.enabled = isRendered;
+        }
+    }
+
+    private void SyncColor()
+    {
+        if (!controlColor)
+        {
+            return;
+        }
+
+        foreach (var r in renderers)
+        {
+            var matColor = r.material.color;
+            if ((matColor.a == 1 && isRendered) || (matColor.a == 0 && !isRendered))
+            {
+                continue;
+            }
+
+            var newAlpha = matColor.a + (isRendered ? 1f : -1f) * visibilityChangeSpeed * Time.deltaTime;
+            newAlpha = Mathf.Clamp01(newAlpha);
+
+            if (newAlpha == 0)
+            {
+                r.enabled = false;
+            }
+            else
+            {
+                r.enabled = true;
+            }
+
+            matColor.a = newAlpha;
+            r.material.color = matColor;
         }
     }
 }

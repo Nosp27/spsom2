@@ -28,7 +28,7 @@ public class EnemyShipAI : MonoBehaviour
 
     // References
     private Vector3 initialPosition;
-    private Transform player => LevelController.C.player.transform;
+    private Transform player => LevelController.player.transform;
     private ShipMovement movement;
     private ShipWeaponLayout weapons;
     private Rigidbody rb;
@@ -319,32 +319,32 @@ public class EnemyShipAI : MonoBehaviour
     }
 
     // Debug visualization
-    void OnDrawGizmosSelected()
-    {
-        // Detection radius
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionRadius);
-
-        // Attack range
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-
-        // Current target
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(debugTarget, 1f);
-        Gizmos.DrawLine(transform.position, debugTarget);
-
-        // Last seen player position
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(lastKnownPlayerPosition, Mathf.Lerp(1, 3, Time.time - lastDetectionTime));
-        Gizmos.DrawLine(transform.position, lastKnownPlayerPosition);
-
-        // State indicator
-        string lines = string.Join('\n', debugLines) + "\n" + currentState;
-        GUIStyle style = new GUIStyle();
-        style.normal.textColor = Color.white;
-#if UNITY_EDITOR
-        UnityEditor.Handles.Label(transform.position + Vector3.up * 3f, lines, style);
-#endif
-    }
+//     void OnDrawGizmosSelected()
+//     {
+//         // Detection radius
+//         Gizmos.color = Color.yellow;
+//         Gizmos.DrawWireSphere(transform.position, detectionRadius);
+//
+//         // Attack range
+//         Gizmos.color = Color.red;
+//         Gizmos.DrawWireSphere(transform.position, attackRange);
+//
+//         // Current target
+//         Gizmos.color = Color.blue;
+//         Gizmos.DrawWireSphere(debugTarget, 1f);
+//         Gizmos.DrawLine(transform.position, debugTarget);
+//
+//         // Last seen player position
+//         Gizmos.color = Color.yellow;
+//         Gizmos.DrawWireSphere(lastKnownPlayerPosition, Mathf.Lerp(1, 3, Time.time - lastDetectionTime));
+//         Gizmos.DrawLine(transform.position, lastKnownPlayerPosition);
+//
+//         // State indicator
+//         string lines = string.Join('\n', debugLines) + "\n" + currentState;
+//         GUIStyle style = new GUIStyle();
+//         style.normal.textColor = Color.white;
+// #if UNITY_EDITOR
+//         UnityEditor.Handles.Label(transform.position + Vector3.up * 3f, lines, style);
+// #endif
+//     }
 }

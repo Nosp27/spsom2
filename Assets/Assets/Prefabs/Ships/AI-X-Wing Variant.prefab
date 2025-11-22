@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 62331436664846762, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -7196802604745430461, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
     - target: {fileID: 2656309835333567603, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -24,6 +28,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 3730899811414465031, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3730899811414465031, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3730899811414465031, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3730899811414465031, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
     - target: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Name
       value: AI-X-Wing Variant
@@ -35,6 +55,10 @@ PrefabInstance:
     - target: {fileID: 4937642842283410164, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325080652376303468, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5380577357650812740, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: playerControlled
@@ -48,13 +72,17 @@ PrefabInstance:
       propertyPath: projectilePrefab
       value: 
       objectReference: {fileID: 7791963033674491045, guid: cce004ecf63114fbeafdc18e8c9dfba1, type: 3}
+    - target: {fileID: 6570112970379177151, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.92
+      objectReference: {fileID: 0}
     - target: {fileID: 6617057845504966096, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6794196677953254279, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: maxSpeed
-      value: 8
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6794196677953254279, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: inputControlled
@@ -108,12 +136,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7964783851422545984, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964783851422545984, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964783851422545984, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8446199248114718814, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8446199248114718814, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8446199248114718814, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8877298238663229878, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Mass
       value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7486549237000886178, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
@@ -122,6 +175,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1411871414475669811}
+    - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 881501911924202118}
   m_SourcePrefab: {fileID: 100100000, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
 --- !u!1 &2000559219141346088 stripped
 GameObject:
@@ -154,7 +210,7 @@ MonoBehaviour:
   predictionTime: 1.5
   firingAngleThreshold: 15
   burstCooldown: 2
-  burstSize: 3
+  burstSize: 7
 --- !u!114 &-1411871414475669811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,3 +223,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae8f678c99eaf4a44a7ceeb22dda256d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hideable
+  pinnable: 1
+  controlColor: 1
+--- !u!136 &881501911924202118
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000559219141346088}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.7419854
+  m_Height: 5.5766444
+  m_Direction: 2
+  m_Center: {x: -0.15917218, y: 0, z: -2.2883222}

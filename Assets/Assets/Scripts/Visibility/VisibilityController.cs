@@ -9,7 +9,8 @@ public class VisibilityController : MonoBehaviour
     public float viewAllRange = 5;
     public float viewAngle = 90;
     public LayerMask obstacleMask;
-    public List<Hideable> hidables = new();
+    public LayerMask hideablesMask;
+    public static List<Hideable> allHidables = new();
 
     void Update()
     {
@@ -18,7 +19,7 @@ public class VisibilityController : MonoBehaviour
             return;
         }
         
-        foreach (var h in hidables)
+        foreach (var h in allHidables)
         {
             EnsureHidable(h);
         }
@@ -33,6 +34,7 @@ public class VisibilityController : MonoBehaviour
         
         if (CanSeePoint(transform.position, hidable.transform.position))
         {
+            hidable.PinFor(2);
             hidable.SetVisible(true);
         }
         else

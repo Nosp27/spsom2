@@ -6,6 +6,7 @@ public class InputController : MonoBehaviour
     public static Vector3 CurrentMousePosition;
     public static bool Click = false;
     public static bool ClickDown = false;
+    public static bool PauseMode = false;
     public static Vector3 PlayerToPointerDirection => CurrentMousePosition - LevelController.playerPosition;
 
     private Camera mainCamera;
@@ -19,6 +20,7 @@ public class InputController : MonoBehaviour
     {
         CurrentMousePosition = MousePosition();
         ProcessClickInput();
+        ProcessPauseInput();
     }
 
     private Vector3 MousePosition()
@@ -39,5 +41,13 @@ public class InputController : MonoBehaviour
     {
         ClickDown = Mouse.current.leftButton.wasPressedThisFrame;
         Click = Mouse.current.leftButton.isPressed;
+    }
+
+    private void ProcessPauseInput()
+    {
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            PauseMode = !PauseMode;
+        }
     }
 }

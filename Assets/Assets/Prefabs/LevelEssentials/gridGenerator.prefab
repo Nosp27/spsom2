@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6744378926387708472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5268300213107553728}
+  - component: {fileID: 1127958479113632268}
+  m_Layer: 0
+  m_Name: gridGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5268300213107553728
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6744378926387708472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -20, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1127958479113632268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6744378926387708472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ad6d789b3a4f444c910db2d855eccde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProceduralGrid
+  scale: 10
+  floor:
+    ResourcesPath: PM_PlaneBig1
+    boundsOverride: {x: 4, y: 0, z: 4}
+    array: 0
+    arraySize: {x: 0, y: 0, z: 0}
+    weight: 0
+  floorOffset: 0.06
+  gridEntries:
+  - ResourcesPath: PM_Box
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 1
+    arraySize: {x: 1, y: 0, z: 5}
+    weight: 0.3
+  - ResourcesPath: PM_Box
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 1
+    arraySize: {x: 2, y: 0, z: 8}
+    weight: 1
+  - ResourcesPath: PM_Box
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 1
+    arraySize: {x: 1, y: 0, z: 3}
+    weight: 0.6
+  - ResourcesPath: PM_Building1
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 0
+    arraySize: {x: 0, y: 0, z: 0}
+    weight: 0.05
+  - ResourcesPath: PM_Hemisphere
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 0
+    arraySize: {x: 0, y: 0, z: 0}
+    weight: 0.6
+  - ResourcesPath: PM_Pipe1
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 1
+    arraySize: {x: 1, y: 0, z: 6}
+    weight: 0.2
+  - ResourcesPath: PM_Pipe2
+    boundsOverride: {x: 0, y: 0, z: 0}
+    array: 1
+    arraySize: {x: 1, y: 0, z: 3}
+    weight: 0.2
+  - ResourcesPath: 
+    boundsOverride: {x: 5, y: 0, z: 5}
+    array: 0
+    arraySize: {x: 1, y: 0, z: 3}
+    weight: 0.2
+  - ResourcesPath: 
+    boundsOverride: {x: 3, y: 0, z: 2}
+    array: 0
+    arraySize: {x: 1, y: 0, z: 3}
+    weight: 1
+  - ResourcesPath: 
+    boundsOverride: {x: 20, y: 0, z: 2}
+    array: 0
+    arraySize: {x: 1, y: 0, z: 3}
+    weight: 1
+  mapSize: {x: 100, y: 0, z: 100}
+  maxTryNumer: 1000
+  tryNumer: 1003

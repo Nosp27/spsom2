@@ -14,6 +14,11 @@ public class MapBoundsControl : MonoBehaviour
 
     void Update()
     {
+        if (!LevelController.player)
+        {
+            return;
+        }
+        
         distanceFromMapCenter = mapCenters.Min(
             x => Vector3.Distance(LevelController.playerPosition, x.position)
         );

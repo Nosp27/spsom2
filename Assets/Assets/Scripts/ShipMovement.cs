@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 
 public class ShipMovement : MonoBehaviour
 {
     public bool inputControlled = true;
-    
+
     [Header("Movement Settings")] [SerializeField]
     private float maxSpeed = 25f;
 
@@ -15,25 +16,33 @@ public class ShipMovement : MonoBehaviour
 
     [SerializeField] private float lateralDriftCompensation = 2f;
 
-    [Header("Visual Feedback")]
-    [SerializeField] private float tiltAmount = .5f;
+    [Header("Visual Feedback")] [SerializeField]
+    private float tiltAmount = .5f;
+
     [SerializeField] private float maxTiltAngle = 20f;
     [SerializeField] private ParticleSystem[] engineParticles;
     [SerializeField] private GameObject mesh;
 
     private Rigidbody rb;
+    private float rbInitialDrag;
     private Vector3 velocity;
     private float angularVelocityValue;
     private Vector3 targetDirection;
     private float currentSpeed;
     private bool isMoving;
     private float speedMultiplier = 1f;
+    private bool enginesEnabled = true;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.linearDamping = 0f;
         rb.angularDamping = 0.5f;
+        
+        if (inputControlled)
+        {
+            InputController.OnShipEnginesToggle.AddListener(() => ToggleShipEngines(null));
+        }
 
         if (rb == null)
         {
@@ -55,23 +64,42 @@ public class ShipMovement : MonoBehaviour
         ApplyVisualTilt();
     }
 
-    public void SetTarget(Vector3 target, float speedMultiplier=1)
+    public void SetTarget(Vector3 target, float speedMultiplier = 1)
     {
         if (inputControlled)
         {
             return;
         }
+
         targetDirection = target - transform.position;
         this.speedMultiplier = Mathf.Clamp01(speedMultiplier);
     }
-    
+
     private void UpdateTarget()
     {
         if (!inputControlled)
         {
             return;
         }
+
         targetDirection = InputController.PlayerToPointerDirection;
+    }
+
+    public void ToggleShipEngines(bool? targetState)
+    {
+        enginesEnabled = targetState ?? !enginesEnabled;
+
+        foreach (var ps in engineParticles)
+        {
+            if (enginesEnabled)
+            {
+                ps.Play(true);
+            }
+            else
+            {
+                ps.Stop(true);
+            }
+        }
     }
 
     private void HandleMovement()
@@ -84,15 +112,20 @@ public class ShipMovement : MonoBehaviour
         }
         else
         {
-            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * speedMultiplier, acceleration * Time.fixedDeltaTime);
+            var dampedAcceleration =
+                Mathf.Lerp(acceleration, acceleration * 0.2f, Mathf.Clamp01(currentSpeed / maxSpeed));
+            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * speedMultiplier, dampedAcceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
-            velocity = Vector3.Lerp(velocity, desiredVelocity, acceleration * Time.fixedDeltaTime);
+            velocity = Vector3.Lerp(velocity, desiredVelocity, dampedAcceleration * Time.fixedDeltaTime);
 
             Vector3 lateralVelocity = Vector3.ProjectOnPlane(velocity, transform.forward);
             velocity -= lateralVelocity * (lateralDriftCompensation * Time.fixedDeltaTime);
         }
 
-        rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
+        if (enginesEnabled)
+        {
+            rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
+        }
     }
 
     private void HandleRotation()
@@ -129,7 +162,7 @@ public class ShipMovement : MonoBehaviour
         {
             var emission = particles.emission;
             emission.rateOverTime = Mathf.Lerp(8f, 25f, engineIntensity);
-            
+
             var main = particles.main;
             main.startSpeed = Mathf.Lerp(8f, 15f, engineIntensity);
             main.startSizeMultiplier = Mathf.Lerp(.7f, 1f, engineIntensity);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class InputController : MonoBehaviour
@@ -7,6 +8,7 @@ public class InputController : MonoBehaviour
     public static bool Click = false;
     public static bool ClickDown = false;
     public static bool PauseMode = false;
+    public static UnityEvent OnShipEnginesToggle = new UnityEvent();
     public static Vector3 PlayerToPointerDirection => CurrentMousePosition - LevelController.playerPosition;
 
     private Camera mainCamera;
@@ -21,6 +23,7 @@ public class InputController : MonoBehaviour
         CurrentMousePosition = MousePosition();
         ProcessClickInput();
         ProcessPauseInput();
+        ProcessShipEnginesMode();
     }
 
     private Vector3 MousePosition()
@@ -48,6 +51,14 @@ public class InputController : MonoBehaviour
         if (Keyboard.current.mKey.wasPressedThisFrame)
         {
             PauseMode = !PauseMode;
+        }
+    }
+    
+    private void ProcessShipEnginesMode()
+    {
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            OnShipEnginesToggle.Invoke();
         }
     }
 }

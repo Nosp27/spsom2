@@ -20,15 +20,16 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
-        SpawnPlayerShip();
-        SpawnEnemyShip();
+        // SpawnPlayerShip(true);
+        // SpawnEnemyShip();
     }
 
-    void SpawnPlayerShip()
+    public void SpawnPlayerShip(bool engines=false)
     {
         player = Instantiate(playerShipPrefab, spawnPoint.position, Quaternion.identity);
         FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
         player.name = $"(player) {player.name}";
+        player.GetComponent<ShipMovement>().ToggleShipEngines(engines);
         
         var cam = FindAnyObjectByType<CinemachineCamera>();
         cam.Target.TrackingTarget = player.transform;

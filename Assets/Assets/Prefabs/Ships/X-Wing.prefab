@@ -369,7 +369,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShipPhysicalMovement
   inputControlled: 1
   maxSpeed: 12
-  acceleration: 1
+  acceleration: 2
   deceleration: 6
   rotationSpeed: 2.5
   lateralDriftCompensation: 0.8

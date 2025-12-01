@@ -32,6 +32,7 @@ public class ShipMovement : MonoBehaviour
     private bool isMoving;
     private float speedMultiplier = 1f;
     private bool enginesEnabled = true;
+    public bool EnginesEnabled => enginesEnabled;
 
     void Start()
     {
@@ -112,8 +113,10 @@ public class ShipMovement : MonoBehaviour
         }
         else
         {
+            var lerpFactor = Mathf.Clamp01(rb.linearVelocity.magnitude / maxSpeed);
+            lerpFactor *= lerpFactor;
             var dampedAcceleration =
-                Mathf.Lerp(acceleration, acceleration * 0.2f, Mathf.Clamp01(currentSpeed / maxSpeed));
+                Mathf.Lerp(acceleration, acceleration * 0.2f, lerpFactor);
             currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * speedMultiplier, dampedAcceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
             velocity = Vector3.Lerp(velocity, desiredVelocity, dampedAcceleration * Time.fixedDeltaTime);

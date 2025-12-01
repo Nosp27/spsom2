@@ -187,7 +187,7 @@ MonoBehaviour:
   trail: {fileID: 0}
   impactEffect: {fileID: 0}
   glowLight: {fileID: 0}
-  damage: 30
+  damage: 3
   damageLayers:
     serializedVersion: 2
     m_Bits: 577

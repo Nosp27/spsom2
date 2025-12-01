@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Hideable : MonoBehaviour
@@ -75,7 +76,13 @@ public class Hideable : MonoBehaviour
 
         foreach (var r in renderers)
         {
+            if (!r.material.HasColor("_Color"))
+            {
+                continue;
+            }
+            
             var matColor = r.material.color;
+            
             if ((matColor.a == 1 && isRendered) || (matColor.a == 0 && !isRendered))
             {
                 continue;

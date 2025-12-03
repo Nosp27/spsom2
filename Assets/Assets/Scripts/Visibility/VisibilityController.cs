@@ -34,7 +34,7 @@ public class VisibilityController : MonoBehaviour
         
         if (CanSeePoint(transform.position, hidable.transform.position))
         {
-            hidable.PinFor(2);
+            hidable.Remember(2);
             hidable.SetVisible(true);
         }
         else

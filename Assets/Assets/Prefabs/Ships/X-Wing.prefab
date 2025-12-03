@@ -452,7 +452,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisibilityController
   playerControlled: 1
-  range: 50
+  range: 150
   viewAllRange: 15
   viewAngle: 90
   obstacleMask:

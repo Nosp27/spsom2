@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public class Waypoint : MonoBehaviour
+{
+    [SerializeField] private float minDistance = 12;
+    [SerializeField] private ParticleSystem idleEffect;
+    [SerializeField] private ParticleSystem dissapearEffect;
+    private bool alive = true;
+
+    private void Update()
+    {
+        if (!alive)
+            return;
+        
+        var player = LevelController.player;
+        var distance = GetDistance(player);
+
+        if (distance < minDistance)
+        {
+            DestroyWaypoint();
+        }
+    }
+
+    private void DestroyWaypoint()
+    {
+        alive = false;
+        idleEffect.Stop(true);
+        Destroy(idleEffect.gameObject, 0.2f);
+        dissapearEffect.Play(true);
+        Destroy(gameObject, dissapearEffect.main.duration);
+    }
+
+    private float GetDistance(GameObject player)
+    {
+        return Vector3.Distance(player.transform.position, transform.position);
+    }
+
+    public void FollowSwitchDirection()
+    {
+        
+    }
+    
+    
+}

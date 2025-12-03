@@ -8,9 +8,10 @@ public class Hideable : MonoBehaviour
     private float visibilityChangeSpeed = 5;
     private Renderer[] renderers;
     public bool controlColor = true;
+    private bool remembered;
+    private float forgetAt;
     private bool pinned;
-    private float unpinAt;
-    private bool isRendered => isVisible || (pinned && pinnable);
+    private bool isRendered => isVisible || ((remembered || pinned) && pinnable);
 
     void Start()
     {
@@ -29,21 +30,27 @@ public class Hideable : MonoBehaviour
         UpdateVisibility();
     }
 
-    public void PinFor(float sec)
+    public void SetPin(bool pinned)
     {
-        if (pinned)
-            return;
-
-        pinned = true;
+        this.pinned = pinned;
         UpdateVisibility();
-        unpinAt = Mathf.Max(Time.time + sec, unpinAt);
     }
 
-    public void MaybeUnpinByTTL()
+    public void Remember(float sec)
     {
-        if (Time.time > unpinAt)
+        if (remembered)
+            return;
+
+        remembered = true;
+        UpdateVisibility();
+        forgetAt = Mathf.Max(Time.time + sec, forgetAt);
+    }
+
+    public void MaybeHideByTTL()
+    {
+        if (Time.time > forgetAt)
         {
-            pinned = false;
+            remembered = false;
             UpdateVisibility();
         }
     }
@@ -51,9 +58,9 @@ public class Hideable : MonoBehaviour
     void Update()
     {
         SyncColor();
-        if (pinned)
+        if (remembered)
         {
-            MaybeUnpinByTTL();
+            MaybeHideByTTL();
         }
     }
 

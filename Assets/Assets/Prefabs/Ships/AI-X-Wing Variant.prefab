@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: -7196802604745430461, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+    - target: {fileID: 1302409202300589377, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_Intensity
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302409202300589377, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: m_BounceIntensity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2656309835333567603, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9

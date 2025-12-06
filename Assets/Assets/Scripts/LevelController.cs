@@ -56,6 +56,6 @@ public class LevelController : MonoBehaviour
 
     public static void Gameover()
     {
-        
+        print("Gameover");
     }
 }

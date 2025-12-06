@@ -42,6 +42,8 @@ public class ShipWeaponLayout : MonoBehaviour
     // Public events for UI
     public System.Action<float> OnHeatChanged;
     public System.Action<bool> OnOverheatChanged;
+
+    private InputAction attackAction;
     
     void Start()
     {
@@ -54,6 +56,11 @@ public class ShipWeaponLayout : MonoBehaviour
         // Set up audio source
         audioSource.spatialBlend = 0.8f;
         audioSource.volume = 0.7f;
+
+        if (inputControlled)
+        {
+            attackAction = InputSystem.actions.FindAction("Attack");
+        }
     }
 
     public void SetAimTarget(Vector3 aimTarget)
@@ -65,8 +72,11 @@ public class ShipWeaponLayout : MonoBehaviour
     {
         if (inputControlled)
         {
-            SetAimTarget(InputController.CurrentMousePosition);   
-            Fire();
+            SetAimTarget(CursorController.CurrentMousePosition);
+            if (attackAction.WasPerformedThisFrame() || (attackAction.inProgress && autoFire))
+            {
+                Fire();
+            }
         }
         
         UpdateHeat();
@@ -77,11 +87,6 @@ public class ShipWeaponLayout : MonoBehaviour
         if (isOverheated) return;
 
         if (Time.time < nextFireTime)
-        {
-            return;
-        }
-
-        if (inputControlled && !(autoFire ? InputController.Click : InputController.ClickDown))
         {
             return;
         }

@@ -57,7 +57,7 @@ public class VisibilityController : MonoBehaviour
         }
 
         var dir = point - source;
-        if (playerControlled && Vector3.Angle(InputController.PlayerToPointerDirection, dir) > viewAngle / 2)
+        if (playerControlled && Vector3.Angle(CursorController.PlayerToPointerDirection, dir) > viewAngle / 2)
         {
             return false;
         }

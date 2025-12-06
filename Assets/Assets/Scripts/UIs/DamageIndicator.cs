@@ -20,15 +20,6 @@ public class DamageIndicator : MonoBehaviour
         initialColor = textRef.color;
     }
 
-    private void Update()
-    {
-        // Debug
-        if (Keyboard.current.hKey.wasPressedThisFrame)
-        {
-            Indicate(Random.Range(3, 31));
-        }
-    }
-
     public void Indicate(int number)
     {
         StartCoroutine(Animate(number));

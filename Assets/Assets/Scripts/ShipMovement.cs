@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ShipMovement : MonoBehaviour
 {
@@ -34,16 +35,15 @@ public class ShipMovement : MonoBehaviour
     private bool enginesEnabled = true;
     public bool EnginesEnabled => enginesEnabled;
 
+    private InputAction toggleEngine;
+    
+
     void Start()
     {
+        toggleEngine = InputSystem.actions.FindAction("ToggleEngine");
         rb = GetComponent<Rigidbody>();
         rb.linearDamping = 0f;
         rb.angularDamping = 0.5f;
-        
-        if (inputControlled)
-        {
-            InputController.OnShipEnginesToggle.AddListener(() => ToggleShipEngines(null));
-        }
 
         if (rb == null)
         {
@@ -56,6 +56,10 @@ public class ShipMovement : MonoBehaviour
     {
         UpdateTarget();
         UpdateEngineParticles();
+        if (toggleEngine.WasPressedThisFrame())
+        {
+            ToggleShipEngines(null);
+        }
     }
 
     void FixedUpdate()
@@ -83,7 +87,7 @@ public class ShipMovement : MonoBehaviour
             return;
         }
 
-        targetDirection = InputController.PlayerToPointerDirection;
+        targetDirection = CursorController.PlayerToPointerDirection;
     }
 
     public void ToggleShipEngines(bool? targetState)

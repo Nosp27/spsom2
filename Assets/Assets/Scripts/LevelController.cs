@@ -1,6 +1,9 @@
 using System;
+using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class LevelController : MonoBehaviour
 {
@@ -56,6 +59,8 @@ public class LevelController : MonoBehaviour
 
     public static void Gameover()
     {
-        print("Gameover");
+        player.GetComponent<Damageable>().Die();
+        EffectsController.GameoverEffect();
+        UIController.ShowGameoverWindow();
     }
 }

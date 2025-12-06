@@ -14,7 +14,12 @@ public class MapBorder : MonoBehaviour
         if (!gameoverSent && other.transform.IsChildOf(LevelController.player.transform))
         {
             gameoverSent = true;
-            LevelController.Gameover();
+            Invoke("InvokeGameover", 0.3f);
         }
+    }
+
+    private void InvokeGameover()
+    {
+        LevelController.Gameover();
     }
 }

@@ -6,6 +6,8 @@ public class Damageable : MonoBehaviour
     private DamageIndicator indicator;
     public int initialHealth = 100;
     public int currentHealth = 100;
+    public GameObject deathEffectInstance;
+    public float deathEffectDuration = 0.3f;
 
     private void Start()
     {
@@ -29,6 +31,12 @@ public class Damageable : MonoBehaviour
 
     public void Die()
     {
+        if (deathEffectInstance)
+        {
+            deathEffectInstance.SetActive(true);
+            deathEffectInstance.transform.SetParent(null);
+            Destroy(deathEffectInstance, deathEffectDuration);
+        }
         Destroy(gameObject);
     }
 }

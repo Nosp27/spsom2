@@ -9,8 +9,10 @@ public class Waypoint : MonoBehaviour
 
     private void Update()
     {
-        if (!alive)
+        if (!alive || !LevelController.player)
+        {
             return;
+        }
         
         var player = LevelController.player;
         var distance = GetDistance(player);

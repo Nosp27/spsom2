@@ -1,20 +1,28 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(ColorChange))]
 public class Hideable : MonoBehaviour
 {
     public bool isVisible { get; private set; }
     public bool pinnable = true;
-    private float visibilityChangeSpeed = 5;
     private ColorChange colorChange;
     public bool controlColor = true;
     private bool remembered;
     private float forgetAt;
     private bool pinned;
+
+    private bool oldIsRendered;
     private bool isRendered => isVisible || ((remembered || pinned) && pinnable);
+
+    public UnityEvent onHide { get; private set; }
+    public UnityEvent onReveal { get; private set; }
 
     void Start()
     {
+        onHide = new UnityEvent();
+        onReveal = new UnityEvent();
+        
         VisibilityController.allHidables.Add(this);
         colorChange = GetComponent<ColorChange>();
     }
@@ -65,9 +73,28 @@ public class Hideable : MonoBehaviour
 
     private void UpdateVisibility()
     {
-        // colorChange.SetEnableRenderers(isRendered);
+        bool changed = oldIsRendered != isRendered;
+        oldIsRendered = isRendered;
+        
+        if (!changed)
+        {
+            return;
+        }
+        
+        if (!controlColor)
+        {
+            colorChange.SetEnableRenderers(isRendered);
+        }
+        
         var targetColor = isRendered ? new Color(1, 1, 1, 1) : new Color(1, 1, 1, 0);
-        print($"Tweak {targetColor}");
         colorChange.Tweak(targetColor);
+        if (isRendered)
+        {
+            onReveal.Invoke();
+        }
+        else
+        {
+            onHide.Invoke();
+        }
     }
 }

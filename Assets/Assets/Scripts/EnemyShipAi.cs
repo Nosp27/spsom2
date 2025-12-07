@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
 public class EnemyShipAI : MonoBehaviour
@@ -7,7 +6,6 @@ public class EnemyShipAI : MonoBehaviour
     [Header("AI Behavior")] [SerializeField]
     private AIState currentState = AIState.Patrolling;
 
-    [SerializeField] private float detectionRadius = 15f;
     [SerializeField] private float attackRange = 10f;
     [SerializeField] private float minEvadeDistance = 5f;
     [SerializeField] private LayerMask playerLayer;

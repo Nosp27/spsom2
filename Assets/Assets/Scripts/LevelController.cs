@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -14,6 +16,9 @@ public class LevelController : MonoBehaviour
     [SerializeField] private Transform enemySpawnPoint;
     [SerializeField] private GameObject playerShipPrefab;
     [SerializeField] private GameObject enemyShipPrefab;
+
+    private InputActionMap flightActionMap;
+    private InputActionMap uiActionMap;
     
     private void Awake()
     {
@@ -23,6 +28,11 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
+        flightActionMap = InputSystem.actions.FindActionMap("SpaceFlight");
+        uiActionMap = InputSystem.actions.FindActionMap("UI");
+
+        InputSystem.actions.FindAction("Pause").started += x => Pause();
+        InputSystem.actions.FindAction("Resume").started += x => Resume();
     }
 
     public void SpawnPlayerShip(bool engines=false)
@@ -53,6 +63,21 @@ public class LevelController : MonoBehaviour
         {
             Gizmos.DrawWireSphere(enemySpawnPoint.position, 3);
         }
+    }
+
+    public void Pause()
+    {
+        print("Pause");
+        DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 0f, 0.4f).SetUpdate(true);
+        flightActionMap.Disable();
+        uiActionMap.Enable();
+    }
+    
+    public void Resume()
+    {
+        DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 1f, 0.4f).SetUpdate(true);
+        flightActionMap.Enable();
+        uiActionMap.Disable();
     }
 
     public static void Gameover()

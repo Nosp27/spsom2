@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class LookAtCamera : MonoBehaviour
 {
-    [SerializeField] private bool lockUp = true;
     private Camera cam;
     void Start()
     {

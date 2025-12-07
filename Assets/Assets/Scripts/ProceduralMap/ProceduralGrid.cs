@@ -42,7 +42,6 @@ public class ProceduralGrid : MonoBehaviour
 {
     [SerializeField] private float scale = 1;
     [SerializeField] private GridEntry floor;
-    [SerializeField] private float floorOffset = 0.06f;
     [SerializeField] private GridEntry[] gridEntries;
     [SerializeField] private Vector3Int mapSize = new Vector3Int(30, 0, 30);
 

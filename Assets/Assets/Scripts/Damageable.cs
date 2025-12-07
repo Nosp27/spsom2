@@ -5,6 +5,7 @@ using UnityEngine;
 public class Damageable : MonoBehaviour
 {
     [SerializeField] private bool ColorFlick;
+    private ColorChange colorChange;
     private DamageIndicator indicator;
     public int initialHealth = 100;
     public int currentHealth = 100;
@@ -13,6 +14,7 @@ public class Damageable : MonoBehaviour
 
     private void Start()
     {
+        colorChange = GetComponent<ColorChange>();
         indicator = GetComponentInChildren<DamageIndicator>();
     }
 
@@ -22,6 +24,12 @@ public class Damageable : MonoBehaviour
         {
             indicator.Indicate(damage);
         }
+
+        if (colorChange)
+        {
+            colorChange.Flick(Color.red, 15f);
+        }
+        
         currentHealth -= damage;
 
         if (currentHealth <= 0)

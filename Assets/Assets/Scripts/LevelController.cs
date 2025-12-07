@@ -23,8 +23,6 @@ public class LevelController : MonoBehaviour
 
     void Start()
     {
-        // SpawnPlayerShip(true);
-        // SpawnEnemyShip();
     }
 
     public void SpawnPlayerShip(bool engines=false)

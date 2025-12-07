@@ -10018,6 +10018,7 @@ GameObject:
   - component: {fileID: 5409447244129187428}
   - component: {fileID: 5380577357650812740}
   - component: {fileID: 2674144901439908655}
+  - component: {fileID: 2149416246924639346}
   m_Layer: 3
   m_Name: X-Wing
   m_TagString: Untagged
@@ -10165,10 +10166,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 8383725804990379676}
   deathEffectDuration: 0.3
+--- !u!114 &2149416246924639346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013865597194918985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd22197880ec4cec8153e4680176c6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorChange
 --- !u!1 &4735391585216400782
 GameObject:
   m_ObjectHideFlags: 0
@@ -15166,7 +15180,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 296e66fe1208e4cbd9f7838c481da864, type: 2}
+  - {fileID: 2100000, guid: ef789e364dfd84519a95e301e5b814aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

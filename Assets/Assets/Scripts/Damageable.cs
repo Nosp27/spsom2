@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class Damageable : MonoBehaviour
 {
+    [SerializeField] private bool ColorFlick;
     private DamageIndicator indicator;
     public int initialHealth = 100;
     public int currentHealth = 100;

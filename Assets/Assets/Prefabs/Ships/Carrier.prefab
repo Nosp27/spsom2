@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5115732306359620339}
   - component: {fileID: 8944887638432569368}
+  - component: {fileID: 1432959547658541923}
   m_Layer: 6
   m_Name: Carrier
   m_TagString: Untagged
@@ -46,7 +47,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae8f678c99eaf4a44a7ceeb22dda256d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hideable
+  pinnable: 1
   controlColor: 1
+--- !u!114 &1432959547658541923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020915427322280870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd22197880ec4cec8153e4680176c6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorChange
 --- !u!1 &3609476961813990242
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,7 +127,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 296e66fe1208e4cbd9f7838c481da864, type: 2}
+  - {fileID: 2100000, guid: ef789e364dfd84519a95e301e5b814aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

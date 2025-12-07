@@ -1,12 +1,12 @@
-using System;
 using UnityEngine;
 
+[RequireComponent(typeof(ColorChange))]
 public class Hideable : MonoBehaviour
 {
     public bool isVisible { get; private set; }
     public bool pinnable = true;
     private float visibilityChangeSpeed = 5;
-    private Renderer[] renderers;
+    private ColorChange colorChange;
     public bool controlColor = true;
     private bool remembered;
     private float forgetAt;
@@ -16,7 +16,7 @@ public class Hideable : MonoBehaviour
     void Start()
     {
         VisibilityController.allHidables.Add(this);
-        renderers = GetComponentsInChildren<Renderer>();
+        colorChange = GetComponent<ColorChange>();
     }
 
     private void OnDestroy()
@@ -57,7 +57,6 @@ public class Hideable : MonoBehaviour
 
     void Update()
     {
-        SyncColor();
         if (remembered)
         {
             MaybeHideByTTL();
@@ -66,49 +65,9 @@ public class Hideable : MonoBehaviour
 
     private void UpdateVisibility()
     {
-        if (controlColor)
-            return;
-        foreach (var r in renderers)
-        {
-            r.enabled = isRendered;
-        }
-    }
-
-    private void SyncColor()
-    {
-        if (!controlColor)
-        {
-            return;
-        }
-
-        foreach (var r in renderers)
-        {
-            if (!r.material.HasColor("_Color"))
-            {
-                continue;
-            }
-            
-            var matColor = r.material.color;
-            
-            if ((matColor.a == 1 && isRendered) || (matColor.a == 0 && !isRendered))
-            {
-                continue;
-            }
-
-            var newAlpha = matColor.a + (isRendered ? 1f : -1f) * visibilityChangeSpeed * Time.deltaTime;
-            newAlpha = Mathf.Clamp01(newAlpha);
-
-            if (newAlpha == 0)
-            {
-                r.enabled = false;
-            }
-            else
-            {
-                r.enabled = true;
-            }
-
-            matColor.a = newAlpha;
-            r.material.color = matColor;
-        }
+        // colorChange.SetEnableRenderers(isRendered);
+        var targetColor = isRendered ? new Color(1, 1, 1, 1) : new Color(1, 1, 1, 0);
+        print($"Tweak {targetColor}");
+        colorChange.Tweak(targetColor);
     }
 }

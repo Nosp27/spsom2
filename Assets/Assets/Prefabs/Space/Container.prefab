@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2541873665122226378
+--- !u!1 &2638845517823857563
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,44 +8,41 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8843545902716683865}
-  - component: {fileID: 2449597237874406080}
-  - component: {fileID: -7197957503651078810}
-  - component: {fileID: 1936955529880910661}
-  - component: {fileID: 583599293514074188}
-  - component: {fileID: 4026232523235810773}
-  - component: {fileID: 5349739838955618013}
+  - component: {fileID: 8300810624797405749}
+  - component: {fileID: 5009192480100497210}
+  - component: {fileID: 5948607563320712958}
   m_Layer: 0
-  m_Name: Asteroid
+  m_Name: Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8843545902716683865
+--- !u!4 &8300810624797405749
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
+  m_GameObject: {fileID: 2638845517823857563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 9.44}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2459826171881398612}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &2449597237874406080
+--- !u!54 &5009192480100497210
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
+  m_GameObject: {fileID: 2638845517823857563}
   serializedVersion: 5
-  m_Mass: 6
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -60,31 +57,17 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 4
+  m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-7197957503651078810
-MonoBehaviour:
+--- !u!65 &5948607563320712958
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  initialHealth: 100
-  currentHealth: 100
---- !u!64 &1936955529880910661
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
+  m_GameObject: {fileID: 2638845517823857563}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -96,25 +79,58 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7445099610986950344, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
---- !u!33 &583599293514074188
+  serializedVersion: 3
+  m_Size: {x: 20.395891, y: 6.537503, z: 3.3868544}
+  m_Center: {x: 0.023226738, y: -0.031824827, z: -0.015912414}
+--- !u!1 &7651296822929581354
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2459826171881398612}
+  - component: {fileID: 8966175390268332049}
+  - component: {fileID: 46360256995134633}
+  - component: {fileID: 4345323795220679446}
+  m_Layer: 0
+  m_Name: container.big
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2459826171881398612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7651296822929581354}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8300810624797405749}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!33 &8966175390268332049
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
-  m_Mesh: {fileID: -7445099610986950344, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
---- !u!23 &4026232523235810773
+  m_GameObject: {fileID: 7651296822929581354}
+  m_Mesh: {fileID: 1880296207437822167, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+--- !u!23 &46360256995134633
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
+  m_GameObject: {fileID: 7651296822929581354}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -133,7 +149,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2618497695476011705, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+  - {fileID: 2100000, guid: 296e66fe1208e4cbd9f7838c481da864, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156,26 +172,21 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5349739838955618013
+--- !u!114 &4345323795220679446
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2541873665122226378}
+  m_GameObject: {fileID: 7651296822929581354}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9570a34e9f75b49268f8a77c73896568, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeshRandomizer
   meshes:
-  - {fileID: -7445099610986950344, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: -5030788701636802472, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: 3443865657785131036, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: 2658127968144722536, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: -8051756157542131552, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: 8055043320323906824, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: -5746681779822999491, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: 5030395982610537020, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
-  - {fileID: -269930206376655267, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+  - {fileID: 1880296207437822167, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+  - {fileID: -5562720332396486503, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+  - {fileID: -5117078384817017950, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+  - {fileID: -2905384200352751482, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
   randomizeOnInit: 1

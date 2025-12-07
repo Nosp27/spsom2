@@ -10019,6 +10019,7 @@ GameObject:
   - component: {fileID: 5380577357650812740}
   - component: {fileID: 2674144901439908655}
   - component: {fileID: 2149416246924639346}
+  - component: {fileID: -5568673537351171604}
   m_Layer: 3
   m_Name: X-Wing
   m_TagString: Untagged
@@ -10183,6 +10184,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dd22197880ec4cec8153e4680176c6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorChange
+--- !u!114 &-5568673537351171604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013865597194918985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d823d281ac54c36bc178a508a0881f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionPushout
+  pushback: 1000
+  faceThreshold: 0.5
 --- !u!1 &4735391585216400782
 GameObject:
   m_ObjectHideFlags: 0

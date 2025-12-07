@@ -18,6 +18,9 @@ public class MeshRandomizer : MonoBehaviour
         var col = GetComponent<MeshCollider>();
         var newmesh = meshes[Random.Range(0, meshes.Length)];
         mf.mesh = newmesh;
-        col.sharedMesh = newmesh;
+        if (col)
+        {
+            col.sharedMesh = newmesh;
+        }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
@@ -7,7 +8,12 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject GameoverWindow;
     [SerializeField] private GameObject DialogueWindow;
     [SerializeField] private TextTyping DialogueTyping;
-
+    
+    private void OnDestroy()
+    {
+        C = null;
+    }
+    
     private void Awake()
     {
         C = this;

@@ -1,17 +1,19 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class ProceduralAsteroids : MonoBehaviour
 {
     [SerializeField] private GameObject[] prefabList;
     [SerializeField] [Range(0, 100)] private float noiseScale = 1;
     [SerializeField] [Range(0, 100)] private float mapCellScale = 1;
-    [SerializeField][Range(0f,1f)] private float minBound = 0.2f;
-    [SerializeField][Range(0f,1f)] private float maxBound = 0.3f;
+    [SerializeField] [Range(0f, 1f)] private float minBound = 0.2f;
+    [SerializeField] [Range(0f, 1f)] private float maxBound = 0.3f;
     [SerializeField] private int mapISize = 30;
     [SerializeField] private int mapJSize = 30;
     private GameObject map;
-    
+
     private float old_minBound = 0.2f;
     private float old_maxBound = 0.3f;
     private int old_mapISize = 30;
@@ -31,13 +33,16 @@ public class ProceduralAsteroids : MonoBehaviour
         if (!Mathf.Approximately(minBound, old_minBound))
         {
             changed = true;
-        } else if (!Mathf.Approximately(maxBound, old_maxBound))
+        }
+        else if (!Mathf.Approximately(maxBound, old_maxBound))
         {
             changed = true;
-        } else if (mapISize != old_mapISize)
+        }
+        else if (mapISize != old_mapISize)
         {
             changed = true;
-        } else if (mapJSize != old_mapJSize)
+        }
+        else if (mapJSize != old_mapJSize)
         {
             changed = true;
         }
@@ -58,7 +63,7 @@ public class ProceduralAsteroids : MonoBehaviour
         old_mapCellScale = mapCellScale;
         return changed;
     }
-    
+
     private void Update()
     {
         if (TrackedChanges() || Keyboard.current.mKey.wasPressedThisFrame)
@@ -77,7 +82,7 @@ public class ProceduralAsteroids : MonoBehaviour
         {
             return;
         }
-        
+
         map = new GameObject("map");
         map.transform.parent = transform;
         map.transform.localPosition = Vector3.zero;
@@ -86,7 +91,7 @@ public class ProceduralAsteroids : MonoBehaviour
         {
             for (int j = 0; j < mapJSize; j++)
             {
-                var value = Mathf.PerlinNoise(i* noiseScale, j * noiseScale);
+                var value = Mathf.PerlinNoise(i * noiseScale, j * noiseScale);
                 if (value > minBound && value < maxBound)
                 {
                     GenerateNode(i, j);
@@ -101,7 +106,30 @@ public class ProceduralAsteroids : MonoBehaviour
         var prefab = prefabList[prefabIdx];
         GameObject go = Instantiate(prefab, map.transform);
         go.transform.localPosition = new Vector3(i * mapCellScale, 0, j * mapCellScale);
-        go.transform.rotation = Random.rotation; 
+        go.transform.rotation = Random.rotation;
         go.name = $"node_{i}_{j}";
     }
+
+    // private void OnDrawGizmosSelected()
+    // {
+    //     for (int i = 0; i < mapISize; i++)
+    //     {
+    //         for (int j = 0; j < mapJSize; j++)
+    //         {
+    //             var value = Mathf.PerlinNoise(i * noiseScale, j * noiseScale);
+    //             if (value > minBound && value < maxBound)
+    //             {
+    //                 Gizmos.color = Color.green;
+    //             }
+    //             else
+    //             {
+    //                 Gizmos.color = Color.red;
+    //             }
+    //
+    //             Gizmos.DrawWireSphere(
+    //                 new Vector3(i * mapCellScale, value * 10, j * mapCellScale), mapCellScale * 0.7f
+    //             );
+    //         }
+    //     }
+    // }
 }

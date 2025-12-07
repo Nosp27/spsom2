@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 62331436664846762, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -7196802604745430461, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
+      objectReference: {fileID: 2857980414050319876, guid: 2e642eeb5c2a94fa5af90d39d158e5fd, type: 3}
     - target: {fileID: 1302409202300589377, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Intensity
       value: 40
@@ -170,7 +170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8877298238663229878, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Mass
-      value: 15
+      value: 300
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -205,7 +205,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShipAI
   currentState: 0
-  detectionRadius: 20
   attackRange: 18
   minEvadeDistance: 5
   playerLayer:
@@ -253,6 +252,6 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 1.7419854
-  m_Height: 5.5766444
+  m_Height: 5.0612345
   m_Direction: 2
-  m_Center: {x: -0.15917218, y: 0, z: -2.2883222}
+  m_Center: {x: -0.15917218, y: 0, z: -0.9677386}

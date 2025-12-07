@@ -11,6 +11,11 @@ public class VisibilityController : MonoBehaviour
     public LayerMask obstacleMask;
     public LayerMask hideablesMask;
     public static List<Hideable> allHidables = new();
+    
+    private void OnDestroy()
+    {
+        allHidables = new();
+    }
 
     void Update()
     {

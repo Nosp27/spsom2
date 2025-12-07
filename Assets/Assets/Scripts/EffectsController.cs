@@ -5,6 +5,10 @@ using UnityEngine.Rendering;
 public class EffectsController : MonoBehaviour
 {
     private static EffectsController C;
+    private void OnDestroy()
+    {
+        C = null;
+    }
 
     private void Start()
     {

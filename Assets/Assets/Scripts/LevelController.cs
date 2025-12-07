@@ -11,6 +11,10 @@ public class LevelController : MonoBehaviour
 {
     public static Vector3 playerPosition => player.transform.position;
     public static GameObject player { get; private set; }
+    private void OnDestroy()
+    {
+        player = null;
+    }
 
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform enemySpawnPoint;

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
@@ -11,7 +12,14 @@ public class AimTargetController : MonoBehaviour
     private Vector3 rotationAxis = Vector3.up;
     private static Hideable attachedHidable;
     public static Transform HighlightedTarget { get; private set; }
-
+    
+    private void OnDestroy()
+    {
+        C = null;
+        attachedHidable = null;
+        HighlightedTarget = null;
+    }
+    
     private void Awake()
     {
         C = this;

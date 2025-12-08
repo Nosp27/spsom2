@@ -35,12 +35,17 @@ public class ShipMovement : MonoBehaviour
     private bool enginesEnabled = true;
     public bool EnginesEnabled => enginesEnabled;
 
-    private InputAction toggleEngine;
-    
+    private InputAction toggleEngineAction;
+    private InputAction brakeAction;
+
+    // Braking
+    private float speedMultiplierOverride;
+
 
     void Start()
     {
-        toggleEngine = InputSystem.actions.FindAction("ToggleEngine");
+        toggleEngineAction = InputSystem.actions.FindAction("ToggleEngine");
+        brakeAction = InputSystem.actions.FindAction("Brake");
         rb = GetComponent<Rigidbody>();
         rb.linearDamping = 0f;
         rb.angularDamping = 0.5f;
@@ -52,14 +57,40 @@ public class ShipMovement : MonoBehaviour
         }
     }
 
+    void MaybeApplyDrag()
+    {
+        if (!inputControlled)
+            return;
+
+        if (brakeAction.IsPressed())
+        {
+            speedMultiplierOverride = 0.2f;
+            if (!enginesEnabled)
+            {
+                rb.linearDamping = 2f;
+            }
+            else
+            {
+                rb.linearDamping = 0;
+            }
+        }
+        else
+        {
+            speedMultiplierOverride = 1f;
+            rb.linearDamping = 0;
+        }
+    }
+
     void Update()
     {
         UpdateTarget();
         UpdateEngineParticles();
-        if (inputControlled && toggleEngine.WasPressedThisFrame())
+        if (inputControlled && toggleEngineAction.WasPressedThisFrame())
         {
             ToggleShipEngines(null);
         }
+
+        MaybeApplyDrag();
     }
 
     void FixedUpdate()
@@ -121,7 +152,8 @@ public class ShipMovement : MonoBehaviour
             lerpFactor *= lerpFactor;
             var dampedAcceleration =
                 Mathf.Lerp(acceleration, acceleration * 0.2f, lerpFactor);
-            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * speedMultiplier, dampedAcceleration * Time.fixedDeltaTime);
+            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * (speedMultiplier * speedMultiplierOverride),
+                dampedAcceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
             velocity = Vector3.Lerp(velocity, desiredVelocity, dampedAcceleration * Time.fixedDeltaTime);
 

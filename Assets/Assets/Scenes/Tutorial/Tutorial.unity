@@ -243188,9 +243188,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: AI-X-Wing
       objectReference: {fileID: 0}
+    - target: {fileID: 2220115806152007309, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2302688962586254417, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4976756719592009296, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
       propertyPath: m_LocalPosition.x
@@ -243232,34 +243236,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7318643925832087565, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7412029869442334757, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7450432521725176069, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8232195966261898470, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
       propertyPath: maxSpeed
-      value: 0.2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8232195966261898470, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
-      propertyPath: m_Enabled
+      propertyPath: acceleration
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8232195966261898470, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
-      propertyPath: inputControlled
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2220115806152007309, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2000559219141346088, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1324560921}
     - targetCorrespondingSourceObject: {fileID: 2296126043839434045, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -914106,6 +914098,40 @@ Transform:
   - {fileID: 1655542934}
   m_Father: {fileID: 522342345}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1324560909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2000559219141346088, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
+  m_PrefabInstance: {fileID: 365061241}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1324560921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1324560909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -1678532591076404003, guid: e37bc8f5d507649bea529424e38ce95f, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 8287447028293697765
+  m_OriginalGraph: {fileID: -1678532591076404003, guid: e37bc8f5d507649bea529424e38ce95f, type: 2}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 8287447028293697765
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 1324560909}
 --- !u!1 &1324593744
 GameObject:
   m_ObjectHideFlags: 0

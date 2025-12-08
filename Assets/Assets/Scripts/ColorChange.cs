@@ -7,9 +7,14 @@ public class ColorChange : MonoBehaviour
     private bool flickInProgress;
 
 
-    void Start()
+    Renderer[] EnsureAllRenderers()
     {
-        allRenderers = GetComponentsInChildren<Renderer>();
+        if (allRenderers == null)
+        {
+            allRenderers = GetComponentsInChildren<Renderer>();
+        }
+
+        return allRenderers;
     }
 
     void Update()
@@ -20,7 +25,7 @@ public class ColorChange : MonoBehaviour
     
     public void Tweak(Color target, float speed = 1f)
     {
-        foreach (var r in allRenderers)
+        foreach (var r in EnsureAllRenderers())
         {
             if (!r.material.HasColor("_Color"))
             {

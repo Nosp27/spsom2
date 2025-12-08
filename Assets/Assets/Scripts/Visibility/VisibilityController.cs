@@ -80,9 +80,4 @@ public class VisibilityController : MonoBehaviour
 
         return inSight;
     }
-
-    bool FitsMask(GameObject obj, LayerMask mask)
-    {
-        return (mask.value & (1 << obj.layer)) != 0;
-    }
 }

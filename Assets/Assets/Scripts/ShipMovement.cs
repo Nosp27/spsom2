@@ -56,7 +56,7 @@ public class ShipMovement : MonoBehaviour
     {
         UpdateTarget();
         UpdateEngineParticles();
-        if (toggleEngine.WasPressedThisFrame())
+        if (inputControlled && toggleEngine.WasPressedThisFrame())
         {
             ToggleShipEngines(null);
         }

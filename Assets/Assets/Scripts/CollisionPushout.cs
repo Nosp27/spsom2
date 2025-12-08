@@ -14,16 +14,24 @@ public class CollisionPushout : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
+        if (U.FitsMask(
+                other.collider.gameObject,
+                LayerMask.GetMask("PlayerProjectile", "NonPlayerProjectile")))
+        {
+            return;
+        }
+
         var avgNormal =
             other.contacts.Select(x => x.normal).Aggregate((x, y) => x + y).normalized;
         var forwardProjection = Mathf.Abs(Vector3.Dot(transform.forward, avgNormal));
-        
+
         var sm = GetComponent<ShipMovement>();
         if (forwardProjection >= faceThreshold)
         {
             sm.ToggleShipEngines(false);
             rb.AddForce(avgNormal.normalized * pushback);
-        } else if (!sm.EnginesEnabled)
+        }
+        else if (!sm.EnginesEnabled)
         {
             rb.AddForce(avgNormal.normalized * pushback / 2f);
         }

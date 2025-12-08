@@ -25,6 +25,7 @@ public class Hideable : MonoBehaviour
         
         VisibilityController.allHidables.Add(this);
         colorChange = GetComponent<ColorChange>();
+        UpdateVisibility(true);
     }
 
     private void OnDestroy()
@@ -71,9 +72,9 @@ public class Hideable : MonoBehaviour
         }
     }
 
-    private void UpdateVisibility()
+    private void UpdateVisibility(bool force = false)
     {
-        bool changed = oldIsRendered != isRendered;
+        bool changed = force || (oldIsRendered != isRendered);
         oldIsRendered = isRendered;
         
         if (!changed)
@@ -84,10 +85,13 @@ public class Hideable : MonoBehaviour
         if (!controlColor)
         {
             colorChange.SetEnableRenderers(isRendered);
+        } else
+        {
+
+            var targetColor = isRendered ? new Color(1, 1, 1, 1) : new Color(1, 1, 1, 0);
+            colorChange.Tweak(targetColor);
         }
         
-        var targetColor = isRendered ? new Color(1, 1, 1, 1) : new Color(1, 1, 1, 0);
-        colorChange.Tweak(targetColor);
         if (isRendered)
         {
             onReveal.Invoke();

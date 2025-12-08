@@ -39,7 +39,7 @@ public class ShipMovement : MonoBehaviour
     private InputAction brakeAction;
 
     // Braking
-    private float speedMultiplierOverride;
+    private float speedMultiplierOverride = 1f;
 
 
     void Start()

@@ -1,11 +1,7 @@
-using System;
-using System.Collections;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 
 public class LevelController : MonoBehaviour
 {
@@ -15,11 +11,6 @@ public class LevelController : MonoBehaviour
     {
         player = null;
     }
-
-    [SerializeField] private Transform spawnPoint;
-    [SerializeField] private Transform enemySpawnPoint;
-    [SerializeField] private GameObject playerShipPrefab;
-    [SerializeField] private GameObject enemyShipPrefab;
 
     private InputActionMap flightActionMap;
     private InputActionMap uiActionMap;
@@ -35,13 +26,13 @@ public class LevelController : MonoBehaviour
         flightActionMap = InputSystem.actions.FindActionMap("SpaceFlight");
         uiActionMap = InputSystem.actions.FindActionMap("UI");
 
-        InputSystem.actions.FindAction("Pause").started += x => Pause();
-        InputSystem.actions.FindAction("Resume").started += x => Resume();
+        // InputSystem.actions.FindAction("Pause").started += x => Pause();
+        // InputSystem.actions.FindAction("Resume").started += x => Resume();
     }
 
-    public void SpawnPlayerShip(bool engines=false)
+    public void SpawnPlayerShip(GameObject prefab, Vector3 location, bool engines)
     {
-        player = Instantiate(playerShipPrefab, spawnPoint.position, Quaternion.identity);
+        player = Instantiate(prefab, location, Quaternion.identity);
         FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
         player.name = $"(player) {player.name}";
         player.GetComponent<ShipMovement>().ToggleShipEngines(engines);
@@ -50,38 +41,28 @@ public class LevelController : MonoBehaviour
         cam.Target.TrackingTarget = player.transform;
     }
     
-    void SpawnEnemyShip()
+    public void SpawnEnemyShip(GameObject prefab, Vector3 spawnLocation)
     {
-        var enemy = Instantiate(enemyShipPrefab, enemySpawnPoint.position, Quaternion.identity);
+        var enemy = Instantiate(prefab, spawnLocation, Quaternion.identity);
         enemy.name = $"(enemy) {enemy.name}";
     }
-
-    void OnDrawGizmos()
-    {
-        if (spawnPoint)
-        {
-            Gizmos.DrawWireSphere(spawnPoint.position, 3);
-        }
-        
-        if (enemySpawnPoint)
-        {
-            Gizmos.DrawWireSphere(enemySpawnPoint.position, 3);
-        }
-    }
-
-    public void Pause()
-    {
-        print("Pause");
-        DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 0f, 0.4f).SetUpdate(true);
-        flightActionMap.Disable();
-        uiActionMap.Enable();
-    }
     
-    public void Resume()
+    public void SetDialogueMode(bool mode)
     {
-        DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 1f, 0.4f).SetUpdate(true);
-        flightActionMap.Enable();
-        uiActionMap.Disable();
+        if (mode)
+        {
+            DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 0f, 0.4f).SetUpdate(true);
+            flightActionMap.Disable();
+            uiActionMap.Enable();
+            UIController.SetDialogueWindow(true);
+        }
+        else
+        {
+            DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 1f, 0.4f).SetUpdate(true);
+            flightActionMap.Enable();
+            uiActionMap.Disable();
+            UIController.SetDialogueWindow(false);
+        }
     }
 
     public static void Gameover()

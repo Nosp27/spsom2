@@ -19,7 +19,7 @@ public class ResolveDestination : Action
 
     protected override Status OnStart()
     {
-        if (LevelController.player == null)
+        if (!LevelController.player)
         {
             return Status.Failure;
         }

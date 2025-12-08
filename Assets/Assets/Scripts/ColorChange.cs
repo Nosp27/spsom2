@@ -43,7 +43,7 @@ public class ColorChange : MonoBehaviour
         }
         
         flickInProgress = true;
-        foreach (var r in allRenderers)
+        foreach (var r in EnsureAllRenderers())
         {
             if (!r.material.HasColor("_Color"))
             {

@@ -30,6 +30,6 @@ public class FlyTo : Action
         
         Self.Value.GetComponent<ShipMovement>().SetTarget(TargetPosition.Value);
 
-        return Status.Failure;
+        return Status.Running;
     }
 }

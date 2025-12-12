@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class MapBorder : MonoBehaviour
 {
@@ -11,6 +12,12 @@ public class MapBorder : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (!LevelController.player)
+        {
+            return;
+        }
+
+        SplineAnimate sa;
         if (!gameoverSent && other.transform.IsChildOf(LevelController.player.transform))
         {
             gameoverSent = true;

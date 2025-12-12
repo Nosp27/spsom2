@@ -10119,7 +10119,7 @@ MonoBehaviour:
   - {fileID: 2191763150842446992}
   - {fileID: 6765514777340279653}
   fireRate: 0.15
-  projectileSpeed: 40
+  projectileSpeed: 60
   projectileLifetime: 3
   aimable: 1
   fireSound: {fileID: 0}
@@ -10172,6 +10172,12 @@ MonoBehaviour:
   currentHealth: 100
   deathEffectInstance: {fileID: 8383725804990379676}
   deathEffectDuration: 0.3
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+  onKilled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2149416246924639346
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,6 +15,7 @@ public class FireOneShot : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<GameObject> TargetGameObject;
+    [SerializeReference] public BlackboardVariable<int> FireRange;
     
     protected override Status OnUpdate()
     {
@@ -26,7 +27,7 @@ public class FireOneShot : Action
 
         var target = TargetGameObject.Value;
 
-        if (Vector3.Distance(target.transform.position, Self.Value.transform.position) > 30)
+        if (Vector3.Distance(target.transform.position, Self.Value.transform.position) > FireRange)
         {
             return Status.Failure;
         }

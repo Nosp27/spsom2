@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -31,6 +32,11 @@ public class Hideable : MonoBehaviour
     private void OnDestroy()
     {
         VisibilityController.allHidables.Remove(this);
+    }
+
+    private void OnDisable()
+    {
+        SetVisible(true);
     }
 
     public void SetVisible(bool visibility)

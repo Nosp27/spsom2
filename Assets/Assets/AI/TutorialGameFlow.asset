@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: TutorialGameFlow Blackboard
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
-  VersionTimestamp: 639007910348407550
+  VersionTimestamp: 639011664555217410
   AssetID:
     m_Value0: 12111383434960535788
     m_Value1: 5141877640366700267
@@ -23,6 +23,7 @@ MonoBehaviour:
     - rid: 8287447029806793607
     - rid: 8287447029806793460
     - rid: 8287447029806793627
+    - rid: 8287447135964364962
   m_SharedBlackboardVariableGuids: []
   references:
     version: 2
@@ -67,6 +68,14 @@ MonoBehaviour:
           m_Value1: 1266223830403129559
         Name: PlayerShipPrefab
         m_Value: {fileID: 0}
+    - rid: 8287447135964364962
+      type: {class: 'BlackboardVariable`1[[DialogueData, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14892795046068803299
+          m_Value1: 10667673721008824709
+        Name: TutorialStart
+        m_Value: {fileID: 11400000, guid: bfb81606b9e5e4ffc9f41eeb7455f723, type: 2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84,11 +93,9 @@ MonoBehaviour:
   m_Nodes:
   - rid: 8287447029806793425
   - rid: 8287447029806793443
-  - rid: 8287447029806793490
   - rid: 8287447029806793504
   - rid: 8287447029806793578
-  - rid: 8287447135964364880
-  m_VersionTimestamp: 639011652258023830
+  m_VersionTimestamp: 639011667192149170
   m_SerializedVersion: 1
   m_DebugInfo: {fileID: 1439417700632762796}
   m_RuntimeGraph: {fileID: 6610245498233894754}
@@ -128,21 +135,6 @@ MonoBehaviour:
       Type:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      Tooltip: 
-    NamedChildren: []
-    IsPlaceholder: 0
-  - Name: Dialogue
-    Story: 
-    RuntimeTypeString: Dialogue, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-    RuntimeTypeID:
-      m_Value0: 5129851790323966877
-      m_Value1: 15694714796909332722
-    Variables:
-    - Name: Text
-      Type:
-        m_SerializableType: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
-          PublicKeyToken=b77a5c561934e089
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -311,63 +303,6 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
-    - rid: 8287447029806793490
-      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        Position: {x: 0.79905236, y: 135.23701}
-        ID:
-          m_Value0: 13926028824712925059
-          m_Value1: 18214699941929446218
-        Parents:
-        - rid: 8287447029806793504
-        PortModels:
-        - rid: 8287447029806793491
-        - rid: 8287447029806793492
-        NodeType:
-          m_SerializableType: Dialogue, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-        NodeTypeID:
-          m_Value0: 5129851790323966877
-          m_Value1: 15694714796909332722
-        m_FieldValues:
-        - rid: 8287447029806793493
-    - rid: 8287447029806793491
-      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        m_Name: InputPort
-        m_PortDataFlowType: 0
-        m_IsFloating: 0
-        m_NodeModel:
-          rid: 8287447029806793490
-        m_Connections: []
-    - rid: 8287447029806793492
-      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        m_Name: OutputPort
-        m_PortDataFlowType: 1
-        m_IsFloating: 0
-        m_NodeModel:
-          rid: 8287447029806793490
-        m_Connections: []
-    - rid: 8287447029806793493
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: Text
-        Type:
-          m_SerializableType: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
-            PublicKeyToken=b77a5c561934e089
-        LocalValue:
-          rid: 8287447029806793494
-        LinkedVariable:
-          rid: -2
-    - rid: 8287447029806793494
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Hello, pilot!
     - rid: 8287447029806793504
       type: {class: SequenceNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -382,8 +317,6 @@ MonoBehaviour:
         Nodes:
         - rid: 8287447029806793578
         - rid: 8287447029806793443
-        - rid: 8287447029806793490
-        - rid: 8287447135964364880
     - rid: 8287447029806793505
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -520,63 +453,6 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
-    - rid: 8287447135964364880
-      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        Position: {x: 2.8666425, y: 238.27483}
-        ID:
-          m_Value0: 12006413129091242568
-          m_Value1: 5833789304566528754
-        Parents:
-        - rid: 8287447029806793504
-        PortModels:
-        - rid: 8287447135964364881
-        - rid: 8287447135964364882
-        NodeType:
-          m_SerializableType: Dialogue, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-        NodeTypeID:
-          m_Value0: 5129851790323966877
-          m_Value1: 15694714796909332722
-        m_FieldValues:
-        - rid: 8287447135964364883
-    - rid: 8287447135964364881
-      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        m_Name: InputPort
-        m_PortDataFlowType: 0
-        m_IsFloating: 0
-        m_NodeModel:
-          rid: 8287447135964364880
-        m_Connections: []
-    - rid: 8287447135964364882
-      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        m_Name: OutputPort
-        m_PortDataFlowType: 1
-        m_IsFloating: 0
-        m_NodeModel:
-          rid: 8287447135964364880
-        m_Connections: []
-    - rid: 8287447135964364883
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: Text
-        Type:
-          m_SerializableType: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
-            PublicKeyToken=b77a5c561934e089
-        LocalValue:
-          rid: 8287447135964364884
-        LinkedVariable:
-          rid: -2
-    - rid: 8287447135964364884
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Paaam
 --- !u!114 &1439417700632762796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -622,14 +498,14 @@ MonoBehaviour:
           rid: 8287447029806793428
         BlackboardGroupReferences: []
         Root:
-          rid: 8287447135964364920
+          rid: 8287447135964365012
         m_ActiveNodes: []
         m_NodesToTick: []
         m_NodesToEnd:
           rid: 8287447029806793430
         m_EndedNodes:
           rid: 8287447029806793431
-        m_VersionTimestamp: 639011652258023830
+        m_VersionTimestamp: 639011667192149170
     - rid: 8287447029806793428
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -646,12 +522,13 @@ MonoBehaviour:
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 8287447029806793662
-        - rid: 8287447029806793663
-        - rid: 8287447029806793664
-        - rid: 8287447029806793665
-        - rid: 8287447029806793666
-    - rid: 8287447029806793662
+        - rid: 8287447135964364987
+        - rid: 8287447135964364988
+        - rid: 8287447135964364989
+        - rid: 8287447135964364990
+        - rid: 8287447135964364991
+        - rid: 8287447135964364992
+    - rid: 8287447135964364987
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -659,7 +536,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 8287447029806793663
+    - rid: 8287447135964364988
       type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -667,7 +544,7 @@ MonoBehaviour:
           m_Value1: 13947633288790769537
         Name: SpawnPoints
         m_Value: []
-    - rid: 8287447029806793664
+    - rid: 8287447135964364989
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -675,7 +552,7 @@ MonoBehaviour:
           m_Value1: 15773473339139427215
         Name: PlayerShipSpawnPoint
         m_Value: {fileID: 0}
-    - rid: 8287447029806793665
+    - rid: 8287447135964364990
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -683,7 +560,7 @@ MonoBehaviour:
           m_Value1: 15474935411636595166
         Name: EnemyShipPrefab
         m_Value: {fileID: 0}
-    - rid: 8287447029806793666
+    - rid: 8287447135964364991
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -691,7 +568,15 @@ MonoBehaviour:
           m_Value1: 1266223830403129559
         Name: PlayerShipPrefab
         m_Value: {fileID: 0}
-    - rid: 8287447135964364917
+    - rid: 8287447135964364992
+      type: {class: 'BlackboardVariable`1[[DialogueData, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14892795046068803299
+          m_Value1: 10667673721008824709
+        Name: TutorialStart
+        m_Value: {fileID: 11400000, guid: bfb81606b9e5e4ffc9f41eeb7455f723, type: 2}
+    - rid: 8287447135964365006
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -699,23 +584,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: 
         m_Value: 0
-    - rid: 8287447135964364918
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Hello, pilot!
-    - rid: 8287447135964364919
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Paaam
-    - rid: 8287447135964364920
+    - rid: 8287447135964365012
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -726,10 +595,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 8287447135964364921
+          rid: 8287447135964365013
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 8287447135964364921
+    - rid: 8287447135964365013
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -738,13 +607,11 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447135964364920
+          rid: 8287447135964365012
         m_Children:
-        - rid: 8287447135964364922
-        - rid: 8287447135964364923
-        - rid: 8287447135964364924
-        - rid: 8287447135964364925
-    - rid: 8287447135964364922
+        - rid: 8287447135964365014
+        - rid: 8287447135964365015
+    - rid: 8287447135964365014
       type: {class: SpawnPlayer, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -753,14 +620,14 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447135964364921
+          rid: 8287447135964365013
         EnginesOn:
-          rid: 8287447135964364917
+          rid: 8287447135964365006
         Location:
-          rid: 8287447029806793664
+          rid: 8287447135964364989
         ShipPrefab:
-          rid: 8287447029806793666
-    - rid: 8287447135964364923
+          rid: 8287447135964364991
+    - rid: 8287447135964365015
       type: {class: SpawnShips, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -769,35 +636,11 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447135964364921
+          rid: 8287447135964365013
         Locations:
-          rid: 8287447029806793663
+          rid: 8287447135964364988
         ShipPrefab:
-          rid: 8287447029806793665
-    - rid: 8287447135964364924
-      type: {class: Dialogue, ns: , asm: Assembly-CSharp}
-      data:
-        ID:
-          m_Value0: 13926028824712925059
-          m_Value1: 18214699941929446218
-        Graph:
-          rid: 8287447029806793427
-        m_Parent:
-          rid: 8287447135964364921
-        Text:
-          rid: 8287447135964364918
-    - rid: 8287447135964364925
-      type: {class: Dialogue, ns: , asm: Assembly-CSharp}
-      data:
-        ID:
-          m_Value0: 12006413129091242568
-          m_Value1: 5833789304566528754
-        Graph:
-          rid: 8287447029806793427
-        m_Parent:
-          rid: 8287447135964364921
-        Text:
-          rid: 8287447135964364919
+          rid: 8287447135964364990
 --- !u!114 &6809002853178472311
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -819,7 +662,8 @@ MonoBehaviour:
   - rid: 8287447029806793606
   - rid: 8287447029806793459
   - rid: 8287447029806793626
-  m_VersionTimestamp: 639007910348407550
+  - rid: 8287447135964364960
+  m_VersionTimestamp: 639011664555217410
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: -6806260073447079331}
@@ -876,3 +720,13 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 8287447135964364960
+      type: {class: 'TypedVariableModel`1[[DialogueData, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14892795046068803299
+          m_Value1: 10667673721008824709
+        Name: TutorialStart
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {fileID: 11400000, guid: bfb81606b9e5e4ffc9f41eeb7455f723, type: 2}

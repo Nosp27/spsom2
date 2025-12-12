@@ -984,7 +984,6 @@ GameObject:
   - component: {fileID: 149992479392879139}
   - component: {fileID: 8857806590092185353}
   - component: {fileID: 2212410001033262739}
-  - component: {fileID: 5592628333800243384}
   - component: {fileID: 6947554848592048532}
   m_Layer: 0
   m_Name: Level
@@ -1030,10 +1029,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4894aff56d984598a1699dd3c430bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelController
-  spawnPoint: {fileID: 6657198201422482893}
-  enemySpawnPoint: {fileID: 2744614559439204157}
-  playerShipPrefab: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
-  enemyShipPrefab: {fileID: 2000559219141346088, guid: c2b1ecdd528f54ee4a066a194909e343, type: 3}
 --- !u!114 &2212410001033262739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1046,18 +1041,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c032fe341d4a84803acdde6b7a0fae9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
---- !u!114 &5592628333800243384
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2444268283021165326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cf3249111ee54219b34be0a78aa7554, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TutorialNarrative
 --- !u!114 &6947554848592048532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1361,6 +1344,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
   GameoverWindow: {fileID: 771951630294657854}
+  DialogueWindow: {fileID: 0}
+  DialogueTyping: {fileID: 0}
 --- !u!223 &8355259797621473682
 Canvas:
   m_ObjectHideFlags: 0

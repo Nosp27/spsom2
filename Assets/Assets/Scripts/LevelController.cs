@@ -25,6 +25,7 @@ public class LevelController : MonoBehaviour
     {
         flightActionMap = InputSystem.actions.FindActionMap("SpaceFlight");
         uiActionMap = InputSystem.actions.FindActionMap("UI");
+        SetDialogueMode(false);
 
         // InputSystem.actions.FindAction("Pause").started += x => Pause();
         // InputSystem.actions.FindAction("Resume").started += x => Resume();

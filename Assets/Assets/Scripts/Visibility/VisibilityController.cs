@@ -32,7 +32,7 @@ public class VisibilityController : MonoBehaviour
 
     void EnsureHidable(Hideable hidable)
     {
-        if (!playerControlled || !hidable)
+        if (!playerControlled || !hidable || !hidable.enabled)
         {
             return;
         }

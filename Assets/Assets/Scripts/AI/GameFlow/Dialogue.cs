@@ -17,9 +17,11 @@ public class Dialogue : Action
 {
     [SerializeReference] public BlackboardVariable<String> Text;
     private InputAction clickAction;
+    private float startTime;
     
     protected override Status OnStart()
     {
+        startTime = Time.unscaledTime;
         clickAction = InputSystem.actions.FindAction("Click");
         var lc = GameObject.FindAnyObjectByType<LevelController>();
         lc.SetDialogueMode(true);
@@ -30,7 +32,7 @@ public class Dialogue : Action
 
     protected override Status OnUpdate()
     {
-        if (clickAction.WasPerformedThisFrame())
+        if (clickAction.WasPerformedThisFrame() && Time.unscaledTime - startTime > 1f)
         {
             return Status.Success;
         }
@@ -41,6 +43,9 @@ public class Dialogue : Action
     protected override void OnEnd()
     {
         var lc = GameObject.FindAnyObjectByType<LevelController>();
-        lc.SetDialogueMode(false);
+        if (lc)
+        {
+            lc.SetDialogueMode(false);
+        }
     }
 }

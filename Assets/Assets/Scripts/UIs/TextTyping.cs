@@ -55,7 +55,7 @@ public class TextTyping : MonoBehaviour
             } else
             {
                 var sleepTime = Mathf.Lerp(0, 0.06f, Random.value);
-                yield return new WaitForSeconds(sleepTime);
+                yield return new WaitForSecondsRealtime(sleepTime);
             }
         }
     }

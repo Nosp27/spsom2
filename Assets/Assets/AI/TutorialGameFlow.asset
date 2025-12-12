@@ -87,7 +87,8 @@ MonoBehaviour:
   - rid: 8287447029806793490
   - rid: 8287447029806793504
   - rid: 8287447029806793578
-  m_VersionTimestamp: 639007910452633080
+  - rid: 8287447135964364880
+  m_VersionTimestamp: 639011652258023830
   m_SerializedVersion: 1
   m_DebugInfo: {fileID: 1439417700632762796}
   m_RuntimeGraph: {fileID: 6610245498233894754}
@@ -313,7 +314,7 @@ MonoBehaviour:
     - rid: 8287447029806793490
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 1.6392205, y: 136.07718}
+        Position: {x: 0.79905236, y: 135.23701}
         ID:
           m_Value0: 13926028824712925059
           m_Value1: 18214699941929446218
@@ -382,6 +383,7 @@ MonoBehaviour:
         - rid: 8287447029806793578
         - rid: 8287447029806793443
         - rid: 8287447029806793490
+        - rid: 8287447135964364880
     - rid: 8287447029806793505
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -518,6 +520,63 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 8287447135964364880
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 2.8666425, y: 238.27483}
+        ID:
+          m_Value0: 12006413129091242568
+          m_Value1: 5833789304566528754
+        Parents:
+        - rid: 8287447029806793504
+        PortModels:
+        - rid: 8287447135964364881
+        - rid: 8287447135964364882
+        NodeType:
+          m_SerializableType: Dialogue, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+            PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 5129851790323966877
+          m_Value1: 15694714796909332722
+        m_FieldValues:
+        - rid: 8287447135964364883
+    - rid: 8287447135964364881
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 8287447135964364880
+        m_Connections: []
+    - rid: 8287447135964364882
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 8287447135964364880
+        m_Connections: []
+    - rid: 8287447135964364883
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Text
+        Type:
+          m_SerializableType: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 8287447135964364884
+        LinkedVariable:
+          rid: -2
+    - rid: 8287447135964364884
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: Paaam
 --- !u!114 &1439417700632762796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -563,14 +622,14 @@ MonoBehaviour:
           rid: 8287447029806793428
         BlackboardGroupReferences: []
         Root:
-          rid: 8287447029806793680
+          rid: 8287447135964364920
         m_ActiveNodes: []
         m_NodesToTick: []
         m_NodesToEnd:
           rid: 8287447029806793430
         m_EndedNodes:
           rid: 8287447029806793431
-        m_VersionTimestamp: 639007910452633080
+        m_VersionTimestamp: 639011652258023830
     - rid: 8287447029806793428
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -592,22 +651,6 @@ MonoBehaviour:
         - rid: 8287447029806793664
         - rid: 8287447029806793665
         - rid: 8287447029806793666
-    - rid: 8287447029806793594
-      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: Hello, pilot!
-    - rid: 8287447029806793603
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
     - rid: 8287447029806793662
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -648,7 +691,31 @@ MonoBehaviour:
           m_Value1: 1266223830403129559
         Name: PlayerShipPrefab
         m_Value: {fileID: 0}
-    - rid: 8287447029806793680
+    - rid: 8287447135964364917
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 8287447135964364918
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: Hello, pilot!
+    - rid: 8287447135964364919
+      type: {class: 'BlackboardVariable`1[[System.String, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: Paaam
+    - rid: 8287447135964364920
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -659,10 +726,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 8287447029806793681
+          rid: 8287447135964364921
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 8287447029806793681
+    - rid: 8287447135964364921
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -671,12 +738,13 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447029806793680
+          rid: 8287447135964364920
         m_Children:
-        - rid: 8287447029806793682
-        - rid: 8287447029806793683
-        - rid: 8287447029806793684
-    - rid: 8287447029806793682
+        - rid: 8287447135964364922
+        - rid: 8287447135964364923
+        - rid: 8287447135964364924
+        - rid: 8287447135964364925
+    - rid: 8287447135964364922
       type: {class: SpawnPlayer, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -685,14 +753,14 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447029806793681
+          rid: 8287447135964364921
         EnginesOn:
-          rid: 8287447029806793603
+          rid: 8287447135964364917
         Location:
           rid: 8287447029806793664
         ShipPrefab:
           rid: 8287447029806793666
-    - rid: 8287447029806793683
+    - rid: 8287447135964364923
       type: {class: SpawnShips, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -701,12 +769,12 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447029806793681
+          rid: 8287447135964364921
         Locations:
           rid: 8287447029806793663
         ShipPrefab:
           rid: 8287447029806793665
-    - rid: 8287447029806793684
+    - rid: 8287447135964364924
       type: {class: Dialogue, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -715,9 +783,21 @@ MonoBehaviour:
         Graph:
           rid: 8287447029806793427
         m_Parent:
-          rid: 8287447029806793681
+          rid: 8287447135964364921
         Text:
-          rid: 8287447029806793594
+          rid: 8287447135964364918
+    - rid: 8287447135964364925
+      type: {class: Dialogue, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 12006413129091242568
+          m_Value1: 5833789304566528754
+        Graph:
+          rid: 8287447029806793427
+        m_Parent:
+          rid: 8287447135964364921
+        Text:
+          rid: 8287447135964364919
 --- !u!114 &6809002853178472311
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -16,6 +16,9 @@ public class ResolveDestination : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Vector3> Destination;
     [SerializeReference] public BlackboardVariable<GameObject> TrackedTarget;
+    [SerializeReference] public BlackboardVariable<float> MinForwardProjection;
+    [SerializeReference] public BlackboardVariable<float> DistanceThreshold;
+    [SerializeReference] public BlackboardVariable<bool> ResolveAlways;
 
     protected override Status OnStart()
     {
@@ -26,9 +29,18 @@ public class ResolveDestination : Action
 
         var self = Self.Value.transform;
         Transform player = LevelController.player.transform;
+
+        if (ResolveAlways && ResolveAlways.Value)
+        {
+            TrackedTarget.Value = player.gameObject;
+            Destination.Value = player.position - player.forward * 10 - player.right * 4;            
+            return Status.Success;
+        }
+        
         var proj = Vector3.Dot((player.position - self.position).normalized, self.forward);
-        if (proj > 0.4f && Vector3.Distance(player.position, self.position) < 50f &&
-            CanSee(self.position, player.position))
+        var distance = Vector3.Distance(player.position, self.position);
+        var canSee = CanSee(self.position, player.position);
+        if (proj >= MinForwardProjection.Value && distance < DistanceThreshold.Value && canSee)
         {
             TrackedTarget.Value = player.gameObject;
             Destination.Value = player.position - player.forward * 10 - player.right * 4;

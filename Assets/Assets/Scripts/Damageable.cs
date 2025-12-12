@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Damageable : MonoBehaviour
 {
@@ -12,8 +13,14 @@ public class Damageable : MonoBehaviour
     public GameObject deathEffectInstance;
     public float deathEffectDuration = 0.3f;
 
+    public UnityEvent onHit;
+    public UnityEvent onKilled;
+
     private void Start()
     {
+        onHit = new UnityEvent();
+        onKilled = new UnityEvent();
+        
         colorChange = GetComponent<ColorChange>();
         indicator = GetComponentInChildren<DamageIndicator>();
     }
@@ -36,6 +43,11 @@ public class Damageable : MonoBehaviour
         {
             currentHealth = 0;
             Die();
+            onKilled.Invoke();
+        }
+        else
+        {
+            onHit.Invoke();   
         }
     }
 

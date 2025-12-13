@@ -72,4 +72,9 @@ public class LevelController : MonoBehaviour
         EffectsController.GameoverEffect();
         UIController.ShowGameoverWindow();
     }
+
+    public static void SuccessfulExtraction()
+    {
+        UIController.ShowSuccessfulExtractWindow();
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,6 +23,16 @@ public class VisibilityField : MonoBehaviour
         mesh = new Mesh();
         mesh.name = "FOV Mesh";
         GetComponent<MeshFilter>().mesh = mesh;
+    }
+
+    private void OnDisable()
+    {
+        GetComponent<MeshRenderer>().enabled = false;
+    }
+    
+    private void OnEnable()
+    {
+        GetComponent<MeshRenderer>().enabled = true;
     }
 
     void LateUpdate()

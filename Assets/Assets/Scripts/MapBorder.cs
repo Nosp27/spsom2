@@ -17,7 +17,6 @@ public class MapBorder : MonoBehaviour
             return;
         }
 
-        SplineAnimate sa;
         if (!gameoverSent && other.transform.IsChildOf(LevelController.player.transform))
         {
             gameoverSent = true;

@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Waypoint : MonoBehaviour
 {
@@ -6,6 +8,12 @@ public class Waypoint : MonoBehaviour
     [SerializeField] private ParticleSystem idleEffect;
     [SerializeField] private ParticleSystem dissapearEffect;
     private bool alive = true;
+    public UnityEvent onReach;
+
+    private void Awake()
+    {
+        onReach = new UnityEvent();
+    }
 
     private void Update()
     {
@@ -19,6 +27,7 @@ public class Waypoint : MonoBehaviour
 
         if (distance < minDistance)
         {
+            onReach.Invoke();
             DestroyWaypoint();
         }
     }
@@ -36,11 +45,4 @@ public class Waypoint : MonoBehaviour
     {
         return Vector3.Distance(player.transform.position, transform.position);
     }
-
-    public void FollowSwitchDirection()
-    {
-        
-    }
-    
-    
 }

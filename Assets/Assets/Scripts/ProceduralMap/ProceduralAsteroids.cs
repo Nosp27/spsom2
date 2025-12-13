@@ -1,4 +1,5 @@
 using System;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
@@ -6,13 +7,15 @@ using Random = UnityEngine.Random;
 public class ProceduralAsteroids : MonoBehaviour
 {
     [SerializeField] private GameObject[] prefabList;
-    [SerializeField] [Range(0, 100)] private float noiseScale = 1;
+    [SerializeField] [Range(0f, 100f)] private float noiseScaleSq = 1.3f;
     [SerializeField] [Range(0, 100)] private float mapCellScale = 1;
     [SerializeField] [Range(0f, 1f)] private float minBound = 0.2f;
     [SerializeField] [Range(0f, 1f)] private float maxBound = 0.3f;
     [SerializeField] private int mapISize = 30;
     [SerializeField] private int mapJSize = 30;
     private GameObject map;
+
+    private float noiseScale => Mathf.Sqrt(noiseScaleSq);
 
     private float old_minBound = 0.2f;
     private float old_maxBound = 0.3f;
@@ -72,10 +75,12 @@ public class ProceduralAsteroids : MonoBehaviour
         }
     }
 
+    
+    [ContextMenu("Generate")]
     public void GenerateMap()
     {
         if (map)
-            Destroy(map);
+            DestroyImmediate(map);
 
         if (mapISize == 0 || mapJSize == 0 || !Mathf.Approximately(maxBound, Mathf.Clamp01(maxBound)) ||
             !Mathf.Approximately(minBound, Mathf.Clamp01(minBound)))
@@ -92,6 +97,7 @@ public class ProceduralAsteroids : MonoBehaviour
             for (int j = 0; j < mapJSize; j++)
             {
                 var value = Mathf.PerlinNoise(i * noiseScale, j * noiseScale);
+                print($"{i*noiseScale}, {j*noiseScale}: {value}");
                 if (value > minBound && value < maxBound)
                 {
                     GenerateNode(i, j);

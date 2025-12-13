@@ -1,11 +1,11 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
 {
     private static UIController C;
     [SerializeField] private GameObject GameoverWindow;
+    [SerializeField] private GameObject SuccessfulExtractWindow;
+    [SerializeField] private GameObject FKey;
     [SerializeField] private GameObject DialogueWindow;
     [SerializeField] private TextTyping DialogueTyping;
     
@@ -32,5 +32,15 @@ public class UIController : MonoBehaviour
     public static void ShowGameoverWindow()
     {
         C.GameoverWindow.SetActive(true);
+    }
+    
+    public static void HighlightFKey(bool yes)
+    {
+        C.FKey.SetActive(yes);
+    }
+
+    public static void ShowSuccessfulExtractWindow()
+    {
+        C.SuccessfulExtractWindow.SetActive(true);
     }
 }

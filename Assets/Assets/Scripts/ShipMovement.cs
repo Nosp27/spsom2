@@ -57,6 +57,11 @@ public class ShipMovement : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        rb.linearVelocity = Vector3.zero;
+    }
+
     void MaybeApplyDrag()
     {
         if (!inputControlled)

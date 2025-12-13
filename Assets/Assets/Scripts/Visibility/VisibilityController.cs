@@ -14,7 +14,10 @@ public class VisibilityController : MonoBehaviour
     
     private void OnDestroy()
     {
-        allHidables = new();
+        if (playerControlled)
+        {
+            allHidables = new();
+        }
     }
 
     void Update()

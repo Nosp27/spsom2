@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using System.Collections;
 using Cysharp.Threading.Tasks;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
@@ -16,12 +15,6 @@ public class ShipWeaponLayout : MonoBehaviour
     [SerializeField] private float projectileSpeed = 40f;
     [SerializeField] private float projectileLifetime = 3f;
     [SerializeField] private bool aimable = false;
-    
-    [Header("Weapon Effects")]
-    [SerializeField] private AudioClip fireSound;
-    [SerializeField] private ParticleSystem muzzleFlashPrefab;
-    [SerializeField] private float screenShakeIntensity = 0.1f;
-    [SerializeField] private float screenShakeDuration = 0.05f;
     
     [Header("Weapon Heat")]
     [SerializeField] private float heatPerShot = 0.1f;
@@ -124,12 +117,6 @@ public class ShipWeaponLayout : MonoBehaviour
         }
         
         OnHeatChanged?.Invoke(currentHeat / overheatThreshold);
-        
-        if (fireSound != null)
-            audioSource.PlayOneShot(fireSound);
-            
-        // if (mainCamera != null)
-        //     StartCoroutine(ScreenShake());
     }
     
     private async UniTask StaggeredFire()
@@ -169,13 +156,6 @@ public class ShipWeaponLayout : MonoBehaviour
         if (spread != Vector3.zero)
         {
             projectile.transform.Rotate(spread);
-        }
-        
-        if (muzzleFlashPrefab != null)
-        {
-            ParticleSystem muzzleFlash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
-            muzzleFlash.transform.parent = firePoint;
-            Destroy(muzzleFlash.gameObject, 1f);
         }
         
         // Set up projectile

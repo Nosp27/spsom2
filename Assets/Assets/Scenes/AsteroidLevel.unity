@@ -269,7 +269,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -457,7 +456,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -645,7 +643,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -833,7 +830,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -986,7 +982,7 @@ Transform:
   m_GameObject: {fileID: 118219426}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.69483376, z: -0, w: 0.7191704}
-  m_LocalPosition: {x: 5.4, y: 0, z: 115.3}
+  m_LocalPosition: {x: 2.5, y: 0, z: -1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1142,7 +1138,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -1366,7 +1361,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -1554,7 +1548,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -1742,7 +1735,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -1930,7 +1922,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -2118,7 +2109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -2306,7 +2296,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -2736,7 +2725,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -2924,7 +2912,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -3112,7 +3099,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -3300,7 +3286,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -3488,7 +3473,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -3676,7 +3660,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -3864,7 +3847,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -4052,7 +4034,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -9289,7 +9270,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -9477,7 +9457,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -9665,7 +9644,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -9853,7 +9831,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -10041,7 +10018,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -10229,7 +10205,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -10417,7 +10392,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -10605,7 +10579,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -10700,17 +10673,57 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: waypoint
+      value: 
+      objectReference: {fileID: 1941436020864766638}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: dockEffect
+      value: 
+      objectReference: {fileID: 729064221}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
       propertyPath: arrivePoint
       value: 
       objectReference: {fileID: 118219427}
     - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: arriveEffect
+      value: 
+      objectReference: {fileID: 941243995}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: extractionTrigger
+      value: 
+      objectReference: {fileID: 1173188285}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
       propertyPath: triggeringWaypoint
       value: 
       objectReference: {fileID: 105146210}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: dockPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: 'dockPoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1313090209}
+    - target: {fileID: 5654129935793719399, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: 'dockPoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 658841846}
     - target: {fileID: 5882442848791801771, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
       propertyPath: effect
       value: 
       objectReference: {fileID: 729064221}
+    - target: {fileID: 8366153663611520167, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366153663611520167, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366153663611520167, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 8944887638432569368, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -10718,7 +10731,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8097650563075191770, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1173188285}
   m_SourcePrefab: {fileID: 100100000, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
 --- !u!1 &613086214
 GameObject:
@@ -10870,7 +10886,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11058,7 +11073,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11246,7 +11260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11434,7 +11447,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11472,6 +11484,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!4 &658841846 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5952280075795576552, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+  m_PrefabInstance: {fileID: 585148055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &677079554
 GameObject:
   m_ObjectHideFlags: 0
@@ -11622,7 +11639,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11810,7 +11826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -11998,7 +12013,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -12186,7 +12200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -12374,7 +12387,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -12567,7 +12579,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -12755,7 +12766,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -12943,7 +12953,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -13131,7 +13140,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -13319,7 +13327,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -13507,7 +13514,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -13695,7 +13701,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -13883,7 +13888,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14071,7 +14075,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14264,7 +14267,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14452,7 +14454,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14640,7 +14641,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14828,7 +14828,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -14866,6 +14865,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!1 &941243995 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1527869555704690718, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+  m_PrefabInstance: {fileID: 585148055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &952126843
 GameObject:
   m_ObjectHideFlags: 0
@@ -15016,7 +15020,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -15204,7 +15207,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -15581,7 +15583,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -15769,7 +15770,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -15957,7 +15957,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -15995,6 +15994,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!1 &1173188281 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8097650563075191770, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+  m_PrefabInstance: {fileID: 585148055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1173188285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173188281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1beba5173a3d34980826a64b16e3fb37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Trigger
 --- !u!1 &1204733027
 GameObject:
   m_ObjectHideFlags: 0
@@ -16145,7 +16161,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -16333,7 +16348,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -16521,7 +16535,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -16709,7 +16722,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -16747,6 +16759,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!4 &1313090209 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7656190493264852420, guid: 1b705925dd0fb4bf283d49a1468f0ff8, type: 3}
+  m_PrefabInstance: {fileID: 585148055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1318691110
 GameObject:
   m_ObjectHideFlags: 0
@@ -16897,7 +16914,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -17085,7 +17101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -17273,7 +17288,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -17461,7 +17475,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -17649,7 +17662,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -17837,7 +17849,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18025,7 +18036,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18213,7 +18223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18401,7 +18410,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18589,7 +18597,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18777,7 +18784,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -18965,7 +18971,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -19153,7 +19158,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -19341,7 +19345,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -19529,7 +19532,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -19717,7 +19719,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -19905,7 +19906,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -20093,7 +20093,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -20281,7 +20280,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -20505,7 +20503,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -20693,7 +20690,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -20881,7 +20877,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -21069,7 +21064,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -21257,7 +21251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -21445,7 +21438,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -21633,7 +21625,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -21821,7 +21812,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -22009,7 +21999,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -22418,7 +22407,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -22973,7 +22961,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -23161,7 +23148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -23349,7 +23335,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -23537,7 +23522,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -23725,7 +23709,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -23913,7 +23896,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -24101,7 +24083,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
@@ -24149,7 +24130,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5221042424938904900, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2
+      value: -0.9000001
       objectReference: {fileID: 0}
     - target: {fileID: 5221042424938904900, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
       propertyPath: m_LocalPosition.y
@@ -24157,7 +24138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5221042424938904900, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 100.3
+      value: -16.5
       objectReference: {fileID: 0}
     - target: {fileID: 5221042424938904900, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24187,6 +24168,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6485415531039440018, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 8657787763977813185, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
       propertyPath: m_Name
       value: Waypoint
@@ -24196,6 +24181,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
+--- !u!114 &1941436020864766638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3716988664135571598, guid: 100c10bedad8a4fa08d22b14b1657223, type: 3}
+  m_PrefabInstance: {fileID: 1941436020864766637}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1beba5173a3d34980826a64b16e3fb37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Trigger
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

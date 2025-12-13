@@ -1,9 +1,7 @@
 using System;
-using System.Collections;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class DamageIndicator : MonoBehaviour

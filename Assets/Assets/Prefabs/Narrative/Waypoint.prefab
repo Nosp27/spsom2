@@ -4848,7 +4848,6 @@ GameObject:
   - component: {fileID: 589158616013911129}
   - component: {fileID: 8133284200129441012}
   - component: {fileID: 3939500216228899939}
-  - component: {fileID: 1001142987894239226}
   m_Layer: 6
   m_Name: sphere
   m_TagString: Untagged
@@ -4927,27 +4926,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &1001142987894239226
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4211332814822015614}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7439032603393285425
 GameObject:
   m_ObjectHideFlags: 0
@@ -9852,6 +9830,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5221042424938904900}
   - component: {fileID: 247172727932180823}
+  - component: {fileID: 6485415531039440018}
+  - component: {fileID: 3716988664135571598}
   m_Layer: 6
   m_Name: Waypoint
   m_TagString: Untagged
@@ -9888,6 +9868,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdcc784aae6ab43699c0efea9f386aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Waypoint
-  minDistance: 10
   idleEffect: {fileID: 5055517855945807901}
   dissapearEffect: {fileID: 4768401326378596639}
+--- !u!135 &6485415531039440018
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8657787763977813185}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3716988664135571598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8657787763977813185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1beba5173a3d34980826a64b16e3fb37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Trigger

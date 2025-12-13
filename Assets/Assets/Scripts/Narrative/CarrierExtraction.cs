@@ -1,32 +1,81 @@
-using System;
+using System.Linq;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CarrierExtraction : MonoBehaviour
 {
-    public GameObject effect;
-    public Waypoint triggeringWaypoint;
+    public GameObject arriveEffect;
+    public GameObject dockEffect;
+    public GameObject flyAwayEffect;
     public Transform arrivePoint;
+    [SerializeField] private Transform[] dockPoints;
+    [SerializeField] private PlayerTrigger waypoint;
+    [SerializeField] private PlayerTrigger extractionTrigger;
 
-    private void Start()
+    private InputAction useKey;
+
+    private async void Start()
     {
-        triggeringWaypoint.onReach.AddListener(Arrive);
+        useKey = InputSystem.actions.FindAction("Use");
+        extractionTrigger.onEnter.AddListener(_ => UIController.HighlightFKey(true));
+        extractionTrigger.onExit.AddListener(_ => UIController.HighlightFKey(false));
+        await ExtractionFlow();
     }
 
-    public void Arrive()
+    private async UniTask ExtractionFlow()
     {
-        print("ARRIVE");
+        await waypoint.AsyncWaitForEnter();
+        arriveEffect.SetActive(true);
+        await Arrive();
+        await UniTask.WaitUntil(() => extractionTrigger.Entered && useKey.WasPressedThisFrame());
+        Destroy(dockEffect);
+        await MovePlayerToDockPoints();
+        DestroyObjectsAfterDockDone();
+        await FlyAway();
+        LevelController.SuccessfulExtraction();
+    }
+
+    private async UniTask Arrive()
+    {
         transform.position = arrivePoint.position - arrivePoint.forward * 100;
         transform.LookAt(arrivePoint.position);
-        StartEffect();
-        transform.DOMove(arrivePoint.position, 1f).SetEase(Ease.OutExpo);
+        await transform.DOMove(arrivePoint.position, 1f).SetEase(Ease.OutExpo).AsyncWaitForCompletion();
     }
 
-    void StartEffect()
+    private async UniTask MovePlayerToDockPoints()
     {
-        if (effect)
+        var player = LevelController.player;
+        if (!player)
         {
-            effect.SetActive(true);
+            return;
         }
+
+        player.GetComponent<ShipMovement>().enabled = false;
+        player.GetComponentsInChildren<Collider>().Select(x => x.enabled = false).ToArray();
+        foreach (var point in dockPoints)
+        {
+            if (!player)
+                return;
+
+            await player.transform.DOLookAt(point.position, 0.3f).AsyncWaitForCompletion();
+            await player.transform.DOMove(point.position, 1f).AsyncWaitForCompletion();
+        }
+    }
+
+    private void DestroyObjectsAfterDockDone()
+    {
+        FindFirstObjectByType<VisibilityField>().enabled = false;
+        Destroy(LevelController.player);
+    }
+
+    private async UniTask FlyAway()
+    {
+        if (flyAwayEffect)
+        {
+            flyAwayEffect.SetActive(true);
+        }
+        await transform.DOMove(transform.forward * 500, 6).SetEase(Ease.InOutQuint).AsyncWaitForCompletion();
     }
 }

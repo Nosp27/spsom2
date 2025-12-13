@@ -1,11 +1,8 @@
-using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class Damageable : MonoBehaviour
 {
-    [SerializeField] private bool ColorFlick;
     private ColorChange colorChange;
     private DamageIndicator indicator;
     public int initialHealth = 100;
@@ -18,6 +15,7 @@ public class Damageable : MonoBehaviour
 
     private void Start()
     {
+        currentHealth = initialHealth;
         onHit = new UnityEvent();
         onKilled = new UnityEvent();
         

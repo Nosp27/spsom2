@@ -9,7 +9,6 @@ public class VisibilityController : MonoBehaviour
     public float viewAllRange = 5;
     public float viewAngle = 90;
     public LayerMask obstacleMask;
-    public LayerMask hideablesMask;
     public static List<Hideable> allHidables = new();
     
     private void OnDestroy()

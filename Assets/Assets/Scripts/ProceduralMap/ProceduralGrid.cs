@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -61,10 +63,10 @@ public class ProceduralGrid : MonoBehaviour
     [ContextMenu("Generate")]
     public void GenerateSync()
     {
-        StartCoroutine(Generate());
+        Generate();
     }
 
-    public IEnumerator Generate()
+    public async UniTask Generate()
     {
         if (mapParent)
         {
@@ -85,7 +87,7 @@ public class ProceduralGrid : MonoBehaviour
             tryNumer += GenerateOneRandom();
             if (tryNumer % 50 == 0)
             {
-                yield return new WaitForSeconds(0.05f);
+                await UniTask.Delay(TimeSpan.FromSeconds(0.05f), ignoreTimeScale:true);
             }
         }
     }

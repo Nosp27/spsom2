@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,10 +23,10 @@ public class DamageIndicator : MonoBehaviour
 
     public void Indicate(int number)
     {
-        StartCoroutine(Animate(number));
+        Animate(number);
     }
 
-    private IEnumerator Animate(int number)
+    private async UniTask Animate(int number)
     {
         var text = Instantiate(textRef.gameObject, transform).GetComponent<TextMeshPro>();
         var rand = Random.insideUnitSphere;
@@ -42,7 +43,7 @@ public class DamageIndicator : MonoBehaviour
             var lerpValue = i / numSteps;
             var color = new Color(initialColor.r, initialColor.g, initialColor.b, Mathf.Clamp01(1 - lerpValue));
             text.color = color;
-            yield return new WaitForSeconds(0.02f);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.02f));
         }
 
         Destroy(text.gameObject);

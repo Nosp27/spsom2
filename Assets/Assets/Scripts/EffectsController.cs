@@ -1,4 +1,5 @@
-using System.Collections;
+using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -17,20 +18,20 @@ public class EffectsController : MonoBehaviour
 
     public static void GameoverEffect()
     {
-        C.StartCoroutine(IncreaseVignette());
+        IncreaseVignette();
     }
     
-    private static IEnumerator IncreaseVignette()
+    private static async UniTask IncreaseVignette()
     {
         var vol = GameObject.Find("Death Volume").GetComponent<Volume>();
         if (!vol)
-            yield break;
+            return;
         while (vol.weight < 1)
         {
             vol.weight += 0.01f;
-            yield return new WaitForSeconds(0.01f);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.01f), ignoreTimeScale:true);
         }
 
-        yield return null;
+        await UniTask.Yield();
     }
 }

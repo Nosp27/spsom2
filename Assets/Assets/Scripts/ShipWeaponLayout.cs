@@ -1,6 +1,9 @@
+using System;
 using UnityEngine;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class ShipWeaponLayout : MonoBehaviour
 {
@@ -103,7 +106,7 @@ public class ShipWeaponLayout : MonoBehaviour
         if (alternatingFire && firePoints.Length > 1)
         {
             // Alternate between fire points for visual variety
-            StartCoroutine(StaggeredFire());
+            StaggeredFire();
         }
         else
         {
@@ -129,7 +132,7 @@ public class ShipWeaponLayout : MonoBehaviour
         //     StartCoroutine(ScreenShake());
     }
     
-    private IEnumerator StaggeredFire()
+    private async UniTask StaggeredFire()
     {
         for (int i = 0; i < firePoints.Length; i++)
         {
@@ -137,7 +140,7 @@ public class ShipWeaponLayout : MonoBehaviour
             currentFirePointIndex = (currentFirePointIndex + 1) % firePoints.Length;
             
             if (i < firePoints.Length - 1) // Don't wait after the last shot
-                yield return new WaitForSeconds(0.03f);
+                await UniTask.Delay(TimeSpan.FromSeconds(0.03f));
         }
     }
     
@@ -217,39 +220,18 @@ public class ShipWeaponLayout : MonoBehaviour
         if (overheatParticles != null)
             overheatParticles.Play();
             
-        StartCoroutine(CoolDown());
+        CoolDown();
     }
     
-    private IEnumerator CoolDown()
+    private async UniTask CoolDown()
     {
         // Wait for heat to dissipate completely
-        yield return new WaitForSeconds(currentHeat / heatDissipationRate);
+        await UniTask.Delay(TimeSpan.FromSeconds(currentHeat / heatDissipationRate));
         
         currentHeat = 0;
         isOverheated = false;
         OnOverheatChanged?.Invoke(false);
         OnHeatChanged?.Invoke(0);
-    }
-    
-    private IEnumerator ScreenShake()
-    {
-        if (mainCamera == null) yield break;
-        
-        Vector3 originalPos = mainCamera.transform.localPosition;
-        float elapsed = 0f;
-        
-        while (elapsed < screenShakeDuration)
-        {
-            float x = Random.Range(-1f, 1f) * screenShakeIntensity;
-            float y = Random.Range(-1f, 1f) * screenShakeIntensity;
-            
-            mainCamera.transform.localPosition = new Vector3(x, y, originalPos.z);
-            
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-        
-        mainCamera.transform.localPosition = originalPos;
     }
     
     // Public methods for power-ups or upgrades

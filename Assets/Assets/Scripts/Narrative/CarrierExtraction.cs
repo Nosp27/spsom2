@@ -30,6 +30,7 @@ public class CarrierExtraction : MonoBehaviour
         arriveEffect.SetActive(true);
         await Arrive();
         await UniTask.WaitUntil(() => extractionTrigger.Entered && useKey.WasPressedThisFrame());
+        UIController.HighlightFKey(false);
         Destroy(dockEffect);
         await MovePlayerToDockPoints();
         DestroyObjectsAfterDockDone();

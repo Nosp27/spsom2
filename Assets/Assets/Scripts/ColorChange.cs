@@ -26,11 +26,14 @@ public class ColorChange : MonoBehaviour
         List<Task> tasks = new List<Task>();
         foreach (var r in EnsureAllRenderers())
         {
-            if (!r.material.HasColor("_Color"))
+            foreach (var mat in r.materials)
             {
-                continue;
+                if (!mat.HasColor("_Color"))
+                {
+                    continue;
+                }
+                tasks.Add(mat.DOColor(target, 1f / speed).AsyncWaitForCompletion());   
             }
-            tasks.Add(r.material.DOColor(target, 1f / speed).AsyncWaitForCompletion());
         }
 
         await Task.WhenAll(tasks.ToArray());

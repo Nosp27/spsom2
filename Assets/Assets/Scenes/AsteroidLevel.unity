@@ -22321,7 +22321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7371111987037138741, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8857806590092185353, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: 'StartupInstructions.Array.data[0]'
@@ -22331,7 +22331,9 @@ PrefabInstance:
       propertyPath: 'StartupInstructions.Array.data[1]'
       value: 
       objectReference: {fileID: 1037879848}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+    - {fileID: 5784978088968678949, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8593685186800042216, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}

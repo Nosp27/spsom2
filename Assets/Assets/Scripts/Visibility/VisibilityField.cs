@@ -104,7 +104,7 @@ public class VisibilityField : MonoBehaviour
     {
         Vector3 dir = DirFromAngle(globalAngle);
         RaycastHit hit;
-        if (Physics.Raycast(origin, dir, out hit, viewRadius, obstacleMask))
+        if (Physics.Raycast(origin, dir, out hit, viewRadius, obstacleMask, QueryTriggerInteraction.Ignore))
         {
             return new ViewCastInfo(true, hit.point, hit.distance, globalAngle);
         }

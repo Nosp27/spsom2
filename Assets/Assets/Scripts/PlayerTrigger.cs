@@ -1,4 +1,3 @@
-using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
@@ -31,7 +30,6 @@ public class PlayerTrigger : MonoBehaviour
             return;
         }
         Entered = true;
-        print($"{other.name} in {name}");
         onEnter.Invoke(other);
     }
 

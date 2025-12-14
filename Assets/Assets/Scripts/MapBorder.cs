@@ -14,6 +14,12 @@ public class MapBorder : MonoBehaviour
         inner.onEnter.AddListener(InnerTriggerEnter);
         outer.onEnter.AddListener(OuterTriggerEnter);
         outer.onExit.AddListener(OuterTriggerExit);
+        
+        if (spookers)
+        {
+            spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0));
+            spookers.SetActive(false);
+        }
     }
 
     private void InnerTriggerEnter(Collider _)
@@ -51,7 +57,7 @@ public class MapBorder : MonoBehaviour
         if (spookers)
         {
             await spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0));
-            // spookers.SetActive(false);
+            spookers.SetActive(false);
         }
     }
 

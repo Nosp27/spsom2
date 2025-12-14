@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 2674144901439908655, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: OnDestroy
+      value: 
+      objectReference: {fileID: 11400000, guid: db70a98cdf560415186fe6d520cdb133, type: 2}
     - target: {fileID: 3222963004871786855, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9

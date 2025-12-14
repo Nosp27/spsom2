@@ -279,6 +279,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2411723
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -499,6 +500,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &20272733
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -686,6 +688,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &21977259
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -873,6 +876,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &40612474
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -900,6 +904,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!1 &57527320 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2444268283021165326, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+  m_PrefabInstance: {fileID: 1948896251}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &57527321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57527320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728341389a2d243938f264c30d62fb42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
+  EnemyShipDestroyed: {fileID: 11400000, guid: db70a98cdf560415186fe6d520cdb133, type: 2}
 --- !u!1 &73305165
 GameObject:
   m_ObjectHideFlags: 0
@@ -1170,6 +1192,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &128143909
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1357,6 +1380,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &156519199
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1544,6 +1568,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &167915513
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1762,6 +1787,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &172496534
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1949,6 +1975,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &197695863
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2136,6 +2163,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &215497537
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2323,6 +2351,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &230119314
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2752,6 +2781,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &237258751
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2939,6 +2969,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &238270635
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3126,6 +3157,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &239447734
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3313,6 +3345,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &306099217
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3500,6 +3533,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &337208779
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3687,6 +3721,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &361527577
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3874,6 +3909,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &362318621
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4061,6 +4097,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &402947684
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9297,6 +9334,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &471581808
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9484,6 +9522,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &479774501
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9671,6 +9710,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &501789582
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9858,6 +9898,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &509288348
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10045,6 +10086,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &510041161
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10232,6 +10274,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &514956798
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10419,6 +10462,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &517686029
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10606,6 +10650,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &542077488
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10953,6 +10998,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &613086221
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11140,6 +11186,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &640205330
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11327,6 +11374,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &640912346
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11514,6 +11562,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &652428221
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11701,6 +11750,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &677079561
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11888,6 +11938,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &681167627
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12075,6 +12126,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &703878096
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12262,6 +12314,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &725409674
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12449,6 +12502,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &725750405
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12636,6 +12690,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &751001558
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12940,6 +12995,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &755120075
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -13127,6 +13183,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &782906396
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -13314,6 +13371,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &797727656
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -13501,6 +13559,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &815251250
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -13688,6 +13747,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &818785560
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -13875,6 +13935,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &824723465
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14062,6 +14123,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &834432279
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14249,6 +14311,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &839376353
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14483,6 +14546,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &918868369
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14670,6 +14734,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &931081512
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14857,6 +14922,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &934537145
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15044,6 +15110,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &937061973
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15231,6 +15298,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &952126850
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15418,6 +15486,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1037000707
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15710,6 +15779,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1067611695
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15897,6 +15967,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1098885865
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16084,6 +16155,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1140662417
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16271,6 +16343,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1204733034
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16458,6 +16531,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1238054025
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16645,6 +16719,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1242716014
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16863,6 +16938,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1267228221
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17050,6 +17126,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1318691117
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17237,6 +17314,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1325472270
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17424,6 +17502,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1385613825
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17611,6 +17690,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1423646576
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17798,6 +17878,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1425912809
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17985,6 +18066,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1448457823
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18172,6 +18254,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1485085534
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18359,6 +18442,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1486612955
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18546,6 +18630,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1497271948
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18764,6 +18849,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1551062669
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18951,6 +19037,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1591214132
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -19138,6 +19225,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1595022471
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -19325,6 +19413,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1595309777
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -19512,6 +19601,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1606153598
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -19699,6 +19789,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1622779153
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -19886,6 +19977,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1640241327
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20073,6 +20165,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1690972438
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20260,6 +20353,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1705690931
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20447,6 +20541,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1714146245
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20668,6 +20763,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1787277388
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20888,6 +20984,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1799900962
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21075,6 +21172,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1833526900
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21262,6 +21360,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1844425453
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21449,6 +21548,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1870004174
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21667,6 +21767,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1902061966
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21854,6 +21955,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1912228634
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -22041,6 +22143,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1923160401
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -22228,6 +22331,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1924032049
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -22311,6 +22415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level
       objectReference: {fileID: 0}
+    - target: {fileID: 4519620276616982019, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      propertyPath: Messages
+      value: 
+      objectReference: {fileID: 752164881}
     - target: {fileID: 6915919106910167608, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -22341,7 +22449,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8593685186800042216, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       insertIndex: -1
       addedObject: {fileID: 752164877}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2444268283021165326, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 57527321}
   m_SourcePrefab: {fileID: 100100000, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
 --- !u!224 &1948896252 stripped
 RectTransform:
@@ -22508,6 +22619,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &1968490809
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -23157,6 +23269,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2019787312
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -23344,6 +23457,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2034825271
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -23531,6 +23645,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2053802387
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -23718,6 +23833,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2090940275
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -23905,6 +24021,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2092004809
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -24092,6 +24209,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2116110920
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -24279,6 +24397,7 @@ MonoBehaviour:
   onKilled:
     m_PersistentCalls:
       m_Calls: []
+  OnDestroy: {fileID: 0}
 --- !u!54 &2145004433
 Rigidbody:
   m_ObjectHideFlags: 0

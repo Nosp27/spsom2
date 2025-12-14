@@ -8,6 +8,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject FKey;
     [SerializeField] private GameObject DialogueWindow;
     [SerializeField] private TextTyping DialogueTyping;
+    [SerializeField] private MessageLogSpawner Messages;
     
     private void OnDestroy()
     {
@@ -42,5 +43,10 @@ public class UIController : MonoBehaviour
     public static void ShowSuccessfulExtractWindow()
     {
         C.SuccessfulExtractWindow.SetActive(true);
+    }
+
+    public static void SpawnMessage(string text)
+    {
+        C.Messages.SpawnMessage(text);
     }
 }

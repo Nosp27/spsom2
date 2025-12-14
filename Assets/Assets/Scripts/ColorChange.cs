@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using DG.Tweening;
 
@@ -16,23 +19,21 @@ public class ColorChange : MonoBehaviour
 
         return allRenderers;
     }
-
-    void Update()
-    {
-        
-    }
     
     
-    public void Tweak(Color target, float speed = 1f)
+    public async UniTask Tweak(Color target, float speed = 1f)
     {
+        List<Task> tasks = new List<Task>();
         foreach (var r in EnsureAllRenderers())
         {
             if (!r.material.HasColor("_Color"))
             {
                 continue;
             }
-            r.material.DOColor(target, 1f / speed);
+            tasks.Add(r.material.DOColor(target, 1f / speed).AsyncWaitForCompletion());
         }
+
+        await Task.WhenAll(tasks.ToArray());
     }
 
     public void Flick(Color target, float speed = 1f)

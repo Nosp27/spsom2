@@ -22311,6 +22311,18 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7371111987037138741, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8857806590092185353, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: 'StartupInstructions.Array.data[0]'
       value: 

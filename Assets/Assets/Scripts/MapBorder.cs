@@ -1,26 +1,57 @@
-using System;
 using UnityEngine;
-using UnityEngine.Splines;
 
 public class MapBorder : MonoBehaviour
 {
+    [SerializeField] private PlayerTrigger inner;
+    [SerializeField] private PlayerTrigger outer;
+    [SerializeField] private GameObject spookers;
+
     static bool gameoverSent = false;
+
     private void Start()
     {
         gameoverSent = false;
+        inner.onEnter.AddListener(InnerTriggerEnter);
+        outer.onEnter.AddListener(OuterTriggerEnter);
+        outer.onExit.AddListener(OuterTriggerExit);
     }
 
-    private void OnTriggerStay(Collider other)
+    private void InnerTriggerEnter(Collider _)
     {
+        if (gameoverSent)
+        {
+            return;
+        }
+        
         if (!LevelController.player)
         {
             return;
         }
 
-        if (!gameoverSent && other.transform.IsChildOf(LevelController.player.transform))
+        gameoverSent = true;
+        Invoke("InvokeGameover", 0.3f);
+    }
+
+    private void OuterTriggerEnter(Collider _)
+    {
+        if (spookers)
         {
-            gameoverSent = true;
-            Invoke("InvokeGameover", 0.3f);
+            spookers.SetActive(true);
+            spookers.GetComponent<ColorChange>().Tweak(Color.white);
+        }
+    }
+
+    private async void OuterTriggerExit(Collider _)
+    {
+        if (gameoverSent)
+        {
+            return;
+        }
+
+        if (spookers)
+        {
+            await spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0));
+            // spookers.SetActive(false);
         }
     }
 

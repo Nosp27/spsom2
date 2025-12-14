@@ -2,6 +2,7 @@ using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Action = Unity.Behavior.Action;
 
 
@@ -14,18 +15,18 @@ using Action = Unity.Behavior.Action;
 public class FireOneShot : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
-    [SerializeReference] public BlackboardVariable<GameObject> TargetGameObject;
     [SerializeReference] public BlackboardVariable<int> FireRange;
     
     protected override Status OnUpdate()
     {
+        var TargetGameObject = LevelController.player;
         var wl = Self.Value.GetComponent<ShipWeaponLayout>();
-        if (!TargetGameObject.Value)
+        if (!TargetGameObject)
         {
             return Status.Failure;
         }
 
-        var target = TargetGameObject.Value;
+        var target = TargetGameObject;
 
         if (Vector3.Distance(target.transform.position, Self.Value.transform.position) > FireRange)
         {

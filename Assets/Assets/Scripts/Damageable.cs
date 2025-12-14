@@ -13,6 +13,8 @@ public class Damageable : MonoBehaviour
     public UnityEvent onHit;
     public UnityEvent onKilled;
 
+    public float LastBeenShotAt { get; private set; }
+
     private void Start()
     {
         currentHealth = initialHealth;
@@ -36,7 +38,8 @@ public class Damageable : MonoBehaviour
         }
         
         currentHealth -= damage;
-
+        
+        LastBeenShotAt = Time.time;
         if (currentHealth <= 0)
         {
             currentHealth = 0;

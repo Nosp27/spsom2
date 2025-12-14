@@ -11,40 +11,20 @@ using Action = Unity.Behavior.Action;
     description: "Succeed if been shot at Self",
     category: "Action/Ship",
     id: "944877C9-DDFE-42E2-999A-81A4FC446C4E")]
-public class WaitUntilBeenShot : Action
+public class BeenShotRecently : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
+    [SerializeReference] public BlackboardVariable<float> RememberFor;
     private Damageable d;
-    private bool beenHit;
 
     protected override Status OnStart()
     {
-        beenHit = false;
         d = Self.Value.GetComponent<Damageable>();
         if (!d)
         {
             return Status.Failure;
         }
-        d.onHit.AddListener(Listener);
-        return Status.Running;
-    }
 
-    protected override Status OnUpdate()
-    {
-        if (beenHit)
-        {
-            if (d)
-            {
-                d.onHit.RemoveListener(Listener);
-            }
-            return Status.Success;
-        }
-
-        return Status.Running;
-    }
-
-    void Listener()
-    {
-        beenHit = true;
+        return Time.time - d.LastBeenShotAt <= RememberFor ? Status.Success : Status.Failure;
     }
 }

@@ -23,13 +23,13 @@ public class FlyTo : Action
             return Status.Failure;
         }
         
-        if (Vector3.Distance(TargetPosition.Value, Self.Value.transform.position) < 10f)
+        if (Vector3.Distance(TargetPosition.Value, Self.Value.transform.position) < 3)
         {
             return Status.Success;
         }
         
         Self.Value.GetComponent<ShipMovement>().SetTarget(TargetPosition.Value);
 
-        return Status.Running;
+        return Status.Success;
     }
 }

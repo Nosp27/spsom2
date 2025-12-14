@@ -15,7 +15,6 @@ public class ResolveDestination : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Vector3> Destination;
-    [SerializeReference] public BlackboardVariable<GameObject> TrackedTarget;
     [SerializeReference] public BlackboardVariable<float> MinForwardProjection;
     [SerializeReference] public BlackboardVariable<float> DistanceThreshold;
     [SerializeReference] public BlackboardVariable<bool> ResolveAlways;
@@ -32,7 +31,6 @@ public class ResolveDestination : Action
 
         if (ResolveAlways && ResolveAlways.Value)
         {
-            TrackedTarget.Value = player.gameObject;
             Destination.Value = player.position - player.forward * 10 - player.right * 4;            
             return Status.Success;
         }
@@ -42,12 +40,10 @@ public class ResolveDestination : Action
         var canSee = CanSee(self.position, player.position);
         if (proj >= MinForwardProjection.Value && distance < DistanceThreshold.Value && canSee)
         {
-            TrackedTarget.Value = player.gameObject;
             Destination.Value = player.position - player.forward * 10 - player.right * 4;
             return Status.Success;
         }
 
-        TrackedTarget.Value = null;
         return Status.Failure;
     }
 

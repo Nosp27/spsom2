@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -6,7 +7,10 @@ using UnityEngine.InputSystem;
 public class LevelController : MonoBehaviour
 {
     public static Vector3 playerPosition => player.transform.position;
-    public static GameObject player { get; private set; }
+    public static GameObject player { get; set; }
+
+    public List<BaseStartupInstruction> StartupInstructions;
+    
     private void OnDestroy()
     {
         player = null;
@@ -19,6 +23,7 @@ public class LevelController : MonoBehaviour
     {
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("PlayerProjectile"));
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("NonPlayerProjectile"));
+        Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("Enemy"));
     }
 
     void Start()
@@ -27,25 +32,13 @@ public class LevelController : MonoBehaviour
         uiActionMap = InputSystem.actions.FindActionMap("UI");
         SetDialogueMode(false);
 
+        foreach (var startupInstruction in StartupInstructions)
+        {
+            startupInstruction.Execute();
+        }
+
         // InputSystem.actions.FindAction("Pause").started += x => Pause();
         // InputSystem.actions.FindAction("Resume").started += x => Resume();
-    }
-
-    public void SpawnPlayerShip(GameObject prefab, Vector3 location, bool engines)
-    {
-        player = Instantiate(prefab, location, Quaternion.identity);
-        FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
-        player.name = $"(player) {player.name}";
-        player.GetComponent<ShipMovement>().ToggleShipEngines(engines);
-        
-        var cam = FindAnyObjectByType<CinemachineCamera>();
-        cam.Target.TrackingTarget = player.transform;
-    }
-    
-    public void SpawnEnemyShip(GameObject prefab, Vector3 spawnLocation)
-    {
-        var enemy = Instantiate(prefab, spawnLocation, Quaternion.identity);
-        enemy.name = $"(enemy) {enemy.name}";
     }
     
     public void SetDialogueMode(bool mode)

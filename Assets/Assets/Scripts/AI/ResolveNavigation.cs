@@ -2,7 +2,6 @@ using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 using Action = Unity.Behavior.Action;
 
 
@@ -26,7 +25,7 @@ public class ResolveNavigation : Action
         }
 
         var pos = Self.Value.transform.position;
-        
+
         if (Freeway(pos, Destination))
         {
             TargetPosition.Value = Destination.Value;
@@ -55,7 +54,7 @@ public class ResolveNavigation : Action
         RaycastHit hit;
         bool obstacle = Physics.SphereCast(
             from,
-            5f,
+            3f,
             to - from,
             out hit,
             distance,
@@ -66,12 +65,17 @@ public class ResolveNavigation : Action
             Debug.DrawLine(from, to, Color.blue);
             Debug.DrawLine(from, hit.point, Color.red);
         }
+        else
+        {
+            Debug.DrawLine(from, to, Color.green);
+        }
+
         return !obstacle;
     }
 
     private Vector3 GetAvoidPoint(Vector3 from, Vector3 to)
     {
-        foreach (var distance in new int[] {10, 30, 50})
+        foreach (var distance in new int[] { 20, 40, 60 })
         {
             foreach (var angle in new int[] { 10, 30, 45, 90, -10, -30, -45, -90 })
             {
@@ -85,7 +89,7 @@ public class ResolveNavigation : Action
             }
         }
 
-        
+
         return default;
     }
 }

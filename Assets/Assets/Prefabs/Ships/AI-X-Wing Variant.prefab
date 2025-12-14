@@ -77,6 +77,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5409447244129187428, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: fireRate
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5409447244129187428, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: inputControlled
       value: 0
       objectReference: {fileID: 0}
@@ -250,10 +254,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -1678532591076404003, guid: e37bc8f5d507649bea529424e38ce95f, type: 2}
+  m_Graph: {fileID: -4459735553608003265, guid: 38740eb917d2c4e349424c88d7093ba1, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 8287447028293697765
-  - rid: 8287447137352942078
   m_OriginalGraph: {fileID: -1678532591076404003, guid: e37bc8f5d507649bea529424e38ce95f, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -268,11 +271,3 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 2000559219141346088}
-    - rid: 8287447137352942078
-      type: {class: 'BlackboardVariable`1[[System.Int32, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 13973738588460578892
-          m_Value1: 750970372679117084
-        Name: AttackRange
-        m_Value: 30

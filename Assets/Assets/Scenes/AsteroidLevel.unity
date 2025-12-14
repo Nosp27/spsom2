@@ -22263,6 +22263,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 133812480917244471, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 149992479392879139, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.10143
@@ -22313,11 +22317,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 30
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 3
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7371111987037138741, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
       propertyPath: m_Enabled
@@ -22331,9 +22335,7 @@ PrefabInstance:
       propertyPath: 'StartupInstructions.Array.data[1]'
       value: 
       objectReference: {fileID: 1037879848}
-    m_RemovedComponents:
-    - {fileID: 7237682236358087610, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
-    - {fileID: 5784978088968678949, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8593685186800042216, guid: ab2c61ab5566748d9b2af845afa54061, type: 3}

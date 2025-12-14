@@ -10108,7 +10108,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8379296436235015768}
   - component: {fileID: 8366153663611520167}
-  - component: {fileID: 5882442848791801771}
   - component: {fileID: 6204313801949938135}
   m_Layer: 6
   m_Name: Dock
@@ -10156,22 +10155,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 27.333883, y: 9.122563, z: 16.752594}
   m_Center: {x: -0.5831156, y: 1.3911128, z: -25.609772}
---- !u!114 &5882442848791801771
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8097650563075191770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5a5d9fcb92d94942afff2bf93d0421a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Docking
-  points:
-  - {fileID: 7656190493264852420}
-  - {fileID: 5952280075795576552}
-  effect: {fileID: 7645260325648243213}
 --- !u!114 &6204313801949938135
 MonoBehaviour:
   m_ObjectHideFlags: 0

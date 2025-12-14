@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -21,7 +22,7 @@ public class ColorChange : MonoBehaviour
     }
     
     
-    public async UniTask Tweak(Color target, float speed = 1f)
+    public async UniTask Tweak(Color target, float speed = 1f, bool tween=true)
     {
         List<Task> tasks = new List<Task>();
         foreach (var r in EnsureAllRenderers())
@@ -32,11 +33,21 @@ public class ColorChange : MonoBehaviour
                 {
                     continue;
                 }
-                tasks.Add(mat.DOColor(target, 1f / speed).AsyncWaitForCompletion());   
+                if (tween)
+                {
+                    tasks.Add(mat.DOColor(target, 1f / speed).AsyncWaitForCompletion());
+                }
+                else
+                {
+                    mat.color = target;
+                }
             }
         }
 
-        await Task.WhenAll(tasks.ToArray());
+        if (tasks.Count > 0)
+        {
+            await Task.WhenAll(tasks.ToArray());
+        }
     }
 
     public void Flick(Color target, float speed = 1f)

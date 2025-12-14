@@ -17,7 +17,7 @@ public class MapBorder : MonoBehaviour
         
         if (spookers)
         {
-            spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0));
+            spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0), tween: false);
             spookers.SetActive(false);
         }
     }

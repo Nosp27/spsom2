@@ -10,32 +10,40 @@ using Random = UnityEngine.Random;
 public class MessageLogSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject prefab;
-    [SerializeField] private float lifetime;
     
     private static string symbols = @"· • ▪ ▫ ▄ ▀ ▬ █ # % & @ § ¶ ¬ ¢ £ ¥ ¤";
     private static char RandomSymbol => symbols[Random.Range(0, symbols.Length)];
     private static float delay => Random.Range(0.015f, 0.033f);
     private static float quickDelay => Random.Range(0.01f, 0.025f);
     
-    public async UniTask SpawnMessage(string text)
+    public async UniTask SpawnMessage(string text, float validPercent, float lifetime)
     {
         var go = Instantiate(prefab, transform);
         var ugui = go.GetComponent<TextMeshProUGUI>();
-        await AnimateText(text, x => ugui.SetText(x));
+        await AnimateText(text, validPercent, x => ugui.SetText(x));
         await UniTask.Delay(TimeSpan.FromSeconds(lifetime));
         await ugui.DOFade(0, 0.3f).AsyncWaitForCompletion();
         Destroy(go);
     }
     
-    public static async UniTask AnimateText(string text, Action<string> textSetter)
+    public static async UniTask AnimateText(string text, float validPercent, Action<string> textSetter)
     {
+        validPercent = Mathf.Clamp01(validPercent);
         StringBuilder sb = new StringBuilder();
         List<int> mutatedSymbols = new List<int>();
         var textLen = text.Length;
         for (int i = 0; i < textLen; i++)
         {
-            mutatedSymbols.Add(i);
-            sb.Append(RandomSymbol);
+            if (Random.value < validPercent)
+            {
+                sb.Append(text[i]);
+            }
+            else
+            {
+                mutatedSymbols.Add(i);
+                sb.Append(RandomSymbol);
+            }
+            
             textSetter.Invoke(sb.ToString());
             if (i % 3 == 0)
             {

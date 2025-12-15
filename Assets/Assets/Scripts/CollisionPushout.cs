@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -28,6 +29,10 @@ public class CollisionPushout : MonoBehaviour
         var sm = GetComponent<ShipMovement>();
         if (forwardProjection >= faceThreshold)
         {
+            if (U.FitsMask(gameObject, LayerMask.GetMask("Player")))
+            {
+                GameEvents.Invoke(GameEventTypes.PLAYER_COLLISION_ENTER, GameEventLabels.CollectFrom(this));
+            }
             sm.ToggleShipEngines(false);
             rb.AddForce(avgNormal.normalized * pushback);
         }

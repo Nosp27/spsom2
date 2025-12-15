@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,9 +13,7 @@ public class Damageable : MonoBehaviour
 
     public UnityEvent onHit;
     public UnityEvent onKilled;
-
-    public EventChannel OnDestroy;
-
+    
     public float LastBeenShotAt { get; private set; }
 
     private void Start()
@@ -62,11 +61,8 @@ public class Damageable : MonoBehaviour
             deathEffectInstance.transform.SetParent(null);
             Destroy(deathEffectInstance, deathEffectDuration);
         }
-
-        if (OnDestroy)
-        {
-            OnDestroy.Invoke();
-        }
+        
+        GameEvents.Invoke(GameEventTypes.DAMAGEABLE_DESTROYED, GameEventLabels.CollectFrom(this));
         Destroy(gameObject);
     }
 }

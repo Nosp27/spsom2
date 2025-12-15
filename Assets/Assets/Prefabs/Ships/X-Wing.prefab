@@ -10020,6 +10020,7 @@ GameObject:
   - component: {fileID: 2674144901439908655}
   - component: {fileID: 2149416246924639346}
   - component: {fileID: -5568673537351171604}
+  - component: {fileID: 4027032868071973924}
   m_Layer: 3
   m_Name: X-Wing
   m_TagString: Untagged
@@ -10121,10 +10122,6 @@ MonoBehaviour:
   projectileSpeed: 60
   projectileLifetime: 3
   aimable: 1
-  fireSound: {fileID: 0}
-  muzzleFlashPrefab: {fileID: 0}
-  screenShakeIntensity: 0.1
-  screenShakeDuration: 0.05
   heatPerShot: 0.1
   heatDissipationRate: 0.3
   overheatThreshold: 1
@@ -10163,7 +10160,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868eddab1f85c42f5ac945dc1e22283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  ColorFlick: 0
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 8383725804990379676}
@@ -10200,6 +10196,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollisionPushout
   pushback: 1000
   faceThreshold: 0.5
+--- !u!114 &4027032868071973924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013865597194918985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cca8a116cb8b4b648930d54ae0dae7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameEventLabels
+  labelValues:
+  - type=player
 --- !u!1 &4735391585216400782
 GameObject:
   m_ObjectHideFlags: 0

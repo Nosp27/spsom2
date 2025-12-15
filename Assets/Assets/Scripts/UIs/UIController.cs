@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
@@ -45,8 +46,8 @@ public class UIController : MonoBehaviour
         C.SuccessfulExtractWindow.SetActive(true);
     }
 
-    public static void SpawnMessage(string text)
+    public static async UniTask SpawnMessage(string text, float validPercent, float lifetime)
     {
-        C.Messages.SpawnMessage(text);
+        await C.Messages.SpawnMessage(text, validPercent, lifetime);
     }
 }

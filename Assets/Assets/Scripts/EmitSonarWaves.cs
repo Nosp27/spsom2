@@ -15,6 +15,7 @@ public class EmitSonarWaves : MonoBehaviour
 
     private void Start()
     {
+        lastVisibleAt = Time.time;
         h = GetComponent<Hideable>();
     }
 

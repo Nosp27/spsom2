@@ -1,6 +1,7 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public abstract class BaseStartupInstruction : MonoBehaviour
 {
-    public abstract void Execute();
+    public abstract UniTask Execute();
 }

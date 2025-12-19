@@ -26,15 +26,16 @@ public class LevelController : MonoBehaviour
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("Enemy"));
     }
 
-    void Start()
+    async void Start()
     {
         flightActionMap = InputSystem.actions.FindActionMap("SpaceFlight");
         uiActionMap = InputSystem.actions.FindActionMap("UI");
         SetDialogueMode(false);
+        GameEvents.AddListener(GameEventTypes.DAMAGEABLE_DESTROYED, x => { if (x.Contains("type=player")) Gameover();});
 
         foreach (var startupInstruction in StartupInstructions)
         {
-            startupInstruction.Execute();
+            await startupInstruction.Execute();
         }
 
         // InputSystem.actions.FindAction("Pause").started += x => Pause();
@@ -61,7 +62,6 @@ public class LevelController : MonoBehaviour
 
     public static void Gameover()
     {
-        player.GetComponent<Damageable>().Die();
         EffectsController.GameoverEffect();
         UIController.ShowGameoverWindow();
     }

@@ -1,3 +1,4 @@
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject SuccessfulExtractWindow;
     [SerializeField] private GameObject FKey;
     [SerializeField] private GameObject DialogueWindow;
+    [SerializeField] private GameObject IntroWindow;
     [SerializeField] private TextTyping DialogueTyping;
     [SerializeField] private MessageLogSpawner Messages;
     
@@ -19,6 +21,14 @@ public class UIController : MonoBehaviour
     private void Awake()
     {
         C = this;
+    }
+
+    private void Start()
+    {
+        if (IntroWindow)
+        {
+            IntroWindow.SetActive(true);
+        }
     }
 
     public static void SetDialogueWindow(bool visible)
@@ -48,6 +58,10 @@ public class UIController : MonoBehaviour
 
     public static async UniTask SpawnMessage(string text, float validPercent, float lifetime)
     {
+        if (!C)
+        {
+            return;
+        }
         await C.Messages.SpawnMessage(text, validPercent, lifetime);
     }
 }

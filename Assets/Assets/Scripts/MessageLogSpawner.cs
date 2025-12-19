@@ -15,15 +15,33 @@ public class MessageLogSpawner : MonoBehaviour
     private static char RandomSymbol => symbols[Random.Range(0, symbols.Length)];
     private static float delay => Random.Range(0.015f, 0.033f);
     private static float quickDelay => Random.Range(0.01f, 0.025f);
+
+    [SerializeField] [TextArea] private string[] spawnOnStartup;
+
+    private async void Start()
+    {
+        if (spawnOnStartup == null || spawnOnStartup.Length == 0)
+        {
+            return;
+        }
+
+        foreach (var msg in spawnOnStartup)
+        {
+            await SpawnMessage(msg, 0.2f, 0);
+        }
+    }
     
     public async UniTask SpawnMessage(string text, float validPercent, float lifetime)
     {
         var go = Instantiate(prefab, transform);
         var ugui = go.GetComponent<TextMeshProUGUI>();
         await AnimateText(text, validPercent, x => ugui.SetText(x));
-        await UniTask.Delay(TimeSpan.FromSeconds(lifetime));
-        await ugui.DOFade(0, 0.3f).AsyncWaitForCompletion();
-        Destroy(go);
+        if (lifetime > 0)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(lifetime));
+            await ugui.DOFade(0, 0.3f).AsyncWaitForCompletion();
+            Destroy(go);
+        }
     }
     
     public static async UniTask AnimateText(string text, float validPercent, Action<string> textSetter)

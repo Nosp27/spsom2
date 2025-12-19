@@ -16,22 +16,6 @@ public class DialogueManager : MonoBehaviour
         GameEvents.AddListener(GameEventTypes.ENEMY_LOSES_PLAYER, OnEnemyLosePlayer);
         GameEvents.AddListener(GameEventTypes.APPROACH_MAP_BORDER, OnApproachMapBorder);
         GameEvents.AddListener(GameEventTypes.PLAYER_COLLISION_ENTER, PlayerCollisionEnter);
-        SpawnInitMessages();
-    }
-
-    private async UniTask SpawnInitMessages()
-    {
-        Msg("ПРОТОКОЛ 'ПЕРВЫЙ КОНТАКТ': АКТИВЕН", 0.4f, 5f);
-        await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-        Msg("[ЗАГРУЗКА ПАРАМЕТРОВ]", 0f, 5f);
-        await UniTask.Delay(TimeSpan.FromSeconds(1.6f));
-        Msg("Системы прицеливания: активны", 0.85f, 5f);
-        await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-        Msg("Сканеры обнаружат. Смертельно опасно. Не использовать.", 0.85f, 5f);
-        await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-        Msg("Кнопка [E] включит двигатели", 0.85f, 5f);
-        await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-        Msg("Кнопка [S] замедление", 0.85f, 5f);
     }
 
     private void OnEnemyLosePlayer(HashSet<string> labels)
@@ -99,7 +83,14 @@ public class DialogueManager : MonoBehaviour
 
     private async UniTask Msg(string text, float speed=0.7f, float lifetime=1f)
     {
-        await UIController.SpawnMessage(text, speed, lifetime);
+        try
+        {
+            await UIController.SpawnMessage(text, speed, lifetime);
+        }
+        catch (NullReferenceException e)
+        {
+            Debug.LogException(e);
+        }
     }
 
     private bool PassCooldown(int idx, float cooldown)

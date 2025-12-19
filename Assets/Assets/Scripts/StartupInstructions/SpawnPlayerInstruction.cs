@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -9,7 +10,7 @@ public class SpawnPlayerInstruction : BaseStartupInstruction
 
     public Transform location;
 
-    public override void Execute()
+    public override async UniTask Execute()
     {
         var player = Instantiate(prefab, location.position, location.rotation);
         FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
@@ -19,5 +20,6 @@ public class SpawnPlayerInstruction : BaseStartupInstruction
         var cam = FindAnyObjectByType<CinemachineCamera>();
         cam.Target.TrackingTarget = player.transform;
         LevelController.player = player;
+        await UniTask.Yield();
     }
 }

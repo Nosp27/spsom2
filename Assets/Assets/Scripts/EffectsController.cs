@@ -46,7 +46,7 @@ public class EffectsController : MonoBehaviour
         var circle = Instantiate(C.sonarWavePrefab, position, Quaternion.identity).GetComponent<MeshRenderer>();
         circle.material.SetFloat(WaveWidth, width);
         Destroy(circle.gameObject, duration + 0.1f);
-        circle.transform.DOScale(circle.transform.localScale * radius, duration);
+        circle.transform.DOScale( 2 * radius * circle.transform.localScale, duration);
         circle.material.DOFade(0, duration);
     }
 }

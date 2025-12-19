@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ public class SpawnShipInstruction : BaseStartupInstruction
     public Transform location;
     public List<GameObject> PatrolPath;
 
-    public override void Execute()
+    public override async UniTask Execute()
     {
         var enemy = Instantiate(prefab, location.position, location.rotation);
         enemy.name = $"(enemy) {enemy.name}";
@@ -27,5 +28,6 @@ public class SpawnShipInstruction : BaseStartupInstruction
                 Debug.LogError("FAILED TO ASSIGN PATROL");
             }
         }
+        await UniTask.Yield();
     }
 }

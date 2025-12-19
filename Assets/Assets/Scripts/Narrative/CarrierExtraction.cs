@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -34,7 +35,8 @@ public class CarrierExtraction : MonoBehaviour
         Destroy(dockEffect);
         await MovePlayerToDockPoints();
         DestroyObjectsAfterDockDone();
-        await FlyAway();
+        FlyAway();
+        await UniTask.Delay(TimeSpan.FromSeconds(1f));
         LevelController.SuccessfulExtraction();
     }
 

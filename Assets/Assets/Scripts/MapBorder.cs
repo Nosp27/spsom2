@@ -65,6 +65,6 @@ public class MapBorder : MonoBehaviour
 
     private void InvokeGameover()
     {
-        LevelController.Gameover();
+        LevelController.player.GetComponent<Damageable>().Die();
     }
 }

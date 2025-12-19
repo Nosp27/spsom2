@@ -30,7 +30,15 @@ public class GameEvents : MonoBehaviour
     {
         C = this;
     }
-    
+
+    private void OnDestroy()
+    {
+        foreach (var kv in Catalog)
+        {
+            kv.Value.RemoveAllListeners();
+        }
+    }
+
     private UnityEvent<HashSet<string>> ResolveEvent(GameEventTypes et)
     {
         return Catalog[et];

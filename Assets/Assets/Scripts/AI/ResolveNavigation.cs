@@ -1,6 +1,7 @@
 using System;
 using Unity.Behavior;
 using Unity.Properties;
+using Unity.VisualScripting;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
 

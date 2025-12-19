@@ -15,14 +15,15 @@ public class ColorChange : MonoBehaviour
     {
         if (allRenderers == null)
         {
-            allRenderers = GetComponentsInChildren<Renderer>();
+            allRenderers = GetComponentsInChildren<Renderer>()
+                .Where(x => x.gameObject.layer != LayerMask.NameToLayer("UI")).ToArray();
         }
 
         return allRenderers;
     }
-    
-    
-    public async UniTask Tweak(Color target, float speed = 1f, bool tween=true)
+
+
+    public async UniTask Tweak(Color target, float speed = 1f, bool tween = true)
     {
         List<Task> tasks = new List<Task>();
         foreach (var r in EnsureAllRenderers())
@@ -33,6 +34,7 @@ public class ColorChange : MonoBehaviour
                 {
                     continue;
                 }
+
                 if (tween)
                 {
                     tasks.Add(mat.DOColor(target, 1f / speed).AsyncWaitForCompletion());
@@ -56,7 +58,7 @@ public class ColorChange : MonoBehaviour
         {
             return;
         }
-        
+
         flickInProgress = true;
         foreach (var r in EnsureAllRenderers())
         {

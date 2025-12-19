@@ -16,16 +16,11 @@ public class FlyTo : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Vector3> TargetPosition;
 
-    protected override Status OnUpdate()
+    protected override Status OnStart()
     {
         if (TargetPosition.Value == default)
         {
             return Status.Failure;
-        }
-        
-        if (Vector3.Distance(TargetPosition.Value, Self.Value.transform.position) < 3)
-        {
-            return Status.Success;
         }
         
         Self.Value.GetComponent<ShipMovement>().SetTarget(TargetPosition.Value);

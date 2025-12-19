@@ -206,6 +206,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7541026327602982196}
+    - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2410967233142947888}
   m_SourcePrefab: {fileID: 100100000, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
 --- !u!1 &2000559219141346088 stripped
 GameObject:
@@ -280,7 +283,7 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 8287447028293697765
   - rid: 8287447199464030319
-  m_OriginalGraph: {fileID: -1678532591076404003, guid: e37bc8f5d507649bea529424e38ce95f, type: 2}
+  m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
@@ -302,3 +305,21 @@ MonoBehaviour:
           m_Value1: 13934833246255160293
         Name: GameEventLabels
         m_Value: {fileID: 4663615850301693788}
+--- !u!114 &2410967233142947888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000559219141346088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a532417b213a94cf59dfa491356bf198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmitSonarWaves
+  interval: 3
+  jitter: 5
+  radius: 40
+  duration: 1.2
+  hideDelay: 3
+  width: 3

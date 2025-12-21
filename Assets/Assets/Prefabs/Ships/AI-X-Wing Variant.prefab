@@ -207,9 +207,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 7541026327602982196}
-    - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1411871414475669811}
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
@@ -218,6 +215,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2410967233142947888}
+    - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7541026327602982196}
   m_SourcePrefab: {fileID: 100100000, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
 --- !u!114 &1987655831322884933 stripped
 MonoBehaviour:
@@ -235,44 +235,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
   m_PrefabInstance: {fileID: 3204161034927169377}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7541026327602982196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000559219141346088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -4459735553608003265, guid: 38740eb917d2c4e349424c88d7093ba1, type: 2}
-  m_BlackboardVariableOverridesList:
-  - rid: 8287447028293697765
-  - rid: 8287447199464030319
-  m_OriginalGraph: {fileID: 0}
-  m_IsInitialised: 0
-  m_IsStarted: 0
-  references:
-    version: 2
-    RefIds:
-    - rid: 8287447028293697765
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 1
-          m_Value1: 0
-        Name: Self
-        m_Value: {fileID: 2000559219141346088}
-    - rid: 8287447199464030319
-      type: {class: 'BlackboardVariable`1[[GameEventLabels, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 13884079336772954218
-          m_Value1: 13934833246255160293
-        Name: GameEventLabels
-        m_Value: {fileID: 1987655831322884933}
 --- !u!114 &-1411871414475669811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328,3 +290,68 @@ MonoBehaviour:
   duration: 1.2
   hideDelay: 3
   width: 3
+--- !u!114 &7541026327602982196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000559219141346088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -4459735553608003265, guid: 38740eb917d2c4e349424c88d7093ba1, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 8287447028293697765
+  - rid: 8287447199464030319
+  - rid: 8287447340507463744
+  - rid: 8287447340507463883
+  - rid: 8287447340507464073
+  m_OriginalGraph: {fileID: 0}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 8287447028293697765
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 2000559219141346088}
+    - rid: 8287447199464030319
+      type: {class: 'BlackboardVariable`1[[GameEventLabels, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 13884079336772954218
+          m_Value1: 13934833246255160293
+        Name: GameEventLabels
+        m_Value: {fileID: 1987655831322884933}
+    - rid: 8287447340507463744
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5260136916768572693
+          m_Value1: 12382838316297648148
+        Name: SpotRange
+        m_Value: 30
+    - rid: 8287447340507463883
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16150993982408606764
+          m_Value1: 3278070173348352072
+        Name: LoseRange
+        m_Value: 70
+    - rid: 8287447340507464073
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 966369606871401832
+          m_Value1: 14712514404579984623
+        Name: AttackRange
+        m_Value: 25

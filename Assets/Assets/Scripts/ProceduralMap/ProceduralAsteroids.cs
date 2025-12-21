@@ -97,7 +97,6 @@ public class ProceduralAsteroids : MonoBehaviour
             for (int j = 0; j < mapJSize; j++)
             {
                 var value = Mathf.PerlinNoise(i * noiseScale, j * noiseScale);
-                print($"{i*noiseScale}, {j*noiseScale}: {value}");
                 if (value > minBound && value < maxBound)
                 {
                     GenerateNode(i, j);
@@ -111,9 +110,15 @@ public class ProceduralAsteroids : MonoBehaviour
         int prefabIdx = Random.Range(0, prefabList.Length);
         var prefab = prefabList[prefabIdx];
         GameObject go = Instantiate(prefab, map.transform);
-        go.transform.localPosition = new Vector3(i * mapCellScale, 0, j * mapCellScale);
+        go.transform.localPosition = CellPosition(i, j);
         go.transform.rotation = Random.rotation;
         go.name = $"node_{i}_{j}";
+    }
+
+    private Vector3 CellPosition(int i, int j)
+    {
+        Vector3 startPoint = new Vector3(-mapCellScale * mapISize / 2, 0, -mapCellScale * mapJSize / 2);
+        return startPoint + new Vector3(i * mapCellScale, 0, j * mapCellScale);
     }
 
     // private void OnDrawGizmosSelected()

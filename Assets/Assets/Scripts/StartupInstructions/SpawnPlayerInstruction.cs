@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Unity.AppUI.MVVM;
 using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -12,6 +14,10 @@ public class SpawnPlayerInstruction : BaseStartupInstruction
 
     public override async UniTask Execute()
     {
+        if (!Application.isPlaying)
+        {
+            return;
+        }
         var player = Instantiate(prefab, location.position, location.rotation);
         FindFirstObjectByType<VisibilityField>().controller = player.GetComponent<VisibilityController>();
         player.name = $"(player) {player.name}";

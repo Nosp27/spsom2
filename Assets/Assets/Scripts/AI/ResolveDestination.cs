@@ -2,6 +2,7 @@ using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Action = Unity.Behavior.Action;
 
 
@@ -15,10 +16,11 @@ public class ResolveDestination : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<GameEventLabels> gameEventLabels;
-    
+
     [SerializeReference] public BlackboardVariable<Vector3> Destination;
     [SerializeReference] public BlackboardVariable<float> MinForwardProjection;
-    [SerializeReference] public BlackboardVariable<float> DistanceThreshold;
+    [SerializeReference] public BlackboardVariable<float> spotDistanceThreshold;
+    [SerializeReference] public BlackboardVariable<float> loseDistanceThreshold;
     [SerializeReference] public BlackboardVariable<bool> ResolveAlways;
     [SerializeReference] public BlackboardVariable<bool> HasViewOnTarget;
 
@@ -35,19 +37,24 @@ public class ResolveDestination : Action
         if (ResolveAlways && ResolveAlways.Value)
         {
             HasViewOnTarget.Value = true;
-            Destination.Value = player.position - player.forward * 10 - player.right * 4;            
+            Destination.Value = player.position - player.forward * 10 - player.right * 4;
             return Status.Success;
         }
-        
+
         var proj = Vector3.Dot((player.position - self.position).normalized, self.forward);
         var distance = Vector3.Distance(player.position, self.position);
         var canSee = CanSee(self.position, player.position);
-        if (proj >= MinForwardProjection.Value && distance < DistanceThreshold.Value && canSee)
+        if (
+            proj >= MinForwardProjection.Value 
+            && (distance < spotDistanceThreshold.Value || HasViewOnTarget && distance < loseDistanceThreshold.Value) 
+            && canSee
+        )
         {
             if (!HasViewOnTarget.Value)
             {
                 GameEvents.Invoke(GameEventTypes.ENEMY_TRACKS_PLAYER, gameEventLabels.Value.labels);
             }
+
             HasViewOnTarget.Value = true;
             Destination.Value = player.position - player.forward * 10 - player.right * 4;
             return Status.Success;
@@ -57,6 +64,7 @@ public class ResolveDestination : Action
         {
             GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, gameEventLabels.Value.labels);
         }
+
         HasViewOnTarget.Value = false;
         return Status.Failure;
     }

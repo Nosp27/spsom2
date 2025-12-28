@@ -9,6 +9,7 @@ using Action = Unity.Behavior.Action;
 [NodeDescription(
     name: "Fly to position",
     description: "Get position from blackboard and fly to it",
+    story: "Fly to [TargetPosition]",
     category: "Action/Ship",
     id: "8830EEA2-8B97-4288-AF80-6931D61BF146")]
 public class FlyTo : Action
@@ -22,7 +23,7 @@ public class FlyTo : Action
         {
             return Status.Failure;
         }
-        
+
         Self.Value.GetComponent<ShipMovement>().SetTarget(TargetPosition.Value);
 
         return Status.Success;

@@ -19,11 +19,12 @@ public class FireOneShot : Action
     protected override Status OnUpdate()
     {
         var TargetGameObject = LevelController.player;
-        var wl = Self.Value.GetComponent<ShipWeaponLayout>();
         if (!TargetGameObject)
         {
             return Status.Failure;
         }
+        
+        var wl = Self.Value.GetComponent<ShipWeaponLayout>();
 
         var target = TargetGameObject;
 

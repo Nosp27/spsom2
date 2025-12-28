@@ -65,4 +65,9 @@ public class Damageable : MonoBehaviour
         GameEvents.Invoke(GameEventTypes.DAMAGEABLE_DESTROYED, GameEventLabels.CollectFrom(this));
         Destroy(gameObject);
     }
+
+    public bool BeenHitRecently(float time)
+    {
+        return Time.time < LastBeenShotAt + time;
+    }
 }

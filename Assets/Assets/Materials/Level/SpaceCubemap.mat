@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BackTex:
-        m_Texture: {fileID: 2800000, guid: d43af5ea13b1c411bb4f2d95d6fdbf00, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3b617ed4f748c42c48d6772bfd8cf5b8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -62,7 +62,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DownTex:
-        m_Texture: {fileID: 2800000, guid: 1acbb78cde9e7455f808390b17a46383, type: 3}
+        m_Texture: {fileID: 2800000, guid: eed444d5e21b2452a9768925f1ee7b9a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -70,11 +70,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FrontTex:
-        m_Texture: {fileID: 2800000, guid: e99426f468cd9413a8e4b14b404580a3, type: 3}
+        m_Texture: {fileID: 2800000, guid: c84d95a6b5e2c42988528ead0ffabe72, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _LeftTex:
-        m_Texture: {fileID: 2800000, guid: 066beb73d152e48438cb404b68b6351d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 778c31b325ee04e81b017f215c2b7804, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -94,7 +94,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RightTex:
-        m_Texture: {fileID: 2800000, guid: da0d565393592470d8b18f9048870af1, type: 3}
+        m_Texture: {fileID: 2800000, guid: c690773498b68405198970bb36e596c6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -106,7 +106,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _UpTex:
-        m_Texture: {fileID: 2800000, guid: f385f8cc520da4ae0ab99cb791f4ee5e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 21e4e6e3337a64baa9ba7a37700edbff, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -147,7 +147,7 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Rotation: 0
+    - _Rotation: 180
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

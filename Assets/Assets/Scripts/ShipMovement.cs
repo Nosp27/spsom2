@@ -1,10 +1,14 @@
 using System;
+using Assets.Scripts;
+using Assets.Scripts.AI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ShipMovement : MonoBehaviour
 {
     public bool inputControlled = true;
+
+    public bool UseAvoidance = false;
 
     [Header("Movement Settings")] [SerializeField]
     private float maxSpeed = 25f;
@@ -34,6 +38,8 @@ public class ShipMovement : MonoBehaviour
     private float speedMultiplier = 1f;
     private bool enginesEnabled = true;
     public bool EnginesEnabled => enginesEnabled;
+    public Vector3 lastAvoidPoint;
+    private Vector3 flightDestination;
 
     private InputAction toggleEngineAction;
     private InputAction brakeAction;
@@ -88,8 +94,17 @@ public class ShipMovement : MonoBehaviour
 
     void Update()
     {
-        UpdateTarget();
+        if (inputControlled)
+        {
+            UpdateTargetForPlayerInput();    
+        }
+        if (!inputControlled && UseAvoidance)
+        {
+            UpdateAvoidPoint();
+        }
+        
         UpdateEngineParticles();
+        
         if (inputControlled && toggleEngineAction.WasPressedThisFrame())
         {
             ToggleShipEngines(null);
@@ -113,10 +128,11 @@ public class ShipMovement : MonoBehaviour
         }
 
         targetDirection = target - transform.position;
+        flightDestination = target;
         this.speedMultiplier = Mathf.Clamp01(speedMultiplier);
     }
 
-    private void UpdateTarget()
+    private void UpdateTargetForPlayerInput()
     {
         if (!inputControlled)
         {
@@ -124,6 +140,16 @@ public class ShipMovement : MonoBehaviour
         }
 
         targetDirection = CursorController.PlayerToPointerDirection;
+    }
+
+    private void UpdateAvoidPoint()
+    {
+        var newAvoidPoint = Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint);
+        if (newAvoidPoint != default)
+        {
+            lastAvoidPoint = newAvoidPoint;
+            targetDirection = lastAvoidPoint - transform.position;
+        }
     }
 
     public void ToggleShipEngines(bool? targetState)

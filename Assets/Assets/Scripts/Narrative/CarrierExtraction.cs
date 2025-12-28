@@ -10,18 +10,13 @@ public class CarrierExtraction : MonoBehaviour
     public GameObject arriveEffect;
     public GameObject dockEffect;
     public GameObject flyAwayEffect;
-    public Transform arrivePoint;
     [SerializeField] private Transform[] dockPoints;
     [SerializeField] private PlayerTrigger waypoint;
-    [SerializeField] private PlayerTrigger extractionTrigger;
 
     private InputAction useKey;
 
     private async void Start()
     {
-        useKey = InputSystem.actions.FindAction("Use");
-        extractionTrigger.onEnter.AddListener(_ => UIController.HighlightFKey(true));
-        extractionTrigger.onExit.AddListener(_ => UIController.HighlightFKey(false));
         await ExtractionFlow();
     }
 
@@ -30,9 +25,7 @@ public class CarrierExtraction : MonoBehaviour
         await waypoint.AsyncWaitForEnter();
         arriveEffect.SetActive(true);
         await Arrive();
-        await UniTask.WaitUntil(() => extractionTrigger.Entered && useKey.WasPressedThisFrame());
-        UIController.HighlightFKey(false);
-        Destroy(dockEffect);
+        await StopPlayer();
         await MovePlayerToDockPoints();
         DestroyObjectsAfterDockDone();
         FlyAway();
@@ -42,12 +35,13 @@ public class CarrierExtraction : MonoBehaviour
 
     private async UniTask Arrive()
     {
+        var arrivePoint = LevelController.player.transform;
         transform.position = arrivePoint.position - arrivePoint.forward * 100;
         transform.LookAt(arrivePoint.position);
         await transform.DOMove(arrivePoint.position, 1f).SetEase(Ease.OutExpo).AsyncWaitForCompletion();
     }
 
-    private async UniTask MovePlayerToDockPoints()
+    private async UniTask StopPlayer()
     {
         var player = LevelController.player;
         if (!player)
@@ -57,6 +51,21 @@ public class CarrierExtraction : MonoBehaviour
 
         player.GetComponent<ShipMovement>().enabled = false;
         player.GetComponentsInChildren<Collider>().Select(x => x.enabled = false).ToArray();
+
+        var rb = player.GetComponent<Rigidbody>();
+        rb.linearDamping = 15f;
+        await UniTask.WaitUntil(() => rb.linearVelocity.magnitude < 0.05f);
+        rb.linearVelocity = Vector3.zero;
+    }
+
+    private async UniTask MovePlayerToDockPoints()
+    {
+        var player = LevelController.player;
+        if (!player)
+        {
+            return;
+        }
+        
         foreach (var point in dockPoints)
         {
             if (!player)
@@ -79,6 +88,7 @@ public class CarrierExtraction : MonoBehaviour
         {
             flyAwayEffect.SetActive(true);
         }
-        await transform.DOMove(transform.forward * 500, 6).SetEase(Ease.InOutQuint).AsyncWaitForCompletion();
+        await transform.DOMove(Vector3.down * 30, 2).SetEase(Ease.InOutQuint).AsyncWaitForCompletion();
+        await transform.DOMove(transform.forward * 500, 6).AsyncWaitForCompletion();
     }
 }

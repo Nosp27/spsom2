@@ -5014,7 +5014,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 25
+  m_Intensity: 12
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -10063,6 +10063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipPhysicalMovement
   inputControlled: 1
+  UseAvoidance: 0
   maxSpeed: 12
   acceleration: 2
   deceleration: 6
@@ -10074,6 +10075,7 @@ MonoBehaviour:
   - {fileID: 8897419533498638410}
   - {fileID: 2606956483591168746}
   mesh: {fileID: 7089243088698769814}
+  lastAvoidPoint: {x: 0, y: 0, z: 0}
 --- !u!54 &8877298238663229878
 Rigidbody:
   m_ObjectHideFlags: 0

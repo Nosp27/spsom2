@@ -50,19 +50,10 @@ public class ResolveDestination : Action
             && canSee
         )
         {
-            if (!HasViewOnTarget.Value)
-            {
-                GameEvents.Invoke(GameEventTypes.ENEMY_TRACKS_PLAYER, gameEventLabels.Value.labels);
-            }
 
             HasViewOnTarget.Value = true;
             Destination.Value = player.position - player.forward * 10 - player.right * 4;
             return Status.Success;
-        }
-
-        if (HasViewOnTarget.Value)
-        {
-            GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, gameEventLabels.Value.labels);
         }
 
         HasViewOnTarget.Value = false;

@@ -32,6 +32,14 @@ PrefabInstance:
       propertyPath: OnDestroy
       value: 
       objectReference: {fileID: 11400000, guid: db70a98cdf560415186fe6d520cdb133, type: 2}
+    - target: {fileID: 2674144901439908655, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: currentHealth
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674144901439908655, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: initialHealth
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3222963004871786855, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -115,6 +123,10 @@ PrefabInstance:
     - target: {fileID: 6794196677953254279, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: maxSpeed
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6794196677953254279, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      propertyPath: UseAvoidance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6794196677953254279, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       propertyPath: acceleration
@@ -218,18 +230,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7541026327602982196}
+    - targetCorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7956397512300945080}
   m_SourcePrefab: {fileID: 100100000, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
---- !u!114 &1987655831322884933 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4027032868071973924, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
-  m_PrefabInstance: {fileID: 3204161034927169377}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000559219141346088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cca8a116cb8b4b648930d54ae0dae7c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameEventLabels
 --- !u!1 &2000559219141346088 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4013865597194918985, guid: 8ad963dc472bd4c5994647ce5fdab12d, type: 3}
@@ -305,7 +309,6 @@ MonoBehaviour:
   m_Graph: {fileID: -4459735553608003265, guid: 38740eb917d2c4e349424c88d7093ba1, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 8287447028293697765
-  - rid: 8287447199464030319
   - rid: 8287447340507463744
   - rid: 8287447340507463883
   - rid: 8287447340507464073
@@ -323,14 +326,6 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 2000559219141346088}
-    - rid: 8287447199464030319
-      type: {class: 'BlackboardVariable`1[[GameEventLabels, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 13884079336772954218
-          m_Value1: 13934833246255160293
-        Name: GameEventLabels
-        m_Value: {fileID: 1987655831322884933}
     - rid: 8287447340507463744
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -355,3 +350,15 @@ MonoBehaviour:
           m_Value1: 14712514404579984623
         Name: AttackRange
         m_Value: 25
+--- !u!114 &-7956397512300945080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000559219141346088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23cd5ee9a3fda48488bc5148e1b782c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawBlackboardGizmos

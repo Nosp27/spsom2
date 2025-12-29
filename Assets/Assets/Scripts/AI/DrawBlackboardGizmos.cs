@@ -33,6 +33,10 @@ public class DrawBlackboardGizmos : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        if (bbr == null)
+        {
+            return;
+        }
         foreach (var kv in AllPoints())
         {
             var name_ = kv.Key;
@@ -40,5 +44,11 @@ public class DrawBlackboardGizmos : MonoBehaviour
             Gizmos.DrawSphere(val_, 0.25f);
             Handles.Label(val_ + Vector3.up * 2f, name_);
         }
+
+
+        var speedMsg = new string('#', (int)GetComponent<Rigidbody>().linearVelocity.magnitude);
+        var speedMultiplierMsg = GetComponent<ShipMovement>().totalSpeedMultiplier.ToString();
+        var shipMsg = $"{speedMultiplierMsg}\n v: {speedMsg}";
+        Handles.Label(transform.position + Vector3.forward * 5, shipMsg);
     }
 }

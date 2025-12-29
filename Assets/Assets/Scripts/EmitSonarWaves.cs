@@ -21,7 +21,7 @@ public class EmitSonarWaves : MonoBehaviour
 
     private void Update()
     {
-        if (!h.isVisible && (nextSpawnTime == 0 || Time.time > nextSpawnTime) &&
+        if (!h.isRendered && (nextSpawnTime == 0 || Time.time > nextSpawnTime) &&
             (Time.time > lastVisibleAt + hideDelay))
         {
             nextSpawnTime = Time.time + interval + Random.value * jitter;

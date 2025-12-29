@@ -14,7 +14,7 @@ public class Hideable : MonoBehaviour
     private bool pinned;
 
     private bool oldIsRendered;
-    private bool isRendered => isVisible || ((remembered || pinned) && pinnable);
+    public bool isRendered => isVisible || ((remembered || pinned) && pinnable);
 
     public UnityEvent onHide { get; private set; }
     public UnityEvent onReveal { get; private set; }

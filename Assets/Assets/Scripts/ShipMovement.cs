@@ -9,6 +9,9 @@ public class ShipMovement : MonoBehaviour
     public bool inputControlled = true;
 
     public bool UseAvoidance = false;
+    public float navRadius = 3f;
+
+    public bool ReduceSpeed = false;
 
     [Header("Movement Settings")] [SerializeField]
     private float maxSpeed = 25f;
@@ -46,6 +49,8 @@ public class ShipMovement : MonoBehaviour
 
     // Braking
     private float speedMultiplierOverride = 1f;
+
+    public float totalSpeedMultiplier => speedMultiplier * speedMultiplierOverride;
 
 
     void Start()
@@ -127,9 +132,19 @@ public class ShipMovement : MonoBehaviour
             return;
         }
 
+        
+        speedMultiplier = Mathf.Clamp01(speedMultiplier);
+        if (ReduceSpeed)
+        {
+            this.speedMultiplier = speedMultiplier * ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
+        }
+        else
+        {
+            this.speedMultiplier = speedMultiplier;
+        }
+
         targetDirection = target - transform.position;
         flightDestination = target;
-        this.speedMultiplier = Mathf.Clamp01(speedMultiplier);
     }
 
     private void UpdateTargetForPlayerInput()
@@ -144,7 +159,7 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateAvoidPoint()
     {
-        var newAvoidPoint = Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint);
+        var newAvoidPoint = Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint, navRadius);
         if (newAvoidPoint != default)
         {
             lastAvoidPoint = newAvoidPoint;
@@ -183,7 +198,7 @@ public class ShipMovement : MonoBehaviour
             lerpFactor *= lerpFactor;
             var dampedAcceleration =
                 Mathf.Lerp(acceleration, acceleration * 0.2f, lerpFactor);
-            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * (speedMultiplier * speedMultiplierOverride),
+            currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * totalSpeedMultiplier,
                 dampedAcceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
             velocity = Vector3.Lerp(velocity, desiredVelocity, dampedAcceleration * Time.fixedDeltaTime);
@@ -238,6 +253,17 @@ public class ShipMovement : MonoBehaviour
             main.startSizeMultiplier = Mathf.Lerp(.7f, 1f, engineIntensity);
             main.startLifetime = Mathf.Lerp(0.2f, 0.4f, engineIntensity);
         }
+    }
+
+    float ReduceSpeedMultiplier(float distance)
+    {
+        return distance switch
+        {
+            < 15 => 0.1f,
+            < 30 => 0.5f,
+            < 50 => 0.9f,
+            _ => 1f
+        };
     }
 
 //     void OnDrawGizmos()

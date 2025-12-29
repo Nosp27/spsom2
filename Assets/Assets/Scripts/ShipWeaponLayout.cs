@@ -36,8 +36,8 @@ public class ShipWeaponLayout : MonoBehaviour
     private Vector3 currentAimTarget;
     
     // Public events for UI
-    public System.Action<float> OnHeatChanged;
-    public System.Action<bool> OnOverheatChanged;
+    public Action<float> OnHeatChanged;
+    public Action<bool> OnOverheatChanged;
 
     private InputAction attackAction;
     

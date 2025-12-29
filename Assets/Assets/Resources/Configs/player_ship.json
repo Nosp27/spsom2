@@ -1,0 +1,16 @@
+{
+  "prefabPath": "RawShips/X-Wing",
+  "inputControlled": true,
+  "health": 100,
+  "eventLabels": [
+    "type=player"
+  ],
+  "mass": 300.0,
+  "maxSpeed": 12.0,
+  "acceleration": 1.0,
+  "deceleration": 6.0,
+  "rotationSpeed": 2.0,
+  "lateralDriftCompensation": 0.8,
+  "tiltAmount": 0.5,
+  "maxTiltAngle": 20.0
+}

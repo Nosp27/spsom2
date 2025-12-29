@@ -10063,7 +10063,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipPhysicalMovement
   inputControlled: 1
-  UseAvoidance: 0
+  useAvoidance: 0
+  navRadius: 0
+  reduceSpeed: 0
   maxSpeed: 12
   acceleration: 2
   deceleration: 6
@@ -10075,7 +10077,6 @@ MonoBehaviour:
   - {fileID: 8897419533498638410}
   - {fileID: 2606956483591168746}
   mesh: {fileID: 7089243088698769814}
-  lastAvoidPoint: {x: 0, y: 0, z: 0}
 --- !u!54 &8877298238663229878
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10144,7 +10145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisibilityController
   playerControlled: 1
-  range: 150
+  viewRange: 50
   viewAllRange: 15
   viewAngle: 90
   obstacleMask:
@@ -10210,8 +10211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cca8a116cb8b4b648930d54ae0dae7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameEventLabels
-  labelValues:
-  - type=player
+  _labelValues: []
 --- !u!1 &4735391585216400782
 GameObject:
   m_ObjectHideFlags: 0

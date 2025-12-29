@@ -1,0 +1,21 @@
+{
+  "prefabPath": "RawShips/X-Wing",
+  "inputControlled": false,
+  "health": 100,
+  "eventLabels": [
+    "type=enemy"
+  ],
+  "mass": 300.0,
+  "maxSpeed": 12.0,
+  "aiGraphPath": "AI/Enemy",
+  "aiSpotRange": 50.0,
+  "aiLoseRange": 100.0,
+  "aiAttackRange": 30.0,
+  "useAvoidance": true,
+  "navRadius": 3.0,
+  "reduceSpeed": true,
+  "viewRange": 100.0,
+  "viewAllRange": 5.0,
+  "viewAngle": 90.0,
+  "sonarWaves": true
+}

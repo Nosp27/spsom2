@@ -1,0 +1,202 @@
+using System;
+using Unity.AppUI.Core;
+using Unity.Behavior;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Assets.Scripts.Configuration
+{
+    [Serializable]
+    public class ShipConf
+    {
+        public string prefabPath;
+        public bool inputControlled = false;
+        public float viewRange = 100;
+        public int health = 100;
+        public string[] eventLabels = { "test=sample" };
+
+        public string aiGraphPath = "";
+        public float aiSpotRange = 50;
+        public float aiLoseRange = 100;
+        public float aiAttackRange = 30;
+
+        public float mass = 300;
+        public bool useAvoidance = true;
+        public float navRadius = 3f;
+        public bool reduceSpeed = false;
+        public float maxSpeed = 12;
+        public float acceleration = 1;
+        public float deceleration = 6;
+        public float rotationSpeed = 2;
+        public float lateralDriftCompensation = 0.8f;
+        public float tiltAmount = 0.5f;
+        public float maxTiltAngle = 20;
+
+        public float viewAllRange = 15;
+        public float viewAngle = 90;
+
+        public bool sonarWaves = true;
+        public string sonarWaveResource = "UIs/SonarWave";
+        public float sonarWavesInterval = 5f;
+        public float sonarWavesJitter = 3f;
+        public float sonarWaveRadius = 17f;
+        public float sonarWaveDuration = 1.2f;
+        public float sonarWaveHideDelay = 3;
+        public int sonarWaveWidth = 3;
+
+        private GameObject LoadPrefab(string path)
+        {
+            return Resources.Load<GameObject>(path);
+        }
+
+        void SetupRigidbody(GameObject instance)
+        {
+            var rb = instance.AddComponent<Rigidbody>();
+            rb.mass = mass;
+            rb.useGravity = false;
+            rb.isKinematic = false;
+            rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX |
+                             RigidbodyConstraints.FreezeRotationZ;
+        }
+
+        void SetupShipWeaponLayout(GameObject instance)
+        {
+            var swl = instance.AddComponent<ShipWeaponLayout>();
+            swl.inputControlled = inputControlled;
+        }
+
+        void SetupShipMovement(GameObject instance)
+        {
+            var sm = instance.AddComponent<ShipMovement>();
+            sm.inputControlled = inputControlled;
+            sm.useAvoidance = useAvoidance;
+            sm.navRadius = navRadius;
+            sm.reduceSpeed = inputControlled ? false : reduceSpeed;
+            sm.maxSpeed = maxSpeed;
+            sm.acceleration = acceleration;
+            sm.deceleration = deceleration;
+            sm.rotationSpeed = rotationSpeed;
+            sm.lateralDriftCompensation = lateralDriftCompensation;
+            sm.tiltAmount = tiltAmount;
+            sm.maxTiltAngle = maxTiltAngle;
+
+            sm.mesh = instance.transform.Find("mesh").gameObject;
+            sm.engineParticles = instance.transform.Find("engineParticles").GetComponentsInChildren<ParticleSystem>();
+        }
+
+        private void SetupVisibilityController(GameObject instance)
+        {
+            var vis = instance.AddComponent<VisibilityController>();
+            vis.viewRange = viewRange;
+            vis.viewAllRange = viewAllRange;
+            vis.playerControlled = inputControlled;
+            vis.viewAngle = viewAngle;
+            vis.obstacleMask = LayerMask.GetMask("Default");
+        }
+
+        private void SetupDamageable(GameObject instance)
+        {
+            var dam = instance.AddComponent<Damageable>();
+            dam.initialHealth = health;
+            dam.currentHealth = health;
+            dam.deathEffectInstance = instance.transform.Find("deathEffect")?.gameObject;
+        }
+
+        private void SetupGameEventLabels(GameObject instance)
+        {
+            var gel = instance.AddComponent<GameEventLabels>();
+            gel._labelValues = eventLabels;
+        }
+
+        private void SetupHidable(GameObject instance)
+        {
+            instance.AddComponent<ColorChange>();
+            var h = instance.AddComponent<Hideable>();
+            h.controlColor = true;
+            h.pinnable = true;
+        }
+
+        private void SetupEmitSonarWave(GameObject instance)
+        {
+            var sw = instance.AddComponent<EmitSonarWaves>();
+            sw.sonarWavePrefab = LoadPrefab(sonarWaveResource);
+            sw.interval = sonarWavesInterval;
+            sw.jitter = sonarWavesJitter;
+            sw.radius = sonarWaveRadius;
+            sw.duration = sonarWaveDuration;
+            sw.hideDelay = sonarWaveHideDelay;
+            sw.width = sonarWaveWidth;
+        }
+        
+        private void SetupAIGraph(GameObject instance)
+        {
+            var graph = Resources.Load<BehaviorGraph>(aiGraphPath);
+            var ai = instance.AddComponent<BehaviorGraphAgent>();
+            ai.Graph = graph;
+
+            foreach (var bv in ai.Graph.BlackboardReference.Blackboard.Variables)
+            {
+                Optional<float> value = bv.Name.ToLower() switch
+                {
+                    "spotrange" => aiSpotRange,
+                    "loserange" => aiLoseRange,
+                    "attackrange" => aiAttackRange,
+                    _ => Optional<float>.none,
+                };
+                if (!value.IsSet)
+                {
+                    continue;
+                }
+
+                ai.Graph.BlackboardReference.SetVariableValue(bv.Name, value.Value);
+            }
+
+            instance.AddComponent<DrawBlackboardGizmos>();
+        }
+
+        private void SetupLayers(GameObject instance)
+        {
+            var layer = inputControlled ? LayerMask.NameToLayer("Player") : LayerMask.NameToLayer("Enemy");
+            foreach (var tr in instance.GetComponentsInChildren<Transform>())
+            {
+                tr.gameObject.layer = layer;
+            }
+        }
+        
+        // ReSharper disable Unity.PerformanceAnalysis
+        public GameObject Build()
+        {
+            var prefab = LoadPrefab(prefabPath);
+            var instance = Object.Instantiate(prefab);
+
+            SetupLayers(instance);
+            SetupRigidbody(instance);
+            SetupShipWeaponLayout(instance);
+            SetupShipMovement(instance);
+            SetupVisibilityController(instance);
+            SetupDamageable(instance);
+            SetupGameEventLabels(instance);
+
+            if (inputControlled)
+            {
+                instance.AddComponent<CollisionPushout>();
+            }
+            else
+            {
+                SetupHidable(instance);
+
+                if (sonarWaves)
+                {
+                    SetupEmitSonarWave(instance);
+                }
+
+                if (aiGraphPath.Length > 0)
+                {
+                    SetupAIGraph(instance);
+                }
+            }
+
+            return instance;
+        }
+    }
+}

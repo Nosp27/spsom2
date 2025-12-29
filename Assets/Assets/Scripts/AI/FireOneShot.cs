@@ -26,6 +26,11 @@ public class FireOneShot : Action
         
         var wl = Self.Value.GetComponent<ShipWeaponLayout>();
 
+        if (!wl)
+        {
+            return Status.Failure;
+        }
+
         var target = TargetGameObject;
 
         if (Vector3.Distance(target.transform.position, Self.Value.transform.position) > FireRange)

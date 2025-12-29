@@ -1,36 +1,26 @@
 using System;
 using Assets.Scripts;
-using Assets.Scripts.AI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ShipMovement : MonoBehaviour
 {
-    public bool inputControlled = true;
-
-    public bool UseAvoidance = false;
-    public float navRadius = 3f;
-
-    public bool ReduceSpeed = false;
-
-    [Header("Movement Settings")] [SerializeField]
-    private float maxSpeed = 25f;
-
-    [SerializeField] private float acceleration = 8f;
-    [SerializeField] private float deceleration = 6f;
-
-    [Header("Rotation Settings")] [SerializeField]
-    private float rotationSpeed = 2.5f;
-
-    [SerializeField] private float lateralDriftCompensation = 2f;
-
-    [Header("Visual Feedback")] [SerializeField]
-    private float tiltAmount = .5f;
-
-    [SerializeField] private float maxTiltAngle = 20f;
-    [SerializeField] private ParticleSystem[] engineParticles;
-    [SerializeField] private GameObject mesh;
-
+    // Configuration
+    public bool inputControlled;
+    public bool useAvoidance;
+    public float navRadius;
+    public bool reduceSpeed;
+    public float maxSpeed;
+    public float acceleration;
+    public float deceleration;
+    public float rotationSpeed;
+    public float lateralDriftCompensation;
+    public float tiltAmount;
+    public float maxTiltAngle;
+    
+    public ParticleSystem[] engineParticles;
+    public GameObject mesh;
+    
     private Rigidbody rb;
     private float rbInitialDrag;
     private Vector3 velocity;
@@ -41,7 +31,7 @@ public class ShipMovement : MonoBehaviour
     private float speedMultiplier = 1f;
     private bool enginesEnabled = true;
     public bool EnginesEnabled => enginesEnabled;
-    public Vector3 lastAvoidPoint;
+    [NonSerialized] public Vector3 lastAvoidPoint;
     private Vector3 flightDestination;
 
     private InputAction toggleEngineAction;
@@ -103,7 +93,7 @@ public class ShipMovement : MonoBehaviour
         {
             UpdateTargetForPlayerInput();    
         }
-        if (!inputControlled && UseAvoidance)
+        if (!inputControlled && useAvoidance)
         {
             UpdateAvoidPoint();
         }
@@ -134,7 +124,7 @@ public class ShipMovement : MonoBehaviour
 
         
         speedMultiplier = Mathf.Clamp01(speedMultiplier);
-        if (ReduceSpeed)
+        if (reduceSpeed)
         {
             this.speedMultiplier = speedMultiplier * ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
         }
@@ -154,7 +144,7 @@ public class ShipMovement : MonoBehaviour
             return;
         }
 
-        targetDirection = CursorController.PlayerToPointerDirection;
+        targetDirection = CursorController.CurrentMousePosition - transform.position;
     }
 
     private void UpdateAvoidPoint()

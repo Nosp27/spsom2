@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Assets.Scripts.Configuration;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;

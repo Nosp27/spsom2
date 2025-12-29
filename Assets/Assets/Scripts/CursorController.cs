@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class CursorController : MonoBehaviour
 {
+    public bool enableFlightActionsOnAwake = false;
     public static Vector3 CurrentMousePosition;
     public static Vector3 PlayerToPointerDirection => CurrentMousePosition - LevelController.playerPosition;
 
@@ -11,6 +12,10 @@ public class CursorController : MonoBehaviour
 
     void Start()
     {
+        if (enableFlightActionsOnAwake)
+        {
+            InputSystem.actions.FindActionMap("SpaceFlight").Enable();
+        }
         mainCamera = Camera.main;
         cursorAction = InputSystem.actions.FindAction("Cursor");
     }

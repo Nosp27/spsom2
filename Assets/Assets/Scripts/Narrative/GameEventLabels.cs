@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class GameEventLabels : MonoBehaviour
 {
-    [SerializeField] private string[] labelValues;
+    [SerializeField] public string[] _labelValues;
     public HashSet<string> labels;
     private static HashSet<string> sentinel = new HashSet<string>();
 
-    private void Awake()
+    private void Start()
     {
-        labels = new HashSet<string>(labelValues);
+        labels = new HashSet<string>(_labelValues);
     }
 
     public static HashSet<string> CollectFrom(Component comp)

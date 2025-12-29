@@ -1,11 +1,10 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class VisibilityController : MonoBehaviour
 {
     public bool playerControlled;
-    public float range = 50;
+    public float viewRange = 50;
     public float viewAllRange = 5;
     public float viewAngle = 90;
     public LayerMask obstacleMask;
@@ -53,7 +52,7 @@ public class VisibilityController : MonoBehaviour
     public bool CanSeePoint(Vector3 source, Vector3 point)
     {
         var distance = Vector3.Distance(point, source);
-        if (distance > range)
+        if (distance > viewRange)
         {
             return false;
         }
@@ -73,11 +72,11 @@ public class VisibilityController : MonoBehaviour
         var inSight = !Physics.Raycast(ray, distance, obstacleMask);
         if (inSight)
         {
-            Debug.DrawRay(ray.origin, ray.direction.normalized * range);
+            Debug.DrawRay(ray.origin, ray.direction.normalized * viewRange);
         }
         else
         {
-            Debug.DrawRay(ray.origin, ray.direction.normalized * range, Color.red);
+            Debug.DrawRay(ray.origin, ray.direction.normalized * viewRange, Color.red);
         }
 
         return inSight;

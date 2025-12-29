@@ -1,0 +1,33 @@
+{
+  "prefabPath": null,
+  "inputControlled": false,
+  "viewRange": 100.0,
+  "health": 100,
+  "eventLabels": [
+    "test=sample"
+  ],
+  "aiGraphPath": "",
+  "aiSpotRange": 50.0,
+  "aiLoseRange": 100.0,
+  "aiAttackRange": 30.0,
+  "mass": 300.0,
+  "useAvoidance": true,
+  "navRadius": 3.0,
+  "reduceSpeed": false,
+  "maxSpeed": 12.0,
+  "acceleration": 1.0,
+  "deceleration": 6.0,
+  "rotationSpeed": 2.0,
+  "lateralDriftCompensation": 0.8,
+  "tiltAmount": 0.5,
+  "maxTiltAngle": 20.0,
+  "viewAllRange": 15.0,
+  "viewAngle": 90.0,
+  "sonarWaves": true,
+  "sonarWavesInterval": 5.0,
+  "sonarWavesJitter": 3.0,
+  "sonarWaveRadius": 17.0,
+  "sonarWaveDuration": 1.2,
+  "sonarWaveHideDelay": 3.0,
+  "sonarWaveWidth": 3
+}

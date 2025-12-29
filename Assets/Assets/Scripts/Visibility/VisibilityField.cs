@@ -9,7 +9,7 @@ public class VisibilityField : MonoBehaviour
     public int edgeResolveIterations = 4;
     public float edgeDistanceThreshold = 0.5f;
     public VisibilityController controller;
-    float viewRadius => controller.range;
+    float viewRadius => controller.viewRange;
     LayerMask obstacleMask => controller.obstacleMask;
 
     float viewAngle => controller.viewAngle;

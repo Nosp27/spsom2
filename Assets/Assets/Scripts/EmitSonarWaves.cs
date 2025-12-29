@@ -1,17 +1,21 @@
+using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class EmitSonarWaves : MonoBehaviour
 {
-    [SerializeField] private float interval = 3f;
-    [SerializeField] private float jitter = 5f;
-    [SerializeField] private float radius = 17f;
-    [SerializeField] private float duration = 1.2f;
-    [SerializeField] private float hideDelay = 3;
-    [SerializeField] private int width = 3;
+    public GameObject sonarWavePrefab;
+    public float interval;
+    public float jitter;
+    public float radius;
+    public float duration;
+    public float hideDelay;
+    public int width;
     private Hideable h;
     private float nextSpawnTime;
     private float lastVisibleAt;
+    
+    private static readonly int WaveWidth = Shader.PropertyToID("_waveWidth");
 
     private void Start()
     {
@@ -25,11 +29,20 @@ public class EmitSonarWaves : MonoBehaviour
             (Time.time > lastVisibleAt + hideDelay))
         {
             nextSpawnTime = Time.time + interval + Random.value * jitter;
-            EffectsController.SpawnSonarWave(transform.position, radius, duration, width);
+            SpawnSonarWave(transform.position);
         }
         else if (h.isVisible)
         {
             lastVisibleAt = Time.time;
         }
+    }
+    
+    public void SpawnSonarWave(Vector3 position)
+    {
+        var circle = Instantiate(sonarWavePrefab, position, Quaternion.identity).GetComponent<MeshRenderer>();
+        circle.material.SetFloat(WaveWidth, width);
+        Destroy(circle.gameObject, duration + 0.1f);
+        circle.transform.DOScale( 2 * radius * circle.transform.localScale, duration);
+        circle.material.DOFade(0, duration);
     }
 }

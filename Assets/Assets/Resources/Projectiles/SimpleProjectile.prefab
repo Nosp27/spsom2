@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7907798331015699850}
   - component: {fileID: 7654453388809421545}
   - component: {fileID: 5314968438111447389}
-  m_Layer: 7
+  m_Layer: 1
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 2976595054293475709}
   - component: {fileID: 5043396729573159584}
   m_Layer: 7
-  m_Name: Projectile
+  m_Name: SimpleProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,7 +187,6 @@ MonoBehaviour:
   trail: {fileID: 0}
   impactEffect: {fileID: 0}
   glowLight: {fileID: 0}
-  damage: 3
   damageLayers:
     serializedVersion: 2
     m_Bits: 577

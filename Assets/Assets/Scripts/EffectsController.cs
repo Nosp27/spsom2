@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 public class EffectsController : MonoBehaviour
 {
     private static EffectsController C;
-    [SerializeField] private Volume deathVolume;
+    public Volume deathVolume;
     
     private void OnDestroy()
     {

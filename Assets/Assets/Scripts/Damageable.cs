@@ -68,6 +68,10 @@ public class Damageable : MonoBehaviour
 
     public bool BeenHitRecently(float time)
     {
+        if (LastBeenShotAt == 0)
+        {
+            return false;
+        }
         return Time.time < LastBeenShotAt + time;
     }
 }

@@ -5,6 +5,7 @@
   "eventLabels": [
     "type=player"
   ],
+  "weaponConfPath": "sample_weapon",
   "mass": 300.0,
   "maxSpeed": 12.0,
   "acceleration": 1.0,

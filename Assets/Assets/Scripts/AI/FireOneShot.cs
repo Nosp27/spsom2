@@ -1,4 +1,5 @@
 using System;
+using Assets.Scripts;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -18,7 +19,7 @@ public class FireOneShot : Action
     
     protected override Status OnUpdate()
     {
-        var TargetGameObject = LevelController.player;
+        var TargetGameObject = Player.Current;
         if (!TargetGameObject)
         {
             return Status.Failure;

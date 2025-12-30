@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Assets.Scripts;
 using Cysharp.Threading.Tasks;
 using Unity.AppUI.MVVM;
 using Unity.Behavior;
@@ -25,7 +26,7 @@ public class SpawnPlayerInstruction : BaseStartupInstruction
         
         var cam = FindAnyObjectByType<CinemachineCamera>();
         cam.Target.TrackingTarget = player.transform;
-        LevelController.player = player;
+        Player.Current = player;
         await UniTask.Yield();
     }
 }

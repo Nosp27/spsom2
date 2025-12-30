@@ -5,10 +5,11 @@
   "eventLabels": [
     "type=enemy"
   ],
+  "weaponConfPath": "enemy_weapon",
   "mass": 300.0,
   "maxSpeed": 12.0,
   "aiGraphPath": "AI/Enemy",
-  "aiSpotRange": 50.0,
+  "aiSpotRange": 10.0,
   "aiLoseRange": 100.0,
   "aiAttackRange": 30.0,
   "useAvoidance": true,

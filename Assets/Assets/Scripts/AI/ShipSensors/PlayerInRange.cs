@@ -22,7 +22,7 @@ namespace Assets.Scripts.AI.ShipSensors
 
         protected override Status OnStart()
         {
-            var player = LevelController.player;
+            var player = Player.Current;
             if (!player)
             {
                 return Status.Failure;

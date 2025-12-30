@@ -14,6 +14,12 @@ namespace Assets.Scripts.Configuration
             ConfigOpts.SaveConf(new ShipConf(), "sample_ship");
         }
         
+        [ContextMenu("Serialize sample weapon conf")]
+        private void SerializeSampleWeaponConf()
+        {
+            ConfigOpts.SaveConf(new WeaponConf(), "sample_weapon");
+        }
+        
         private void Update()
         {
             if (Keyboard.current.bKey.wasPressedThisFrame)

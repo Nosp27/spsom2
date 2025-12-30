@@ -5,7 +5,6 @@ public class CursorController : MonoBehaviour
 {
     public bool enableFlightActionsOnAwake = false;
     public static Vector3 CurrentMousePosition;
-    public static Vector3 PlayerToPointerDirection => CurrentMousePosition - LevelController.playerPosition;
 
     private Camera mainCamera;
     private InputAction cursorAction;
@@ -23,6 +22,11 @@ public class CursorController : MonoBehaviour
     void Update()
     {
         CurrentMousePosition = MousePosition();
+    }
+
+    public static Vector3 DirectionToPointer(Vector3 source)
+    {
+        return CurrentMousePosition - source;
     }
 
     private Vector3 MousePosition()

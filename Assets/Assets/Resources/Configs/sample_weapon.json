@@ -1,0 +1,12 @@
+{
+  "damage": 1,
+  "projectileResource": "Projectiles/SimpleProjectile",
+  "fireRpm": 400.0,
+  "projectileSpeed": 40.0,
+  "range": 120.0,
+  "heatLimit": 200.0,
+  "heatCooldownRate": 60.0,
+  "autoFire": true,
+  "spreadAngle": 7.0,
+  "alternatingFire": true
+}

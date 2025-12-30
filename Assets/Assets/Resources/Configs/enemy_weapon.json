@@ -1,0 +1,7 @@
+{
+  "damage": 0,
+  "projectileResource": "Projectiles/SimpleProjectile",
+  "fireRpm": 20.0,
+  "projectileSpeed": 40.0,
+  "range": 120.0
+}

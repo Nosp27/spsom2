@@ -1,29 +1,17 @@
 using System.Collections.Generic;
-using Assets.Scripts.Configuration;
 using DG.Tweening;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class LevelController : MonoBehaviour
 {
-    public static Vector3 playerPosition => player.transform.position;
-    public static GameObject player { get; set; }
-
     public List<BaseStartupInstruction> StartupInstructions;
-    
-    private void OnDestroy()
-    {
-        player = null;
-    }
 
     private InputActionMap flightActionMap;
     private InputActionMap uiActionMap;
     
     private void Awake()
     {
-        Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("PlayerProjectile"));
-        Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("NonPlayerProjectile"));
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("Enemy"));
     }
 

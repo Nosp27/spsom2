@@ -6,53 +6,43 @@ using Random = UnityEngine.Random;
 
 public class ShipWeaponLayout : MonoBehaviour
 {
-    public bool inputControlled = false;
-    
-    [Header("Primary Weapon")]
-    [SerializeField] private GameObject projectilePrefab;
-    [SerializeField] private Transform[] firePoints;
-    [SerializeField] private float fireRate = 0.15f;
-    [SerializeField] private float projectileSpeed = 40f;
-    [SerializeField] private float projectileLifetime = 3f;
-    [SerializeField] private bool aimable = false;
-    
-    [Header("Weapon Heat")]
-    [SerializeField] private float heatPerShot = 0.1f;
-    [SerializeField] private float heatDissipationRate = 0.3f;
-    [SerializeField] private float overheatThreshold = 1f;
-    [SerializeField] private ParticleSystem overheatParticles;
-    
-    [Header("Advanced Settings")]
-    [SerializeField] private bool autoFire = false;
-    [SerializeField] private float spreadAngle = 2f;
-    [SerializeField] private bool alternatingFire = true;
-    
-    private AudioSource audioSource;
-    private Camera mainCamera;
+    public bool inputControlled;
+    public int damage;
+    public float projectileSpeed;
+    public float range;
+    public float fireRpm;
+    public float heatLimit;
+    public float heatCooldownRate;
+    public bool autoFire;
+    public float spreadAngle;
+    public bool alternatingFire;
+    public float alternationDelay;
+
+    public GameObject projectilePrefab;
+    public Transform[] firePoints;
+    public ParticleSystem overheatParticles;
+
     private float nextFireTime;
     private float currentHeat;
     private bool isOverheated;
     private int currentFirePointIndex;
     private Vector3 currentAimTarget;
-    
+    private float ProjectileLifetime => range / projectileSpeed;
+    private float FireDelay => 60f / fireRpm;
+    private InputAction attackAction;
+
     // Public events for UI
     public Action<float> OnHeatChanged;
     public Action<bool> OnOverheatChanged;
-
-    private InputAction attackAction;
     
+    void Awake()
+    {
+        Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("PlayerProjectile"));
+        Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("NonPlayerProjectile"));
+    }
+
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null)
-            audioSource = gameObject.AddComponent<AudioSource>();
-            
-        mainCamera = Camera.main;
-        
-        // Set up audio source
-        audioSource.spatialBlend = 0.8f;
-        audioSource.volume = 0.7f;
-
         if (inputControlled)
         {
             attackAction = InputSystem.actions.FindAction("Attack");
@@ -63,7 +53,7 @@ public class ShipWeaponLayout : MonoBehaviour
     {
         currentAimTarget = aimTarget;
     }
-    
+
     void Update()
     {
         if (inputControlled)
@@ -74,10 +64,10 @@ public class ShipWeaponLayout : MonoBehaviour
                 Fire();
             }
         }
-        
+
         UpdateHeat();
     }
-    
+
     public void Fire()
     {
         if (isOverheated) return;
@@ -86,55 +76,52 @@ public class ShipWeaponLayout : MonoBehaviour
         {
             return;
         }
-        
+
         _Fire();
-        nextFireTime = Time.time + fireRate;
+        nextFireTime = Time.time + FireDelay;
     }
-    
+
     private void _Fire()
     {
         if (firePoints.Length == 0) return;
-        
-        // Determine which fire points to use
+
         if (alternatingFire && firePoints.Length > 1)
         {
-            // Alternate between fire points for visual variety
             StaggeredFire();
         }
         else
         {
-            // Fire from all points simultaneously
             foreach (var firePoint in firePoints)
             {
                 CreateProjectile(firePoint);
             }
         }
-        
-        currentHeat += heatPerShot;
-        if (currentHeat >= overheatThreshold)
+
+        currentHeat += 1;
+        if (currentHeat >= heatLimit)
         {
             StartOverheat();
         }
-        
-        OnHeatChanged?.Invoke(currentHeat / overheatThreshold);
+
+        OnHeatChanged?.Invoke(currentHeat / heatLimit);
     }
-    
+
     private async UniTask StaggeredFire()
     {
         for (int i = 0; i < firePoints.Length; i++)
         {
             CreateProjectile(firePoints[currentFirePointIndex]);
             currentFirePointIndex = (currentFirePointIndex + 1) % firePoints.Length;
-            
-            if (i < firePoints.Length - 1) // Don't wait after the last shot
-                await UniTask.Delay(TimeSpan.FromSeconds(0.03f));
+
+            if (i < firePoints.Length - 1)
+                await UniTask.Delay(TimeSpan.FromSeconds(alternationDelay));
         }
     }
-    
+
     private void CreateProjectile(Transform firePoint)
     {
         if (projectilePrefab == null) return;
-        
+
         Vector3 spread = Vector3.zero;
         if (spreadAngle > 0)
         {
@@ -145,28 +132,25 @@ public class ShipWeaponLayout : MonoBehaviour
             );
         }
 
-        var initialRotation = firePoint.rotation;
-        if (aimable)
-        {
-            initialRotation = Quaternion.LookRotation(currentAimTarget - firePoint.position, Vector3.up);
-        }
-        
+        var initialRotation = Quaternion.LookRotation(
+            currentAimTarget - firePoint.position, Vector3.up
+        );
+
         GameObject projectile = Instantiate(projectilePrefab, firePoint.position, initialRotation);
-        
+        projectile.SetActive(true);
+
         if (spread != Vector3.zero)
         {
             projectile.transform.Rotate(spread);
         }
-        
-        // Set up projectile
+
         Projectile projComponent = projectile.GetComponent<Projectile>();
         if (projComponent != null)
         {
-            projComponent.Initialize(projectileSpeed, projectileLifetime);
+            projComponent.Initialize(projectileSpeed, ProjectileLifetime, damage);
         }
         else
         {
-            // Fallback: simple rigidbody movement
             Rigidbody rb = projectile.GetComponent<Rigidbody>();
             if (rb != null)
             {
@@ -174,60 +158,40 @@ public class ShipWeaponLayout : MonoBehaviour
                 rb.linearVelocity = velocity;
             }
         }
-        
-        // Destroy projectile after lifetime
-        Destroy(projectile, projectileLifetime);
+
+        Destroy(projectile, ProjectileLifetime);
     }
-    
+
     private void UpdateHeat()
     {
         if (isOverheated) return;
-        
-        // Dissipate heat over time
+
         if (currentHeat > 0)
         {
-            currentHeat -= heatDissipationRate * Time.deltaTime;
-            currentHeat = Mathf.Clamp(currentHeat, 0, overheatThreshold);
-            OnHeatChanged?.Invoke(currentHeat / overheatThreshold);
+            currentHeat -= heatCooldownRate * Time.deltaTime;
+            currentHeat = Mathf.Clamp(currentHeat, 0, heatLimit);
+            OnHeatChanged?.Invoke(currentHeat / heatLimit);
         }
     }
-    
+
     private void StartOverheat()
     {
         isOverheated = true;
         OnOverheatChanged?.Invoke(true);
-        
+
         if (overheatParticles != null)
             overheatParticles.Play();
-            
+
         CoolDown();
     }
-    
+
     private async UniTask CoolDown()
     {
-        // Wait for heat to dissipate completely
-        await UniTask.Delay(TimeSpan.FromSeconds(currentHeat / heatDissipationRate));
-        
+        await UniTask.Delay(TimeSpan.FromSeconds(currentHeat / heatCooldownRate));
+
         currentHeat = 0;
         isOverheated = false;
         OnOverheatChanged?.Invoke(false);
         OnHeatChanged?.Invoke(0);
-    }
-    
-    // Public methods for power-ups or upgrades
-    public void IncreaseFireRate(float multiplier)
-    {
-        fireRate /= multiplier;
-    }
-    
-    public void DecreaseSpread(float reduction)
-    {
-        spreadAngle = Mathf.Max(0, spreadAngle - reduction);
-    }
-    
-    public void AddFirePoint(Transform newFirePoint)
-    {
-        System.Array.Resize(ref firePoints, firePoints.Length + 1);
-        firePoints[firePoints.Length - 1] = newFirePoint;
     }
 }

@@ -6,6 +6,7 @@
   "eventLabels": [
     "test=sample"
   ],
+  "weaponConfPath": "sample_weapon",
   "aiGraphPath": "",
   "aiSpotRange": 50.0,
   "aiLoseRange": 100.0,
@@ -24,6 +25,7 @@
   "viewAllRange": 15.0,
   "viewAngle": 90.0,
   "sonarWaves": true,
+  "sonarWaveResource": "UIs/SonarWave",
   "sonarWavesInterval": 5.0,
   "sonarWavesJitter": 3.0,
   "sonarWaveRadius": 17.0,

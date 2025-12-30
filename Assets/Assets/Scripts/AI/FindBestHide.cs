@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Assets.Scripts;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -24,7 +25,7 @@ public class FindBestHide : Action
     
     protected override Status OnStart()
     {
-        player = LevelController.player;
+        player = Player.Current;
         tr = Self.Value.transform;
         playerVec = (player.transform.position - tr.position).normalized;
         if (!player)

@@ -54,10 +54,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c5296e12d88c47a8a704d9e14adf8fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisibilityField
-  viewRadius: 30
-  rayCount: 30
+  rayCount: 60
   edgeResolveIterations: 4
   edgeDistanceThreshold: 0.5
+  controller: {fileID: 0}
 --- !u!23 &5947991752333310738
 MeshRenderer:
   m_ObjectHideFlags: 0

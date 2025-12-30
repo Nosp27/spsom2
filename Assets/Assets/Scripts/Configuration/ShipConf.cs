@@ -1,6 +1,7 @@
 using System;
 using Unity.AppUI.Core;
 using Unity.Behavior;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -14,6 +15,7 @@ namespace Assets.Scripts.Configuration
         public float viewRange = 100;
         public int health = 100;
         public string[] eventLabels = { "test=sample" };
+        public string weaponConfPath;
 
         public string aiGraphPath = "";
         public float aiSpotRange = 50;
@@ -61,8 +63,14 @@ namespace Assets.Scripts.Configuration
 
         void SetupShipWeaponLayout(GameObject instance)
         {
-            var swl = instance.AddComponent<ShipWeaponLayout>();
-            swl.inputControlled = inputControlled;
+            if (weaponConfPath == null)
+            {
+                return;
+            }
+
+            var weaponConf = ConfigOpts.LoadConf<WeaponConf>(weaponConfPath);
+            weaponConf.inputControlled = inputControlled;
+            weaponConf.SetupShipWeaponLayout(instance);
         }
 
         void SetupShipMovement(GameObject instance)
@@ -133,7 +141,8 @@ namespace Assets.Scripts.Configuration
             var graph = Resources.Load<BehaviorGraph>(aiGraphPath);
             var ai = instance.AddComponent<BehaviorGraphAgent>();
             ai.Graph = graph;
-
+            ai.Init();
+            
             foreach (var bv in ai.Graph.BlackboardReference.Blackboard.Variables)
             {
                 Optional<float> value = bv.Name.ToLower() switch
@@ -180,6 +189,7 @@ namespace Assets.Scripts.Configuration
             if (inputControlled)
             {
                 instance.AddComponent<CollisionPushout>();
+                Player.Current = instance;
             }
             else
             {

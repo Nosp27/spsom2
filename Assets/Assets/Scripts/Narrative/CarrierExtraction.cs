@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Assets.Scripts;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
@@ -35,7 +36,7 @@ public class CarrierExtraction : MonoBehaviour
 
     private async UniTask Arrive()
     {
-        var arrivePoint = LevelController.player.transform;
+        var arrivePoint = Player.Current.transform;
         transform.position = arrivePoint.position - arrivePoint.forward * 100;
         transform.LookAt(arrivePoint.position);
         await transform.DOMove(arrivePoint.position, 1f).SetEase(Ease.OutExpo).AsyncWaitForCompletion();
@@ -43,7 +44,7 @@ public class CarrierExtraction : MonoBehaviour
 
     private async UniTask StopPlayer()
     {
-        var player = LevelController.player;
+        var player = Player.Current;
         if (!player)
         {
             return;
@@ -60,7 +61,7 @@ public class CarrierExtraction : MonoBehaviour
 
     private async UniTask MovePlayerToDockPoints()
     {
-        var player = LevelController.player;
+        var player = Player.Current;
         if (!player)
         {
             return;
@@ -79,7 +80,7 @@ public class CarrierExtraction : MonoBehaviour
     private void DestroyObjectsAfterDockDone()
     {
         FindFirstObjectByType<VisibilityField>().enabled = false;
-        Destroy(LevelController.player);
+        Destroy(Player.Current);
     }
 
     private async UniTask FlyAway()

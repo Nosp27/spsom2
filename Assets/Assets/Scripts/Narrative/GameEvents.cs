@@ -46,16 +46,16 @@ public class GameEvents : MonoBehaviour
     
     public static void Invoke(GameEventTypes eventType, HashSet<string> labels)
     {
-        C.ResolveEvent(eventType).Invoke(labels);
+        C?.ResolveEvent(eventType).Invoke(labels);
     }
     
     public static void AddListener(GameEventTypes eventType, UnityAction<HashSet<string>> call)
     {
-        C.ResolveEvent(eventType).AddListener(call);
+        C?.ResolveEvent(eventType).AddListener(call);
     }
     
     public static void RemoveListener(GameEventTypes eventType, UnityAction<HashSet<string>> call)
     {
-        C.ResolveEvent(eventType).RemoveListener(call);
+        C?.ResolveEvent(eventType).RemoveListener(call);
     }
 }

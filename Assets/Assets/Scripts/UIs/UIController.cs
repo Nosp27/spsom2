@@ -4,6 +4,7 @@ using UnityEngine;
 public class UIController : MonoBehaviour
 {
     private static UIController C;
+    [SerializeField] private bool enableIntroOnStart;
     [SerializeField] private GameObject GameoverWindow;
     [SerializeField] private GameObject SuccessfulExtractWindow;
     [SerializeField] private GameObject FKey;
@@ -24,7 +25,7 @@ public class UIController : MonoBehaviour
 
     private void Start()
     {
-        if (IntroWindow)
+        if (IntroWindow && enableIntroOnStart)
         {
             IntroWindow.SetActive(true);
         }

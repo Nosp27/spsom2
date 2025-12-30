@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Assets.Scripts;
 using UnityEngine;
 
 public class MapBorder : MonoBehaviour
@@ -30,7 +31,7 @@ public class MapBorder : MonoBehaviour
             return;
         }
         
-        if (!LevelController.player)
+        if (!Player.Current)
         {
             return;
         }
@@ -65,6 +66,6 @@ public class MapBorder : MonoBehaviour
 
     private void InvokeGameover()
     {
-        LevelController.player.GetComponent<Damageable>().Die();
+        Player.Current.GetComponent<Damageable>().Die();
     }
 }

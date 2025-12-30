@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Assets.Scripts;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
@@ -35,7 +36,7 @@ public class VisibilityField : MonoBehaviour
         GetComponent<MeshRenderer>().enabled = true;
     }
 
-    void LateUpdate()
+    void Update()
     {
         if (!controller)
         {
@@ -47,10 +48,10 @@ public class VisibilityField : MonoBehaviour
 
     void DrawFieldOfView()
     {
-        origin = LevelController.playerPosition;
+        origin = Player.Position;
         viewPoints.Clear();
 
-        float faceAngle = Quaternion.FromToRotation(Vector3.forward, CursorController.PlayerToPointerDirection).eulerAngles.y;
+        float faceAngle = Quaternion.FromToRotation(Vector3.forward, CursorController.DirectionToPointer(origin)).eulerAngles.y;
         float stepAngle = viewAngle / rayCount;
         float startAngle = faceAngle - viewAngle / 2f;
         

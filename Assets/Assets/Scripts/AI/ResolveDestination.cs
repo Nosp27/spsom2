@@ -1,4 +1,5 @@
 using System;
+using Assets.Scripts;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -26,13 +27,13 @@ public class ResolveDestination : Action
 
     protected override Status OnStart()
     {
-        if (!LevelController.player)
+        if (!Player.Current)
         {
             return Status.Failure;
         }
 
         var self = Self.Value.transform;
-        Transform player = LevelController.player.transform;
+        Transform player = Player.Current.transform;
 
         if (ResolveAlways && ResolveAlways.Value)
         {

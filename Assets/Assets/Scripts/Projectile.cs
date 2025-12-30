@@ -7,18 +7,18 @@ public class Projectile : MonoBehaviour
     [SerializeField] private ParticleSystem impactEffect;
     [SerializeField] private Light glowLight;
     
-    [Header("Damage")]
-    [SerializeField] private int damage = 1;
-    [SerializeField] private LayerMask damageLayers;
+    public LayerMask damageLayers;
     
+    private int damage;
     private float speed;
     private float lifetime;
     private Rigidbody rb;
     
-    public void Initialize(float projectileSpeed, float projectileLifetime)
+    public void Initialize(float projectileSpeed, float projectileLifetime, int dmg)
     {
         speed = projectileSpeed;
         lifetime = projectileLifetime;
+        damage = dmg;
         rb = GetComponent<Rigidbody>();
         
         if (rb != null)

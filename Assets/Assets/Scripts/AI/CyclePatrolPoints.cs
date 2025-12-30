@@ -16,7 +16,7 @@ using Action = Unity.Behavior.Action;
 public class CyclePatrolPoints : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
-    [SerializeReference] public BlackboardVariable<List<GameObject>> Points;
+    [SerializeReference] public BlackboardVariable<List<Vector3>> Points;
     [SerializeReference] public BlackboardVariable<Vector3> ResultPoint;
     [SerializeReference] public BlackboardVariable<int> PointIdx;
     [SerializeReference] public BlackboardVariable<float> ReachThreshold;
@@ -31,17 +31,17 @@ public class CyclePatrolPoints : Action
 
         if (ResultPoint.Value == default)
         {
-            ResultPoint.Value = points[PointIdx.Value].transform.position;
+            ResultPoint.Value = points[PointIdx.Value];
             return Status.Success;
         }
 
         var currentPoint = points[PointIdx.Value];
         
-        if (Vector3.Distance(currentPoint.transform.position, Self.Value.transform.position) < ReachThreshold.Value)
+        if (Vector3.Distance(currentPoint, Self.Value.transform.position) < ReachThreshold.Value)
         {
             PointIdx.Value += 1;
             PointIdx.Value %= points.Count;
-            ResultPoint.Value = points[PointIdx.Value].transform.position;
+            ResultPoint.Value = points[PointIdx.Value];
         }
         return Status.Success;
     }

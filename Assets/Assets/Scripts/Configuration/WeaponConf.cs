@@ -1,0 +1,71 @@
+using System;
+using UnityEngine;
+
+namespace Assets.Scripts.Configuration
+{
+    [Serializable]
+    public class WeaponConf
+    {
+        [NonSerialized] public bool inputControlled;
+
+        public int damage = 1;
+        public string projectileResource = "Projectiles/SimpleProjectile";
+        public float fireRpm = 400;
+        public float projectileSpeed = 40f;
+        public float range = 120f;
+        public float heatLimit = 200f;
+        public float heatCooldownRate = 60f;
+        public bool autoFire = false;
+        public float spreadAngle = 7f;
+        public bool alternatingFire = true;
+        public float alternationDelay = 0.1f;
+
+        private GameObject LoadPrefab(string path)
+        {
+            return Resources.Load<GameObject>(path);
+        }
+
+        private GameObject SetupProjectile(GameObject parent)
+        {
+            var instance = GameObject.Instantiate(LoadPrefab(projectileResource), parent.transform);
+            instance.layer = inputControlled
+                ? LayerMask.NameToLayer("PlayerProjectile")
+                : LayerMask.NameToLayer("NonPlayerProjectile");
+            instance.GetComponent<Projectile>().damageLayers =
+                LayerMask.GetMask("Default", "Dynamic", inputControlled ? "Enemy" : "Player");
+            instance.SetActive(false);
+            return instance;
+        }
+
+        private Transform[] FindFirePoints(GameObject instance)
+        {
+            var firePointsRoot = instance.transform.Find("firePoints");
+            var numFirePoints = firePointsRoot.childCount;
+            var firePoints = new Transform[numFirePoints];
+            for (int i = 0; i < firePointsRoot.childCount; i++)
+            {
+                firePoints[i] = firePointsRoot.GetChild(i);
+            }
+
+            return firePoints;
+        }
+
+        public void SetupShipWeaponLayout(GameObject ship)
+        {
+            var swl = ship.AddComponent<ShipWeaponLayout>();
+            swl.inputControlled = inputControlled;
+            swl.damage = damage;
+            swl.projectilePrefab = SetupProjectile(ship);
+            swl.firePoints = FindFirePoints(ship);
+            swl.fireRpm = fireRpm;
+            swl.projectileSpeed = projectileSpeed;
+            swl.range = range;
+            swl.heatLimit = heatLimit;
+            swl.heatCooldownRate = heatCooldownRate;
+            swl.autoFire = autoFire;
+            swl.spreadAngle = spreadAngle;
+            swl.alternatingFire = alternatingFire;
+            swl.alternationDelay = alternationDelay;
+        }
+    }
+}

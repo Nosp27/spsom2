@@ -7,6 +7,6 @@
   "heatLimit": 200.0,
   "heatCooldownRate": 60.0,
   "autoFire": true,
-  "spreadAngle": 7.0,
+  "spreadAngle": 2.0,
   "alternatingFire": true
 }

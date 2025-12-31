@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
+using TMPro;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
@@ -29,11 +31,12 @@ public class ShipWeaponLayout : MonoBehaviour
     private Vector3 currentAimTarget;
     private float ProjectileLifetime => range / projectileSpeed;
     private float FireDelay => 60f / fireRpm;
+    private float SpreadHeated => Mathf.Lerp(spreadAngle, spreadAngle * 4, currentHeat / heatLimit);
     private InputAction attackAction;
 
     // Public events for UI
-    public Action<float> OnHeatChanged;
-    public Action<bool> OnOverheatChanged;
+    public UnityEvent<float> OnHeatChanged;
+    public UnityEvent<bool> OnOverheatChanged;
     
     void Awake()
     {
@@ -43,6 +46,8 @@ public class ShipWeaponLayout : MonoBehaviour
 
     void Start()
     {
+        OnHeatChanged = new UnityEvent<float>();
+        OnOverheatChanged = new UnityEvent<bool>();
         if (inputControlled)
         {
             attackAction = InputSystem.actions.FindAction("Attack");
@@ -65,7 +70,10 @@ public class ShipWeaponLayout : MonoBehaviour
             }
         }
 
-        UpdateHeat();
+        if (Time.time > nextFireTime)
+        {
+            UpdateHeat();
+        }
     }
 
     public void Fire()
@@ -126,9 +134,9 @@ public class ShipWeaponLayout : MonoBehaviour
         if (spreadAngle > 0)
         {
             spread = new Vector3(
-                Random.Range(-spreadAngle, spreadAngle),
                 0,
-                Random.Range(-spreadAngle, spreadAngle)
+                Random.Range(-SpreadHeated, SpreadHeated),
+                0
             );
         }
 

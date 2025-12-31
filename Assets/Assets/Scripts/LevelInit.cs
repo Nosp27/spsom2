@@ -3,6 +3,7 @@ using Assets.Scripts.Configuration;
 using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 
 namespace Assets.Scripts
@@ -38,7 +39,10 @@ namespace Assets.Scripts
             
             // UIs
             Instantiate(Resources.Load<GameObject>("Level/UI"), transform);
-            Instantiate(Resources.Load<GameObject>("Level/EventSystem"), transform);
+            if (!FindFirstObjectByType<EventSystem>())
+            {
+                Instantiate(Resources.Load<GameObject>("Level/EventSystem"), transform);
+            }
             
             // Enemy ships
             foreach (var sp in FindObjectsByType<EnemySpawnPoint>(FindObjectsSortMode.None))

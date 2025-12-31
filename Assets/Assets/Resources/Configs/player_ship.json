@@ -9,9 +9,9 @@
   "mass": 300.0,
   "maxSpeed": 12.0,
   "acceleration": 1.0,
-  "deceleration": 6.0,
+  "deceleration": 2.0,
   "rotationSpeed": 2.0,
-  "lateralDriftCompensation": 0.8,
+  "lateralDriftCompensation": 0.1,
   "tiltAmount": 0.5,
   "maxTiltAngle": 20.0
 }

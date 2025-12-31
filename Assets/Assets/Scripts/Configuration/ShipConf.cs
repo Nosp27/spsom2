@@ -28,9 +28,9 @@ namespace Assets.Scripts.Configuration
         public bool reduceSpeed = false;
         public float maxSpeed = 12;
         public float acceleration = 1;
-        public float deceleration = 6;
+        public float deceleration = 2;
         public float rotationSpeed = 2;
-        public float lateralDriftCompensation = 0.8f;
+        public float lateralDriftCompensation = 0.6f;
         public float tiltAmount = 0.5f;
         public float maxTiltAngle = 20;
 

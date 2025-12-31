@@ -17,13 +17,14 @@ public class ShipMovement : MonoBehaviour
     public float lateralDriftCompensation;
     public float tiltAmount;
     public float maxTiltAngle;
-    
+
     public ParticleSystem[] engineParticles;
     public GameObject mesh;
-    
+
     private Rigidbody rb;
     private float rbInitialDrag;
     private Vector3 velocity;
+    private float currentAcceleration;
     private float angularVelocityValue;
     private Vector3 targetDirection;
     private float currentSpeed;
@@ -91,15 +92,16 @@ public class ShipMovement : MonoBehaviour
     {
         if (inputControlled)
         {
-            UpdateTargetForPlayerInput();    
+            UpdateTargetForPlayerInput();
         }
+
         if (!inputControlled && useAvoidance)
         {
             UpdateAvoidPoint();
         }
-        
+
         UpdateEngineParticles();
-        
+
         if (inputControlled && toggleEngineAction.WasPressedThisFrame())
         {
             ToggleShipEngines(null);
@@ -122,11 +124,12 @@ public class ShipMovement : MonoBehaviour
             return;
         }
 
-        
+
         speedMultiplier = Mathf.Clamp01(speedMultiplier);
         if (reduceSpeed)
         {
-            this.speedMultiplier = speedMultiplier * ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
+            this.speedMultiplier =
+                speedMultiplier * ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
         }
         else
         {
@@ -149,7 +152,8 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateAvoidPoint()
     {
-        var newAvoidPoint = Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint, navRadius);
+        var newAvoidPoint =
+            Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint, navRadius);
         if (newAvoidPoint != default)
         {
             lastAvoidPoint = newAvoidPoint;
@@ -176,6 +180,11 @@ public class ShipMovement : MonoBehaviour
 
     private void HandleMovement()
     {
+        if (!enginesEnabled)
+        {
+            return;
+        }
+
         isMoving = targetDirection.magnitude >= 1;
         if (!isMoving)
         {
@@ -186,21 +195,18 @@ public class ShipMovement : MonoBehaviour
         {
             var lerpFactor = Mathf.Clamp01(rb.linearVelocity.magnitude / maxSpeed);
             lerpFactor *= lerpFactor;
-            var dampedAcceleration =
+            currentAcceleration =
                 Mathf.Lerp(acceleration, acceleration * 0.2f, lerpFactor);
             currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed * totalSpeedMultiplier,
-                dampedAcceleration * Time.fixedDeltaTime);
+                currentAcceleration * Time.fixedDeltaTime);
             Vector3 desiredVelocity = transform.forward * currentSpeed;
-            velocity = Vector3.Lerp(velocity, desiredVelocity, dampedAcceleration * Time.fixedDeltaTime);
+            velocity = Vector3.Lerp(velocity, desiredVelocity, currentAcceleration * Time.fixedDeltaTime);
 
             Vector3 lateralVelocity = Vector3.ProjectOnPlane(velocity, transform.forward);
             velocity -= lateralVelocity * (lateralDriftCompensation * Time.fixedDeltaTime);
         }
 
-        if (enginesEnabled)
-        {
-            rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
-        }
+        rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
     }
 
     private void HandleRotation()
@@ -230,7 +236,7 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateEngineParticles()
     {
-        float engineIntensity = Mathf.Clamp01(velocity.magnitude / maxSpeed);
+        float engineIntensity = Mathf.Clamp01(currentAcceleration / acceleration);
         engineIntensity *= engineIntensity;
 
         foreach (var particles in engineParticles)

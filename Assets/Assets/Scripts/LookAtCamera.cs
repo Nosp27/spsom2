@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class LookAtCamera : MonoBehaviour
 {
+    [SerializeField] private bool lockUp = false;
     private Camera cam;
     void Start()
     {
@@ -10,7 +11,17 @@ public class LookAtCamera : MonoBehaviour
     
     void Update()
     {
-        Quaternion rot = Quaternion.LookRotation(transform.position - cam.transform.position, Vector3.up);
+        if (!cam)
+        {
+            cam = Camera.main;
+            return;
+        }
+        var lookVec = transform.position - cam.transform.position;
+        if (lockUp)
+        {
+            lookVec.y = 0;
+        }
+        Quaternion rot = Quaternion.LookRotation(lookVec, Vector3.up);
         transform.rotation = rot;
     }
 }

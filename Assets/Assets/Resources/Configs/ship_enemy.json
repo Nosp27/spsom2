@@ -1,17 +1,17 @@
 {
-  "prefabPath": "RawShips/X-Wing",
+  "prefabPath": "RawShips/EvilShip",
   "inputControlled": false,
   "health": 100,
   "eventLabels": [
     "type=enemy"
   ],
-  "weaponConfPath": "enemy_weapon",
+  "weaponConfPath": "weapon_evil",
   "mass": 300.0,
-  "maxSpeed": 12.0,
+  "maxSpeed": 6.0,
   "aiGraphPath": "AI/Enemy",
-  "aiSpotRange": 10.0,
+  "aiSpotRange": 40.0,
   "aiLoseRange": 100.0,
-  "aiAttackRange": 30.0,
+  "aiAttackRange": 60.0,
   "useAvoidance": true,
   "navRadius": 3.0,
   "reduceSpeed": true,

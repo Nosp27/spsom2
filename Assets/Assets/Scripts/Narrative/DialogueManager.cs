@@ -12,7 +12,7 @@ public class DialogueManager : MonoBehaviour
     void Start()
     {
         GameEvents.AddListener(GameEventTypes.DAMAGEABLE_DESTROYED, OnSomethingKilled);
-        GameEvents.AddListener(GameEventTypes.ENEMY_TRACKS_PLAYER, OnEnemyTracks);
+        GameEvents.AddListener(GameEventTypes.ENEMY_START_TRACKING_PLAYER, OnEnemyTracks);
         GameEvents.AddListener(GameEventTypes.ENEMY_LOSES_PLAYER, OnEnemyLosePlayer);
         GameEvents.AddListener(GameEventTypes.APPROACH_MAP_BORDER, OnApproachMapBorder);
         GameEvents.AddListener(GameEventTypes.PLAYER_COLLISION_ENTER, PlayerCollisionEnter);

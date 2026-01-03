@@ -5,8 +5,8 @@ namespace Assets.Scripts.Configuration
 {
     public class ConfigTest : MonoBehaviour
     {
-        [SerializeField] private string conf = "sample_ship";
-        [SerializeField] private string econf = "enemy_ship";
+        [SerializeField] private string conf = "ship_sample";
+        [SerializeField] private string econf = "ship_enemy";
         
         [ContextMenu("Serialize sample ship conf")]
         private void SerializeSampleShipConf()

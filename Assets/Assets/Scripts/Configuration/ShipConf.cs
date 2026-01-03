@@ -1,6 +1,7 @@
 using System;
 using Unity.AppUI.Core;
 using Unity.Behavior;
+using Unity.VisualScripting;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -19,6 +20,7 @@ namespace Assets.Scripts.Configuration
 
         public string aiGraphPath = "";
         public float aiSpotRange = 50;
+        public float aiSpotProjection = 0.2f;
         public float aiLoseRange = 100;
         public float aiAttackRange = 30;
 
@@ -31,8 +33,8 @@ namespace Assets.Scripts.Configuration
         public float deceleration = 2;
         public float rotationSpeed = 2;
         public float lateralDriftCompensation = 0.6f;
-        public float tiltAmount = 0.5f;
-        public float maxTiltAngle = 20;
+        public float tiltAmount = 1.5f;
+        public float maxTiltAngle = 30;
 
         public float viewAllRange = 15;
         public float viewAngle = 90;
@@ -59,6 +61,14 @@ namespace Assets.Scripts.Configuration
             rb.isKinematic = false;
             rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX |
                              RigidbodyConstraints.FreezeRotationZ;
+        }
+
+        void SetupShipDetector(GameObject instance)
+        {
+            var sd = instance.AddComponent<ShipDetector>();
+            sd.MinForwardProjection = aiSpotProjection;
+            sd.SpotDistanceThreshold = aiSpotRange;
+            sd.LoseDistanceThreshold = aiLoseRange;
         }
 
         void SetupShipWeaponLayout(GameObject instance)
@@ -193,6 +203,7 @@ namespace Assets.Scripts.Configuration
             }
             else
             {
+                SetupShipDetector(instance);
                 SetupHidable(instance);
 
                 if (sonarWaves)

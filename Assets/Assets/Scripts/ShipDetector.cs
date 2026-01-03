@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Assets.Scripts
+{
+    public class ShipDetector : MonoBehaviour
+    {
+        public float MinForwardProjection;
+        public float SpotDistanceThreshold;
+        public float LoseDistanceThreshold;
+
+        private Damageable damageable;
+
+        public bool HasViewOnTarget { get; private set; }
+        private static HashSet<ShipDetector> nowTrackingSet = new();
+        public static int NowTracking => nowTrackingSet.Count;
+
+        private void Start()
+        {
+            damageable = GetComponent<Damageable>();
+        }
+
+        private void Update()
+        {
+            var newHasViewOnTarget = UpdateViewOnTarget();
+            if (!HasViewOnTarget && newHasViewOnTarget)
+            {
+                nowTrackingSet.Add(this);
+                GameEvents.Invoke(GameEventTypes.ENEMY_START_TRACKING_PLAYER, GameEventLabels.CollectFrom(this));
+            }
+            else if (HasViewOnTarget && !newHasViewOnTarget)
+            {
+                nowTrackingSet.Remove(this);
+                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
+            }
+
+            HasViewOnTarget = newHasViewOnTarget;
+        }
+
+        private void OnDestroy()
+        {
+            if (HasViewOnTarget)
+            {
+                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
+                nowTrackingSet.Remove(this);
+            }
+        }
+
+        private bool UpdateViewOnTarget()
+        {
+            var player = Player.Current;
+            if (!player)
+            {
+                return false;
+            }
+
+            var playerPosition = player.transform.position;
+            var selfPosition = transform.position;
+
+            var proj = Vector3.Dot((playerPosition - selfPosition).normalized, transform.forward);
+            var distance = Vector3.Distance(playerPosition, selfPosition);
+            var canSee = U.IsClearViewRay(selfPosition, playerPosition);
+
+            if (distance < LoseDistanceThreshold && damageable.BeenHitRecently(3))
+            {
+                return true;
+            }
+
+            if (
+                proj >= MinForwardProjection
+                && (distance < SpotDistanceThreshold || HasViewOnTarget && distance < LoseDistanceThreshold)
+                && canSee
+            )
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+}

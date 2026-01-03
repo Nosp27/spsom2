@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,17 +10,17 @@ public class Damageable : MonoBehaviour
     public GameObject deathEffectInstance;
     public float deathEffectDuration = 0.3f;
 
-    public UnityEvent onHit;
+    public UnityEvent<int> onHealthChanged;
     public UnityEvent onKilled;
-    
+
     public float LastBeenShotAt { get; private set; }
 
     private void Start()
     {
         currentHealth = initialHealth;
-        onHit = new UnityEvent();
+        onHealthChanged = new UnityEvent<int>();
         onKilled = new UnityEvent();
-        
+
         colorChange = GetComponent<ColorChange>();
         indicator = GetComponentInChildren<DamageIndicator>();
     }
@@ -37,20 +36,23 @@ public class Damageable : MonoBehaviour
         {
             colorChange.Flick(Color.red, 15f);
         }
-        
+
         currentHealth -= damage;
-        
+
         LastBeenShotAt = Time.time;
+        onHealthChanged.Invoke(Mathf.Max(0, currentHealth));
         if (currentHealth <= 0)
         {
             currentHealth = 0;
             Die();
             onKilled.Invoke();
         }
-        else
-        {
-            onHit.Invoke();   
-        }
+    }
+
+    public void Heal(int heal)
+    {
+        currentHealth += heal;
+        onHealthChanged.Invoke(currentHealth);
     }
 
     public void Die()
@@ -61,7 +63,7 @@ public class Damageable : MonoBehaviour
             deathEffectInstance.transform.SetParent(null);
             Destroy(deathEffectInstance, deathEffectDuration);
         }
-        
+
         GameEvents.Invoke(GameEventTypes.DAMAGEABLE_DESTROYED, GameEventLabels.CollectFrom(this));
         Destroy(gameObject);
     }
@@ -72,6 +74,7 @@ public class Damageable : MonoBehaviour
         {
             return false;
         }
+
         return Time.time < LastBeenShotAt + time;
     }
 }

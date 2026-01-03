@@ -6,7 +6,7 @@
   "eventLabels": [
     "test=sample"
   ],
-  "weaponConfPath": "sample_weapon",
+  "weaponConfPath": "weapon_sample",
   "aiGraphPath": "",
   "aiSpotRange": 50.0,
   "aiLoseRange": 100.0,

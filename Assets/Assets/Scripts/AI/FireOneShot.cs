@@ -38,6 +38,11 @@ public class FireOneShot : Action
         {
             return Status.Failure;
         }
+
+        if (!Self.Value.GetComponent<ShipDetector>().HasViewOnTarget)
+        {
+            return Status.Failure;
+        }
         
         wl.SetAimTarget(target.transform.position);
         wl.Fire();

@@ -3,7 +3,7 @@
   "projectileResource": "Projectiles/SmallProjectile",
   "fireRpm": 800.0,
   "projectileSpeed": 70.0,
-  "range": 60.0,
+  "range": 160.0,
   "heatLimit": 35.0,
   "heatCooldownRate": 32.0,
   "autoFire": true,

@@ -17,4 +17,45 @@ public class U : MonoBehaviour
 
         return !value ? Node.Status.Failure : Node.Status.Success;
     }
+    
+    public static bool IsClearView(Vector3 from, Vector3 to, float radius)
+    {
+        var distance = (to - from).magnitude;
+        RaycastHit hit;
+        bool obstacle = Physics.SphereCast(
+            from,
+            radius,
+            to - from,
+            out hit,
+            distance,
+            LayerMask.GetMask("Default"),
+            QueryTriggerInteraction.Ignore
+        );
+        if (hit.collider)
+        {
+            Debug.DrawLine(from, to, Color.blue);
+            Debug.DrawLine(from, hit.point, Color.red);
+        }
+        else
+        {
+            Debug.DrawLine(from, to, Color.green);
+        }
+
+        return !obstacle;
+    }
+    
+    public static bool IsClearViewRay(Vector3 from, Vector3 to)
+    {
+        var distance = (to - from).magnitude;
+        RaycastHit hit;
+        bool obstacle = Physics.Raycast(
+            from,
+            to - from,
+            out hit,
+            distance,
+            LayerMask.GetMask("Default"),
+            QueryTriggerInteraction.Ignore
+        );
+        return !obstacle;
+    }
 }

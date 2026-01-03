@@ -1,0 +1,7 @@
+{
+  "damage": 40,
+  "projectileResource": "Projectiles/EvilProjectile",
+  "fireRpm": 20.0,
+  "projectileSpeed": 40.0,
+  "range": 120.0
+}

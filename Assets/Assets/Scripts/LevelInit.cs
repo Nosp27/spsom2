@@ -5,6 +5,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 namespace Assets.Scripts
 {
@@ -38,11 +39,14 @@ namespace Assets.Scripts
             gameObject.AddComponent<GameEvents>();
             
             // UIs
-            Instantiate(Resources.Load<GameObject>("Level/UI"), transform);
             if (!FindFirstObjectByType<EventSystem>())
             {
                 Instantiate(Resources.Load<GameObject>("Level/EventSystem"), transform);
             }
+            var ui = Instantiate(Resources.Load<GameObject>("UIs/UI"), transform);
+            var playerUI = Instantiate(Resources.Load<PlayerStatsUI>("UIs/PlayerUI"), ui.transform);
+            var worldHUD = Instantiate(Resources.Load<GameObject>("UIs/WorldHUD"), playerShip.transform);
+            playerUI.LinkEye(worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>());
             
             // Enemy ships
             foreach (var sp in FindObjectsByType<EnemySpawnPoint>(FindObjectsSortMode.None))

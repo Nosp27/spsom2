@@ -47,6 +47,9 @@ namespace Assets.Scripts.Configuration
         public float sonarWaveDuration = 1.2f;
         public float sonarWaveHideDelay = 3;
         public int sonarWaveWidth = 3;
+        
+        public float shockPushDistance = 8f;
+        public float shockPushVelo = 10.5f;
 
         private GameObject LoadPrefab(string path)
         {
@@ -181,6 +184,13 @@ namespace Assets.Scripts.Configuration
                 tr.gameObject.layer = layer;
             }
         }
+
+        private void SetupWavePush(GameObject instance)
+        {
+            var comp = instance.AddComponent<ShockWavePush>();
+            comp.accelleration = shockPushVelo;
+            comp.threshold = shockPushDistance;
+        }
         
         // ReSharper disable Unity.PerformanceAnalysis
         public GameObject Build()
@@ -204,6 +214,7 @@ namespace Assets.Scripts.Configuration
             else
             {
                 SetupShipDetector(instance);
+                SetupWavePush(instance);
                 SetupHidable(instance);
 
                 if (sonarWaves)

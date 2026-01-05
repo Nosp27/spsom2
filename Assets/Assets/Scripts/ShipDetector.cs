@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Assets.Scripts
 {
@@ -36,14 +37,18 @@ namespace Assets.Scripts
             }
 
             HasViewOnTarget = newHasViewOnTarget;
+            
+            if (Keyboard.current.bKey.wasPressedThisFrame)
+                Debug.Break();
         }
 
         private void OnDestroy()
         {
             if (HasViewOnTarget)
             {
-                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
+                HasViewOnTarget = false;
                 nowTrackingSet.Remove(this);
+                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
             }
         }
 

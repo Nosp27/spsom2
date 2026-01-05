@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Assets.Scripts;
 using Unity.Behavior;
 using UnityEditor;
 using UnityEngine;
@@ -48,7 +49,8 @@ public class DrawBlackboardGizmos : MonoBehaviour
 
         var speedMsg = new string('#', (int)GetComponent<Rigidbody>().linearVelocity.magnitude);
         var speedMultiplierMsg = GetComponent<ShipMovement>().totalSpeedMultiplier.ToString();
-        var shipMsg = $"{speedMultiplierMsg}\n v: {speedMsg}";
+        var spots = GetComponent<ShipDetector>().HasViewOnTarget;
+        var shipMsg = $"{speedMultiplierMsg}\n v: {speedMsg}\n VOT: {spots}";
         Handles.Label(transform.position + Vector3.forward * 5, shipMsg);
     }
 }

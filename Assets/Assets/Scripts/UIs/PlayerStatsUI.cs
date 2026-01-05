@@ -70,11 +70,6 @@ public class PlayerStatsUI : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        
-    }
-
     void UpdateWeaponHeat(float heatRatio)
     {
     }

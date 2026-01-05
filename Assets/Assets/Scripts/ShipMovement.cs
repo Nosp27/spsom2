@@ -110,11 +110,20 @@ public class ShipMovement : MonoBehaviour
         MaybeApplyDrag();
     }
 
+    private void OnEnable()
+    {
+        if (rb)
+        {
+            velocity = rb.linearVelocity;
+        }
+    }
+
     void FixedUpdate()
     {
         HandleMovement();
         HandleRotation();
         ApplyVisualTilt();
+        Debug.DrawRay(transform.position, velocity, Color.blue);
     }
 
     public void SetTarget(Vector3 target, float speedMultiplier = 1)
@@ -164,6 +173,11 @@ public class ShipMovement : MonoBehaviour
     public void ToggleShipEngines(bool? targetState)
     {
         enginesEnabled = targetState ?? !enginesEnabled;
+
+        if (enginesEnabled && rb)
+        {
+            velocity = rb.linearVelocity;
+        }
 
         foreach (var ps in engineParticles)
         {

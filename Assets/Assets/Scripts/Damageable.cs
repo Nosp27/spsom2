@@ -10,16 +10,14 @@ public class Damageable : MonoBehaviour
     public GameObject deathEffectInstance;
     public float deathEffectDuration = 0.3f;
 
-    public UnityEvent<int> onHealthChanged;
-    public UnityEvent onKilled;
+    public UnityEvent<int> onHealthChanged = new();
+    public UnityEvent onKilled = new();
 
     public float LastBeenShotAt { get; private set; }
 
     private void Start()
     {
         currentHealth = initialHealth;
-        onHealthChanged = new UnityEvent<int>();
-        onKilled = new UnityEvent();
 
         colorChange = GetComponent<ColorChange>();
         indicator = GetComponentInChildren<DamageIndicator>();

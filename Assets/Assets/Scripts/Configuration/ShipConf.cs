@@ -47,7 +47,8 @@ namespace Assets.Scripts.Configuration
         public float sonarWaveDuration = 1.2f;
         public float sonarWaveHideDelay = 3;
         public int sonarWaveWidth = 3;
-        
+
+        public bool useWavePush = true;
         public float shockPushDistance = 8f;
         public float shockPushVelo = 10.5f;
 
@@ -214,7 +215,10 @@ namespace Assets.Scripts.Configuration
             else
             {
                 SetupShipDetector(instance);
-                SetupWavePush(instance);
+                if (useWavePush)
+                {
+                    SetupWavePush(instance);
+                }
                 SetupHidable(instance);
 
                 if (sonarWaves)

@@ -13,25 +13,33 @@ namespace Assets.Scripts
     {
         public string playerShipConf;
         public Vector3 playerSpawnPoint;
+
+        private CursorController cursorController;
+        private GameObject playerShip;
+        private VisibilityField vf;
+        private CinemachineCamera vcam;
+        private Volume deathVolume;
+        private PlayerStatsUI playerUI;
         
         private void Start()
         {
             // Spawn player
-            var cursorController = gameObject.AddComponent<CursorController>();
+            cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
-            var playerShip = ConfigOpts.LoadConf<ShipConf>(playerShipConf).Build();
+            playerShip = ConfigOpts.LoadConf<ShipConf>(playerShipConf).Build();
             playerShip.transform.position = playerSpawnPoint;
-            var vf = Instantiate(Resources.Load<VisibilityField>("Level/VisibilityField"));
+            playerShip.GetComponent<Damageable>().onKilled.AddListener(OnPlayerDie);
+            vf = Instantiate(Resources.Load<VisibilityField>("Level/VisibilityField"));
             vf.controller = playerShip.GetComponent<VisibilityController>();
             
             // Camera
-            var vcam = FindFirstObjectByType<CinemachineCamera>();
+            vcam = FindFirstObjectByType<CinemachineCamera>();
             vcam.Target.LookAtTarget = playerShip.transform;
             vcam.Target.TrackingTarget = playerShip.transform;
 
             // Effects
             Instantiate(Resources.Load<Volume>("Level/Global Volume"), transform);
-            var deathVolume = Instantiate(Resources.Load<Volume>("Level/Death Volume"), transform);
+            deathVolume = Instantiate(Resources.Load<Volume>("Level/Death Volume"), transform);
             var ef = gameObject.AddComponent<EffectsController>();
             ef.deathVolume = deathVolume;
             
@@ -44,7 +52,7 @@ namespace Assets.Scripts
                 Instantiate(Resources.Load<GameObject>("Level/EventSystem"), transform);
             }
             var ui = Instantiate(Resources.Load<GameObject>("UIs/UI"), transform);
-            var playerUI = Instantiate(Resources.Load<PlayerStatsUI>("UIs/PlayerUI"), ui.transform);
+            playerUI = Instantiate(Resources.Load<PlayerStatsUI>("UIs/PlayerUI"), ui.transform);
             var worldHUD = Instantiate(Resources.Load<GameObject>("UIs/WorldHUD"), playerShip.transform);
             playerUI.LinkEye(worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>());
             
@@ -57,6 +65,14 @@ namespace Assets.Scripts
                 enemyShip.GetComponent<BehaviorGraphAgent>().Graph.BlackboardReference
                     .SetVariableValue("PatrolPoints", val);
             }
+        }
+
+        void OnPlayerDie()
+        {
+            UIController.ShowGameoverWindow();
+            playerUI.gameObject.SetActive(false);
+            vf.gameObject.SetActive(false);
+            EffectsController.GameoverEffect();
         }
     }
 }

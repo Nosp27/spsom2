@@ -2,22 +2,25 @@ using System;
 using Assets.Scripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class ShockWavePush : MonoBehaviour
 {
     private Rigidbody playerRb;
     public float threshold;
-    [FormerlySerializedAs("impulse")] public float accelleration;
+    public float accelleration;
     private ShipDetector det;
 
+    private GameObject effect;
+
     private bool isPushing;
-    
+
     async void Start()
     {
         await UniTask.WaitUntil(() => Player.Current);
         playerRb = Player.Current.GetComponent<Rigidbody>();
         det = GetComponent<ShipDetector>();
+
+        effect = Resources.Load<GameObject>("Effects/ShockwavePush");
     }
 
     void FixedUpdate()
@@ -26,6 +29,7 @@ public class ShockWavePush : MonoBehaviour
         {
             return;
         }
+
         if (!isPushing && Vector3.Distance(playerRb.transform.position, transform.position) < threshold)
         {
             Push();
@@ -43,15 +47,34 @@ public class ShockWavePush : MonoBehaviour
         isPushing = true;
         sm.ToggleShipEngines(false);
         sm.enabled = false;
-        
-        playerRb.AddForce((playerRb.transform.position - transform.position).normalized * accelleration, ForceMode.VelocityChange);
+
+        var toPlayerDirection = playerRb.transform.position - transform.position;
+        SpawnEffect(toPlayerDirection, 2f);
+        playerRb.AddForce(toPlayerDirection.normalized * accelleration, ForceMode.VelocityChange);
         playerRb.angularVelocity = Vector3.up * accelleration / 2f;
         playerRb.linearDamping = 0.1f;
         await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
-        playerRb.linearDamping = 0f;
-        
-        sm.enabled = true;
+        if (playerRb && sm)
+        {
+            playerRb.linearDamping = 0f;
+            sm.enabled = true;
+        }
         // sm.ToggleShipEngines(true);
         isPushing = false;
+    }
+
+    void SpawnEffect(Vector3 direction, float duration)
+    {
+        if (!effect)
+        {
+            return;
+        }
+
+        var effectInstance = Instantiate(
+            effect,
+            transform.position,
+            Quaternion.LookRotation(direction, Vector3.up)
+        );
+        Destroy(effectInstance, duration);
     }
 }

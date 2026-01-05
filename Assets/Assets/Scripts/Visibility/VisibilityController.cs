@@ -70,7 +70,7 @@ public class VisibilityController : MonoBehaviour
         }
         
         Ray ray = new Ray(source, dir);
-        var inSight = !Physics.Raycast(ray, distance, obstacleMask);
+        var inSight = !Physics.Raycast(ray, distance, obstacleMask, QueryTriggerInteraction.Ignore);
         if (inSight)
         {
             Debug.DrawRay(ray.origin, ray.direction.normalized * viewRange);

@@ -1,5 +1,6 @@
 using System.Linq;
 using Assets.Scripts.Configuration;
+using Assets.Scripts.Narrative;
 using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;

@@ -3,9 +3,9 @@
   "inputControlled": false,
   "viewRange": 100.0,
   "health": 100,
-  "eventLabels": [
-    "test=sample"
-  ],
+  "eventLabels": {
+    "type": "sample"
+  },
   "weaponConfPath": "weapon_sample",
   "aiGraphPath": "",
   "aiSpotRange": 50.0,

@@ -688,6 +688,7 @@ GameObject:
   - component: {fileID: 8690229456008316409}
   - component: {fileID: 5887307812162357514}
   - component: {fileID: 8994454853486401446}
+  - component: {fileID: 4379976040050305140}
   m_Layer: 5
   m_Name: MessagesWindow
   m_TagString: Untagged
@@ -792,6 +793,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MessageLogSpawner
   prefab: {fileID: 1812425150066448698, guid: 7b6d944136e1540528245abd45ea87e0, type: 3}
   spawnOnStartup: []
+--- !u!114 &4379976040050305140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4025608204227669154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728341389a2d243938f264c30d62fb42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
 --- !u!1 &4656236695906607227
 GameObject:
   m_ObjectHideFlags: 0

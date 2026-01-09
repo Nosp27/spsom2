@@ -1,10 +1,10 @@
 {
   "prefabPath": "RawShips/Drone",
   "inputControlled": false,
-  "health": 20,
-  "eventLabels": [
-    "type=enemy"
-  ],
+  "health": 1,
+  "eventLabels": {
+    "type": "enemy"
+  },
   "weaponConfPath": "weapon_small_smg",
   "mass": 300.0,
   "maxSpeed": 20.0,
@@ -21,5 +21,8 @@
   "viewRange": 100.0,
   "viewAllRange": 5.0,
   "viewAngle": 90.0,
-  "sonarWaves": true
+  "sonarWaves": true,
+  "loot": {
+    "exactItem": "energy_jar" 
+  }
 }

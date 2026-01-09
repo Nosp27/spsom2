@@ -1,3 +1,4 @@
+using Assets.Scripts.Narrative;
 using UnityEngine;
 
 
@@ -9,7 +10,7 @@ public class Collectable : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            GameEvents.Invoke(GameEventTypes.PLAYER_COLLECTS_ITEM, new(){ itemID });
+            GameEvents.C.PLAYER_COLLECTS_ITEM.Invoke(new Labels{type = itemID});
             Destroy(gameObject);
         }
     }

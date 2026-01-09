@@ -27,7 +27,7 @@ public class MessageLogSpawner : MonoBehaviour
 
         foreach (var msg in spawnOnStartup)
         {
-            await SpawnMessage(msg, 0.2f, 0);
+            await SpawnMessage(msg, 0.2f, 1);
         }
     }
     

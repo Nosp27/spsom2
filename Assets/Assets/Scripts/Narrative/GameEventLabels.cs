@@ -1,22 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameEventLabels : MonoBehaviour
+namespace Assets.Scripts.Narrative
 {
-    [SerializeField] public string[] _labelValues;
-    public HashSet<string> labels;
-    private static HashSet<string> sentinel = new HashSet<string>();
-
-    private void Start()
+    public struct Labels
     {
-        labels = new HashSet<string>(_labelValues);
+        public string type;
+        public string size;
+
+        public static Labels Empty = new();
     }
 
-    public static HashSet<string> CollectFrom(Component comp)
+    public class GameEventLabels : MonoBehaviour
     {
-        var gel = comp.GetComponent<GameEventLabels>();
-        if (!gel)
-            return sentinel;
-        return gel.labels;
+        public Labels labels;
+
+        public static Labels CollectFrom(Component comp)
+        {
+            var lcomp = comp.GetComponent<GameEventLabels>();
+            return lcomp ? lcomp.labels : Labels.Empty;
+        }
     }
 }

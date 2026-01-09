@@ -2,9 +2,9 @@
   "prefabPath": "RawShips/X-Wing",
   "inputControlled": true,
   "health": 100,
-  "eventLabels": [
-    "type=player"
-  ],
+  "eventLabels": {
+    "type": "player"
+  },
   "weaponConfPath": "weapon_small_smg",
   "mass": 300.0,
   "maxSpeed": 12.0,

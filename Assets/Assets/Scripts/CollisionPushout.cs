@@ -1,4 +1,5 @@
 using System.Linq;
+using Assets.Scripts.Narrative;
 using UnityEngine;
 
 public class CollisionPushout : MonoBehaviour
@@ -30,7 +31,7 @@ public class CollisionPushout : MonoBehaviour
         {
             if (U.FitsMask(gameObject, LayerMask.GetMask("Player")))
             {
-                GameEvents.Invoke(GameEventTypes.PLAYER_COLLISION_ENTER, GameEventLabels.CollectFrom(this));
+                GameEvents.C.PLAYER_COLLISION_ENTER.Invoke(GameEventLabels.CollectFrom(this));
             }
             sm.ToggleShipEngines(false);
             rb.AddForce(avgNormal.normalized * pushback);

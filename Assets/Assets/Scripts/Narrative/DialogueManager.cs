@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using Assets.Scripts.Narrative;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -11,11 +11,11 @@ public class DialogueManager : MonoBehaviour
     
     void Start()
     {
-        GameEvents.AddListener(GameEventTypes.DAMAGEABLE_DESTROYED, OnSomethingKilled);
-        GameEvents.AddListener(GameEventTypes.APPROACH_MAP_BORDER, OnApproachMapBorder);
+        GameEvents.C.DAMAGEABLE_DESTROYED.AddListener(OnSomethingKilled);
+        GameEvents.C.APPROACH_MAP_BORDER.AddListener(OnApproachMapBorder);
     }
     
-    private void OnApproachMapBorder(HashSet<string> _)
+    private void OnApproachMapBorder(Labels _)
     {
         if (!PassCooldown(2, 60))
         {
@@ -24,15 +24,15 @@ public class DialogueManager : MonoBehaviour
         Msg("Смотри границу… Не переходи… Они ждут…", 0f, 3f);
     }
 
-    private void OnSomethingKilled(HashSet<string> labels)
+    private void OnSomethingKilled(Labels labels)
     {
-        if (labels.Contains("type=player"))
+        if (labels.type == "player")
         {
             Msg("[ALERT] Связь потеряна", 0, 15f);
             return;
         }
 
-        if (labels.Contains("size=small"))
+        if (labels.size == "small")
         {
             Msg(Any(
                     "Цель стерта. Обломки испускают слабый когерентный сигнал",

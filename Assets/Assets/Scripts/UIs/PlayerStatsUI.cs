@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Assets.Scripts;
+using Assets.Scripts.Narrative;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
@@ -38,10 +39,10 @@ public class PlayerStatsUI : MonoBehaviour
     public void LinkWorldHUD(GameObject worldHUD)
     {
         Eye = worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>();
-        GameEvents.AddListener(GameEventTypes.ENEMY_START_TRACKING_PLAYER, RenderEye);
-        GameEvents.AddListener(GameEventTypes.ENEMY_LOSES_PLAYER, RenderEye);
+        GameEvents.C.ENEMY_START_TRACKING_PLAYER.AddListener(RenderEye);
+        GameEvents.C.ENEMY_LOSES_PLAYER.AddListener(RenderEye);
         Eye.color = Eye.color.WithAlpha(0);
-        RenderEye(null);
+        RenderEye(Labels.Empty);
     }
 
     private void HealthChangedListener(int newHealth)
@@ -55,7 +56,7 @@ public class PlayerStatsUI : MonoBehaviour
         healthText.text = newHealth.ToString();
     }
 
-    private void RenderEye(HashSet<string> _)
+    private void RenderEye(Labels _)
     {
         if (!Eye)
         {

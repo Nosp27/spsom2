@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Assets.Scripts.Narrative;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,12 +29,12 @@ namespace Assets.Scripts
             if (!HasViewOnTarget && newHasViewOnTarget)
             {
                 nowTrackingSet.Add(this);
-                GameEvents.Invoke(GameEventTypes.ENEMY_START_TRACKING_PLAYER, GameEventLabels.CollectFrom(this));
+                GameEvents.C.ENEMY_START_TRACKING_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
             else if (HasViewOnTarget && !newHasViewOnTarget)
             {
                 nowTrackingSet.Remove(this);
-                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
+                GameEvents.C.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
 
             HasViewOnTarget = newHasViewOnTarget;
@@ -48,7 +49,7 @@ namespace Assets.Scripts
             {
                 HasViewOnTarget = false;
                 nowTrackingSet.Remove(this);
-                GameEvents.Invoke(GameEventTypes.ENEMY_LOSES_PLAYER, GameEventLabels.CollectFrom(this));
+                GameEvents.C.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
         }
 

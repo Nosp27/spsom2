@@ -1,4 +1,5 @@
 using System;
+using Assets.Scripts.Narrative;
 using Unity.AppUI.Core;
 using Unity.Behavior;
 using Unity.VisualScripting;
@@ -15,7 +16,7 @@ namespace Assets.Scripts.Configuration
         public bool inputControlled = false;
         public float viewRange = 100;
         public int health = 100;
-        public string[] eventLabels = { "test=sample" };
+        public Labels eventLabels;
         public string weaponConfPath;
 
         public string aiGraphPath = "";
@@ -51,6 +52,7 @@ namespace Assets.Scripts.Configuration
         public bool useWavePush = true;
         public float shockPushDistance = 8f;
         public float shockPushVelo = 10.5f;
+        public LootConf loot;
 
         private GameObject LoadPrefab(string path)
         {
@@ -127,7 +129,7 @@ namespace Assets.Scripts.Configuration
         private void SetupGameEventLabels(GameObject instance)
         {
             var gel = instance.AddComponent<GameEventLabels>();
-            gel._labelValues = eventLabels;
+            gel.labels = eventLabels;
         }
 
         private void SetupHidable(GameObject instance)
@@ -186,6 +188,23 @@ namespace Assets.Scripts.Configuration
             }
         }
 
+        private void SetupLoot(GameObject instance)
+        {
+            if (loot == null)
+            {
+                return;
+            }
+
+            var lootItemPrefab = loot.ChooseLootItem();
+            if (!lootItemPrefab)
+            {
+                return;
+            }
+
+            var lootdropcomp = instance.AddComponent<DropLoot>();
+            lootdropcomp.lootPrefab = lootItemPrefab;
+        }
+
         private void SetupWavePush(GameObject instance)
         {
             var comp = instance.AddComponent<ShockWavePush>();
@@ -230,6 +249,7 @@ namespace Assets.Scripts.Configuration
                 {
                     SetupAIGraph(instance);
                 }
+                SetupLoot(instance);
             }
 
             return instance;

@@ -31,7 +31,7 @@ public class CarrierExtraction : MonoBehaviour
         DestroyObjectsAfterDockDone();
         FlyAway();
         await UniTask.Delay(TimeSpan.FromSeconds(1f));
-        LevelController.SuccessfulExtraction();
+        // INVOKE
     }
 
     private async UniTask Arrive()

@@ -1,0 +1,36 @@
+[
+  {
+    "category": "standart",
+    "possibleDrops": [
+      {
+        "item": "energy",
+        "weight": 0.2
+      },
+      {
+        "item": "scrap_metal",
+        "weight": 0.5
+      },
+      {
+        "item": "crystal",
+        "weight": 0.1
+      }
+    ]
+  },
+  {
+    "category": "rare",
+    "possibleDrops": [
+      {
+        "item": "weapon_parts",
+        "weight": 0.3
+      },
+      {
+        "item": "armor_parts",
+        "weight": 1
+      },
+      {
+        "item": "production_parts",
+        "weight": 0.2
+      }
+    ]
+  }
+]

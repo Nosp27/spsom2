@@ -5,7 +5,6 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
-using UnityEngine.UI;
 
 namespace Assets.Scripts
 {
@@ -23,14 +22,18 @@ namespace Assets.Scripts
         
         private void Start()
         {
+            Application.targetFrameRate = 60;
             // Spawn player
             cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
             playerShip = ConfigOpts.LoadConf<ShipConf>(playerShipConf).Build();
             playerShip.transform.position = playerSpawnPoint;
             playerShip.GetComponent<Damageable>().onKilled.AddListener(OnPlayerDie);
+            playerShip.GetComponent<ShipMovement>().ToggleShipEngines(true);
+            playerShip.GetComponent<Rigidbody>().linearVelocity = playerShip.transform.forward * 3f;
             vf = Instantiate(Resources.Load<VisibilityField>("Level/VisibilityField"));
             vf.controller = playerShip.GetComponent<VisibilityController>();
+            
             
             // Camera
             vcam = FindFirstObjectByType<CinemachineCamera>();
@@ -54,7 +57,8 @@ namespace Assets.Scripts
             var ui = Instantiate(Resources.Load<GameObject>("UIs/UI"), transform);
             playerUI = Instantiate(Resources.Load<PlayerStatsUI>("UIs/PlayerUI"), ui.transform);
             var worldHUD = Instantiate(Resources.Load<GameObject>("UIs/WorldHUD"), playerShip.transform);
-            playerUI.LinkEye(worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>());
+            playerUI.LinkPlayer(playerShip);
+            playerUI.LinkWorldHUD(worldHUD);
             
             // Enemy ships
             foreach (var sp in FindObjectsByType<EnemySpawnPoint>(FindObjectsSortMode.None))

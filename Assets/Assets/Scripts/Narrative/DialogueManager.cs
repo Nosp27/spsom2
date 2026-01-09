@@ -12,30 +12,7 @@ public class DialogueManager : MonoBehaviour
     void Start()
     {
         GameEvents.AddListener(GameEventTypes.DAMAGEABLE_DESTROYED, OnSomethingKilled);
-        GameEvents.AddListener(GameEventTypes.ENEMY_START_TRACKING_PLAYER, OnEnemyTracks);
-        GameEvents.AddListener(GameEventTypes.ENEMY_LOSES_PLAYER, OnEnemyLosePlayer);
         GameEvents.AddListener(GameEventTypes.APPROACH_MAP_BORDER, OnApproachMapBorder);
-        GameEvents.AddListener(GameEventTypes.PLAYER_COLLISION_ENTER, PlayerCollisionEnter);
-    }
-
-    private void OnEnemyLosePlayer(HashSet<string> labels)
-    {
-        shipsTracking -= 1;
-        if (!PassCooldown(0, 30) || shipsTracking > 0)
-        {
-            return;
-        }
-        Msg("Отраженного излучения не зафиксировано. Нас больше не сканируют");
-    }
-
-    private void OnEnemyTracks(HashSet<string> labels)
-    {
-        shipsTracking += 1;
-        if (!PassCooldown(1, 30))
-        {
-            return;
-        }
-        Msg("Обнаружено активное сканирование");
     }
     
     private void OnApproachMapBorder(HashSet<string> _)
@@ -46,22 +23,13 @@ public class DialogueManager : MonoBehaviour
         }
         Msg("Смотри границу… Не переходи… Они ждут…", 0f, 3f);
     }
-    
-    private void PlayerCollisionEnter(HashSet<string> _)
-    {
-        if (!PassCooldown(3, 20))
-        {
-            return;
-        }
-        Msg("[ПРОТОКОЛ БЕЗОПАСНОСТИ]", 1f, 7f);
-        Msg("> Отключение двигателей при лобовом столкновении", 0.8f, 5f);
-    }
 
     private void OnSomethingKilled(HashSet<string> labels)
     {
         if (labels.Contains("type=player"))
         {
             Msg("[ALERT] Связь потеряна", 0, 15f);
+            return;
         }
 
         if (labels.Contains("size=small"))

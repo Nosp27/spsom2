@@ -11,28 +11,33 @@ public class PlayerStatsUI : MonoBehaviour
 {
     [SerializeField] private Slider healthSlider;
     [SerializeField] private TextMeshProUGUI healthText;
+    [SerializeField] private SwitchAnimation engineSwitch;
 
     [SerializeField] private Image Eye;
 
-    private GameObject player;
     private Damageable playerDamageable;
     private ShipMovement playerMovement;
     private ShipWeaponLayout playerWeapon;
 
-    async void Start()
+    public void LinkPlayer(GameObject player)
     {
-        await UniTask.WaitUntil(() => Player.Current);
-        player = Player.Current;
         playerDamageable = player.GetComponent<Damageable>();
         playerDamageable.onHealthChanged.AddListener(HealthChangedListener);
         HealthChangedListener(playerDamageable.currentHealth);
         playerMovement = player.GetComponent<ShipMovement>();
         playerWeapon = player.GetComponent<ShipWeaponLayout>();
+        
+        if (engineSwitch)
+        {
+            engineSwitch.Init();
+            engineSwitch.Move(playerMovement.EnginesEnabled);
+            playerMovement.EngineSwitched.AddListener(b => engineSwitch.Move(b));
+        }
     }
 
-    public void LinkEye(Image eye)
+    public void LinkWorldHUD(GameObject worldHUD)
     {
-        Eye = eye;
+        Eye = worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>();
         GameEvents.AddListener(GameEventTypes.ENEMY_START_TRACKING_PLAYER, RenderEye);
         GameEvents.AddListener(GameEventTypes.ENEMY_LOSES_PLAYER, RenderEye);
         Eye.color = Eye.color.WithAlpha(0);

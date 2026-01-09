@@ -10,7 +10,8 @@ public enum GameEventTypes
     ENEMY_START_TRACKING_PLAYER,
     ENEMY_LOSES_PLAYER,
     APPROACH_MAP_BORDER,
-    PLAYER_COLLISION_ENTER
+    PLAYER_COLLISION_ENTER,
+    PLAYER_COLLECTS_ITEM
 }
 
 public class GameEvents : MonoBehaviour
@@ -21,7 +22,8 @@ public class GameEvents : MonoBehaviour
         {GameEventTypes.ENEMY_START_TRACKING_PLAYER, new UnityEvent<HashSet<string>>()},
         {GameEventTypes.ENEMY_LOSES_PLAYER, new UnityEvent<HashSet<string>>()},
         {GameEventTypes.APPROACH_MAP_BORDER, new UnityEvent<HashSet<string>>()},
-        {GameEventTypes.PLAYER_COLLISION_ENTER, new UnityEvent<HashSet<string>>()}
+        {GameEventTypes.PLAYER_COLLISION_ENTER, new UnityEvent<HashSet<string>>()},
+        { GameEventTypes.PLAYER_COLLECTS_ITEM, new UnityEvent<HashSet<string>>() }
     };
     
     private static GameEvents C;

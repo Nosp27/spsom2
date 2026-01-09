@@ -1,6 +1,7 @@
 using System;
 using Assets.Scripts;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class ShipMovement : MonoBehaviour
@@ -37,6 +38,8 @@ public class ShipMovement : MonoBehaviour
 
     private InputAction toggleEngineAction;
     private InputAction brakeAction;
+
+    public UnityEvent<bool> EngineSwitched = new();
 
     // Braking
     private float speedMultiplierOverride = 1f;
@@ -190,6 +193,7 @@ public class ShipMovement : MonoBehaviour
                 ps.Stop(true);
             }
         }
+        EngineSwitched.Invoke(enginesEnabled);
     }
 
     private void HandleMovement()
@@ -252,6 +256,7 @@ public class ShipMovement : MonoBehaviour
     {
         float engineIntensity = Mathf.Clamp01(currentAcceleration / acceleration);
         engineIntensity *= engineIntensity;
+        engineIntensity *= totalSpeedMultiplier;
 
         foreach (var particles in engineParticles)
         {

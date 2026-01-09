@@ -604,6 +604,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e358bfa5901943e2b2d36fa6876322d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
+  enableIntroOnStart: 0
   GameoverWindow: {fileID: 4656236695906607227}
   SuccessfulExtractWindow: {fileID: 318804910839705386}
   FKey: {fileID: 1406742097368285834}
@@ -693,7 +694,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8480085157616239468
 RectTransform:
   m_ObjectHideFlags: 0

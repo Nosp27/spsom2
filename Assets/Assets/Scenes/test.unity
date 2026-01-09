@@ -415,11 +415,17 @@ MonoBehaviour:
   shipConf: sample_ship
   nPatrolPoints: 5
   patrolPoints:
-  - {x: 10.3, y: -0.6, z: -8.6}
-  - {x: 15.703781, y: 0, z: 19.848074}
-  - {x: -7.1291776, y: 0, z: 20.274338}
-  - {x: -23.201637, y: 0, z: 7.2790337}
-  - {x: -16.004274, y: 0, z: -8.6753235}
+  - point: {x: 10.3, y: -0.6, z: -8.6}
+    sleep: 0
+  - point: {x: 0, y: 0, z: 0}
+    sleep: 0
+  - point: {x: 0, y: 0, z: 0}
+    sleep: 0
+  - point: {x: 0, y: 0, z: 0}
+    sleep: 0
+  - point: {x: 0, y: 0, z: 0}
+    sleep: 0
+  rootPos: {x: 10.3, y: -0.6, z: -8.6}
 --- !u!4 &1038076404
 Transform:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ public class CellSlider : MonoBehaviour
 
     private int currentUserValue;
     public int CurrentValue => currentUserValue;
+    public float CurrentRatio => 1.0f * currentValue / numCells;
 
     private int currentValue;
 
@@ -33,6 +34,14 @@ public class CellSlider : MonoBehaviour
         currentUserValue = value;
         currentValue = LerpValue(value);
         UpdateCells();
+    }
+    
+    public void SetValue(float ratio)
+    {
+        var value = ratio > 0 ? (int)Mathf.Clamp(numCells * ratio, 1, numCells) : 0;
+        currentUserValue = value;
+        currentValue = value;
+        UpdateAllCells();
     }
 
     private int LerpValue(int inputValue)
@@ -58,6 +67,7 @@ public class CellSlider : MonoBehaviour
 
     private void UpdateAllCells()
     {
+        currentFilled = currentValue;
         for (int i = 0; i < numCells; i++)
         {
             var targetColor = i < currentFilled ? fillColor : emptyColor;

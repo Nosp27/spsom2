@@ -26,10 +26,6 @@
       {
         "item": "armor_parts",
         "weight": 1
-      },
-      {
-        "item": "production_parts",
-        "weight": 0.2
       }
     ]
   }

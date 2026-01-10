@@ -63,7 +63,7 @@ public class Damageable : MonoBehaviour
             Destroy(deathEffectInstance, deathEffectDuration);
         }
 
-        GameEvents.C.DAMAGEABLE_DESTROYED.Invoke(GameEventLabels.CollectFrom(this));
+        GameEvents.C?.DAMAGEABLE_DESTROYED.Invoke(GameEventLabels.CollectFrom(this));
         Destroy(gameObject);
     }
 

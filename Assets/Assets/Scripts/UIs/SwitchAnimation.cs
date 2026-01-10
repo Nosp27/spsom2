@@ -1,66 +1,85 @@
 using System;
 using DG.Tweening;
+using Unity.AppUI.MVVM;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class SwitchAnimation : MonoBehaviour
 {
-    public Image baseImg;
-    public Image circleImg;
+    public Image[] changeColor;
     public Button btn;
-
-    private RectTransform circleTr;
-    public Color leftColor = Color.white;
-    public Color rightColor = Color.white;
-
-    private float initialXPosition;
-    private bool isRight;
+    public RectTransform circleTr;
+    public Color offColor = Color.red;
+    public Color onColor = Color.green;
+    
+    [SerializeField] private bool isOn;
+    
+    [ContextMenuItem("Capture", "CaptureOffPosition")]
+    [SerializeField] private Vector3 offCircleAnchoredPosition;
+    
+    [ContextMenuItem("Capture", "CaptureOnPosition")]
+    [SerializeField] private Vector3 onCircleAnchoredPosition;
     private bool initDone;
 
     private void Start()
     {
-        Init();
-    }
-
-    public void Init()
-    {
-        if (initDone)
-            return;
-        isRight = false;
-        circleTr = circleImg.GetComponent<RectTransform>();
-        ChangeColor(false);
-        initialXPosition = circleTr.anchoredPosition.x;
+        ChangeColor(isOn);
         if (btn)
         {
-            btn.onClick.AddListener(() => Move(!isRight));
+            btn.onClick.AddListener(() => Switch(!isOn));
         }
-
-        initDone = true;
     }
 
-    public void Move(bool right)
+    private void OnValidate()
     {
-        var targetPos = circleTr.anchoredPosition;
-        if (right)
+        Switch(isOn);
+    }
+
+    private void CaptureOffPosition()
+    {
+        offCircleAnchoredPosition = circleTr.anchoredPosition;
+    }
+    
+    private void CaptureOnPosition()
+    {
+        onCircleAnchoredPosition = circleTr.anchoredPosition;
+    }
+
+    public void Switch(bool on)
+    {
+        MoveSwitch(on);
+        ChangeColor(on);
+        isOn = on;
+    }
+
+    private void MoveSwitch(bool on)
+    {
+        var targetPos = on ? onCircleAnchoredPosition : offCircleAnchoredPosition;
+        if (Application.isPlaying)
         {
-            targetPos.x = -initialXPosition;
+            circleTr.DOKill(true);
+            circleTr.DOAnchorPos(targetPos, 0.1f);
         }
         else
         {
-            targetPos.x = initialXPosition;
+            circleTr.anchoredPosition = targetPos;
         }
-
-        circleTr.DOKill(true);
-        circleTr.DOAnchorPos(targetPos, 0.1f);
-        ChangeColor(right);
-        isRight = right;
     }
 
-    public void ChangeColor(bool right)
+    public void ChangeColor(bool on)
     {
-        baseImg.DOKill(true);
-        circleImg.DOKill(true);
-        baseImg.DOColor(right ? rightColor : leftColor, 0.1f);
-        circleImg.DOColor(right ? rightColor : leftColor, 0.1f);
+        var targetColor = on ? onColor : offColor;
+        foreach (var img in changeColor)
+        {
+            if (Application.isPlaying)
+            {
+                img.DOKill(true);
+                img.DOColor(targetColor, 0.1f);
+            }
+            else
+            {
+                img.color = targetColor;
+            }   
+        }
     }
 }

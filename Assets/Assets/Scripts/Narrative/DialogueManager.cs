@@ -11,8 +11,8 @@ public class DialogueManager : MonoBehaviour
     
     void Start()
     {
-        GameEvents.C.DAMAGEABLE_DESTROYED.AddListener(OnSomethingKilled);
-        GameEvents.C.APPROACH_MAP_BORDER.AddListener(OnApproachMapBorder);
+        GameEvents.C?.DAMAGEABLE_DESTROYED.AddListener(OnSomethingKilled);
+        GameEvents.C?.APPROACH_MAP_BORDER.AddListener(OnApproachMapBorder);
     }
     
     private void OnApproachMapBorder(Labels _)

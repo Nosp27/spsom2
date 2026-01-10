@@ -29,12 +29,12 @@ namespace Assets.Scripts
             if (!HasViewOnTarget && newHasViewOnTarget)
             {
                 nowTrackingSet.Add(this);
-                GameEvents.C.ENEMY_START_TRACKING_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
+                GameEvents.C?.ENEMY_START_TRACKING_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
             else if (HasViewOnTarget && !newHasViewOnTarget)
             {
                 nowTrackingSet.Remove(this);
-                GameEvents.C.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
+                GameEvents.C?.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
 
             HasViewOnTarget = newHasViewOnTarget;
@@ -49,7 +49,7 @@ namespace Assets.Scripts
             {
                 HasViewOnTarget = false;
                 nowTrackingSet.Remove(this);
-                GameEvents.C.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
+                GameEvents.C?.ENEMY_LOSES_PLAYER.Invoke(GameEventLabels.CollectFrom(this));
             }
         }
 

@@ -1,4 +1,6 @@
+using Assets.Scripts.Narrative;
 using Cysharp.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
@@ -12,6 +14,8 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject IntroWindow;
     [SerializeField] private TextTyping DialogueTyping;
     [SerializeField] private MessageLogSpawner Messages;
+    [SerializeField] private Transform NotificationWindow;
+    [SerializeField] private GameObject NotificationPrefab;
     
     private void OnDestroy()
     {
@@ -28,6 +32,11 @@ public class UIController : MonoBehaviour
         if (IntroWindow && enableIntroOnStart)
         {
             IntroWindow.SetActive(true);
+        }
+
+        if (NotificationWindow && NotificationPrefab)
+        {
+            GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(ItemCollectListener);
         }
     }
 
@@ -63,5 +72,21 @@ public class UIController : MonoBehaviour
             return;
         }
         await C.Messages.SpawnMessage(text, validPercent, lifetime);
+    }
+
+    private void ItemCollectListener(Labels l)
+    {
+        AddNotification($"got item: {l.type}");
+    }
+
+    public static void AddNotification(string text)
+    {
+        if (!C)
+        {
+            return;
+        }
+
+        var obj = Instantiate(C.NotificationPrefab, C.NotificationWindow);
+        obj.GetComponentInChildren<TextMeshProUGUI>().text = text;
     }
 }

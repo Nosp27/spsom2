@@ -8,7 +8,7 @@ public class TutorialFlow : MonoBehaviour
     
     void Start()
     {
-        GameEvents.C.DAMAGEABLE_DESTROYED.AddListener(OnDamageableDestroyed);
+        GameEvents.C?.DAMAGEABLE_DESTROYED.AddListener(OnDamageableDestroyed);
     }
 
     private void OnDamageableDestroyed(Labels labels)

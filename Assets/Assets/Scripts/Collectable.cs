@@ -10,7 +10,7 @@ public class Collectable : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            GameEvents.C.PLAYER_COLLECTS_ITEM.Invoke(new Labels{type = itemID});
+            GameEvents.C?.PLAYER_COLLECTS_ITEM.Invoke(new Labels{type = itemID});
             Destroy(gameObject);
         }
     }

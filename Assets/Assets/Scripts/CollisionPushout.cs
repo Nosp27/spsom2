@@ -31,7 +31,7 @@ public class CollisionPushout : MonoBehaviour
         {
             if (U.FitsMask(gameObject, LayerMask.GetMask("Player")))
             {
-                GameEvents.C.PLAYER_COLLISION_ENTER.Invoke(GameEventLabels.CollectFrom(this));
+                GameEvents.C?.PLAYER_COLLISION_ENTER.Invoke(GameEventLabels.CollectFrom(this));
             }
             sm.ToggleShipEngines(false);
             rb.AddForce(avgNormal.normalized * pushback);

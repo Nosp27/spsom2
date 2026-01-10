@@ -35,8 +35,8 @@ public class ShipWeaponLayout : MonoBehaviour
     private InputAction attackAction;
 
     // Public events for UI
-    public UnityEvent<float> OnHeatChanged;
-    public UnityEvent<bool> OnOverheatChanged;
+    public UnityEvent<float> OnHeatChanged = new();
+    public UnityEvent<bool> OnOverheatChanged = new();
     
     void Awake()
     {
@@ -46,8 +46,6 @@ public class ShipWeaponLayout : MonoBehaviour
 
     void Start()
     {
-        OnHeatChanged = new UnityEvent<float>();
-        OnOverheatChanged = new UnityEvent<bool>();
         if (inputControlled)
         {
             attackAction = InputSystem.actions.FindAction("Attack");

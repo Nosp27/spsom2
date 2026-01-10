@@ -198,6 +198,7 @@ namespace Assets.Scripts.Configuration
             var lootItemPrefab = loot.ChooseLootItem();
             if (!lootItemPrefab)
             {
+                Debug.LogWarning($"Failed to find loot item prefab for {prefabPath}");
                 return;
             }
 

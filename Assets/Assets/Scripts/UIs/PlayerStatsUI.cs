@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class PlayerStatsUI : MonoBehaviour
 {
     [SerializeField] private CellSlider healthSlider;
+    [SerializeField] private CellSlider overheatSlider;
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private SwitchAnimation engineSwitch;
 
@@ -26,12 +27,12 @@ public class PlayerStatsUI : MonoBehaviour
         HealthChangedListener(playerDamageable.currentHealth);
         playerMovement = player.GetComponent<ShipMovement>();
         playerWeapon = player.GetComponent<ShipWeaponLayout>();
+        playerWeapon.OnHeatChanged.AddListener(HeatChangedListener);
         
         if (engineSwitch)
         {
-            engineSwitch.Init();
-            engineSwitch.Move(playerMovement.EnginesEnabled);
-            playerMovement.EngineSwitched.AddListener(b => engineSwitch.Move(b));
+            engineSwitch.Switch(playerMovement.EnginesEnabled);
+            playerMovement.EngineSwitched.AddListener(b => engineSwitch.Switch(b));
         }
     }
 
@@ -56,6 +57,16 @@ public class PlayerStatsUI : MonoBehaviour
         {
             healthText.text = newHealth.ToString();
         }
+    }
+    
+    private void HeatChangedListener(float heatRatio)
+    {
+        DOTween.To(
+            () => overheatSlider.CurrentRatio,
+            value => overheatSlider.SetValue(value),
+            heatRatio,
+            0.2f
+        );
     }
 
     private void RenderEye(Labels _)

@@ -35,7 +35,6 @@ namespace Assets.Scripts.Configuration
 
         public GameObject ChooseLootItem()
         {
-            Debug.Break();
             if (!string.IsNullOrEmpty(exactItem))
             {
                 return Resources.Load<GameObject>($"Collectables/{exactItem}");

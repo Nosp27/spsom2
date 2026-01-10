@@ -48,7 +48,7 @@ public class MapBorder : MonoBehaviour
             spookers.SetActive(true);
             spookers.GetComponent<ColorChange>().Tweak(Color.white);
         }
-        GameEvents.C.APPROACH_MAP_BORDER.Invoke(Labels.Empty);
+        GameEvents.C?.APPROACH_MAP_BORDER.Invoke(Labels.Empty);
     }
 
     private async void OuterTriggerExit(Collider _)

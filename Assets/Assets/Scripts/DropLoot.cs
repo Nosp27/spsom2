@@ -20,5 +20,9 @@ public class DropLoot : MonoBehaviour
         {
             Instantiate(lootPrefab, transform.position, Quaternion.identity);
         }
+        else
+        {
+            Debug.LogWarning($"No loot prefab for {gameObject.name}");
+        }
     }
 }

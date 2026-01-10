@@ -1,4 +1,6 @@
 using DG.Tweening;
+using DG.Tweening.Core;
+using DG.Tweening.Plugins.Options;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,12 +21,13 @@ public class CellSlider : MonoBehaviour
     private int currentFilled;
     private int numCells;
     private Image[] cells;
+    private TweenerCore<Color, Color, ColorOptions>[] fillTweeners;
 
     private void OnValidate()
     {
         if (Application.isPlaying)
             return;
-
+    
         Init();
         SetValue(sliderValue);
     }
@@ -35,13 +38,13 @@ public class CellSlider : MonoBehaviour
         currentValue = LerpValue(value);
         UpdateCells();
     }
-    
+
     public void SetValue(float ratio)
     {
         var value = ratio > 0 ? (int)Mathf.Clamp(numCells * ratio, 1, numCells) : 0;
         currentUserValue = value;
         currentValue = value;
-        UpdateAllCells();
+        UpdateCells();
     }
 
     private int LerpValue(int inputValue)
@@ -51,35 +54,23 @@ public class CellSlider : MonoBehaviour
 
     private void UpdateCells()
     {
-        bool refill = currentFilled < currentValue;
-
-        int min = refill ? currentFilled : currentValue;
-        int max = refill ? currentValue : currentFilled;
-        var targetColor = refill ? fillColor : emptyColor;
-
-        for (int i = min; i < max; i++)
-        {
-            ColorCell(i, targetColor);
-        }
-
-        currentFilled = currentValue;
-    }
-
-    private void UpdateAllCells()
-    {
-        currentFilled = currentValue;
         for (int i = 0; i < numCells; i++)
         {
-            var targetColor = i < currentFilled ? fillColor : emptyColor;
-            ColorCell(i, targetColor);
+            ColorCell(i, i < currentValue ? fillColor : emptyColor);
         }
+        currentFilled = currentValue;
     }
 
     private void ColorCell(int i, Color targetColor)
     {
+        if ((targetColor == fillColor) == (i < currentFilled))
+        {
+            return;
+        }
+        
         if (Application.isPlaying)
         {
-            cells[i].DOColor(targetColor, tweenDuration);
+            fillTweeners[i].ChangeEndValue(targetColor, true).Restart();
         }
         else
         {
@@ -96,11 +87,15 @@ public class CellSlider : MonoBehaviour
     {
         numCells = transform.childCount;
         cells = new Image[numCells];
+        fillTweeners = new TweenerCore<Color, Color, ColorOptions>[numCells];
         for (int i = 0; i < cells.Length; i++)
         {
             cells[i] = transform.GetChild(i).GetComponent<Image>();
+            cells[i].color = emptyColor;
+            fillTweeners[i] = cells[i].DOColor(Color.white, tweenDuration).SetAutoKill(false).Pause();
         }
 
-        UpdateAllCells();
+        currentFilled = 0;
+        UpdateCells();
     }
 }

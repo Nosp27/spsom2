@@ -22,12 +22,15 @@ public class PlayerStatsUI : MonoBehaviour
     public void LinkPlayer(GameObject player)
     {
         playerDamageable = player.GetComponent<Damageable>();
+        healthSlider.Init();
         healthSlider.maxValue = playerDamageable.initialHealth;
+        healthSlider.SetValue(playerDamageable.initialHealth);
         playerDamageable.onHealthChanged.AddListener(HealthChangedListener);
-        HealthChangedListener(playerDamageable.currentHealth);
         playerMovement = player.GetComponent<ShipMovement>();
         playerWeapon = player.GetComponent<ShipWeaponLayout>();
         playerWeapon.OnHeatChanged.AddListener(HeatChangedListener);
+        overheatSlider.Init();
+        overheatSlider.SetValue(0);
         
         if (engineSwitch)
         {
@@ -87,9 +90,5 @@ public class PlayerStatsUI : MonoBehaviour
         {
             Eye.DOFade(0, 1f);
         }
-    }
-
-    void UpdateWeaponHeat(float heatRatio)
-    {
     }
 }

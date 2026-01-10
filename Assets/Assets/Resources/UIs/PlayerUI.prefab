@@ -1585,7 +1585,7 @@ MonoBehaviour:
   fillColor: {r: 0.78431374, g: 0.56078434, b: 0.4, a: 1}
   emptyColor: {r: 0.13333334, g: 0.14509805, b: 0.21960784, a: 1}
   tweenDuration: 0.12
-  sliderValue: 100
+  sliderValue: 96
   maxValue: 200
 --- !u!1 &2049662782050680481
 GameObject:
@@ -3740,7 +3740,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.78431374, g: 0.56078434, b: 0.4, a: 1}
+  m_Color: {r: 0.13333334, g: 0.14509805, b: 0.21960784, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

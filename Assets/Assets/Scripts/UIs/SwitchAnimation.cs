@@ -32,6 +32,8 @@ public class SwitchAnimation : MonoBehaviour
 
     private void OnValidate()
     {
+        if (Application.isPlaying)
+            return;
         Switch(isOn);
     }
 

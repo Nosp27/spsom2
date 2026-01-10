@@ -54,6 +54,7 @@ public class ShockWavePush : MonoBehaviour
         playerRb.angularVelocity = Vector3.up * accelleration / 2f;
         playerRb.linearDamping = 0.1f;
         await UniTask.Delay(TimeSpan.FromSeconds(0.4f));
+        playerRb.angularVelocity = Vector3.zero;
         if (playerRb && sm)
         {
             playerRb.linearDamping = 0f;

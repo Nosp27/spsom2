@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Assets.Scripts;
 using Assets.Scripts.Narrative;
-using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
 using Unity.VisualScripting;
@@ -10,7 +8,7 @@ using UnityEngine.UI;
 
 public class PlayerStatsUI : MonoBehaviour
 {
-    [SerializeField] private Slider healthSlider;
+    [SerializeField] private CellSlider healthSlider;
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private SwitchAnimation engineSwitch;
 
@@ -23,6 +21,7 @@ public class PlayerStatsUI : MonoBehaviour
     public void LinkPlayer(GameObject player)
     {
         playerDamageable = player.GetComponent<Damageable>();
+        healthSlider.maxValue = playerDamageable.initialHealth;
         playerDamageable.onHealthChanged.AddListener(HealthChangedListener);
         HealthChangedListener(playerDamageable.currentHealth);
         playerMovement = player.GetComponent<ShipMovement>();
@@ -39,8 +38,8 @@ public class PlayerStatsUI : MonoBehaviour
     public void LinkWorldHUD(GameObject worldHUD)
     {
         Eye = worldHUD.transform.Find("Canvas/eye_image").GetComponent<Image>();
-        GameEvents.C.ENEMY_START_TRACKING_PLAYER.AddListener(RenderEye);
-        GameEvents.C.ENEMY_LOSES_PLAYER.AddListener(RenderEye);
+        GameEvents.C?.ENEMY_START_TRACKING_PLAYER.AddListener(RenderEye);
+        GameEvents.C?.ENEMY_LOSES_PLAYER.AddListener(RenderEye);
         Eye.color = Eye.color.WithAlpha(0);
         RenderEye(Labels.Empty);
     }
@@ -48,12 +47,15 @@ public class PlayerStatsUI : MonoBehaviour
     private void HealthChangedListener(int newHealth)
     {
         DOTween.To(
-            () => healthSlider.value,
-            value => healthSlider.value = value,
-            1.0f * newHealth / playerDamageable.initialHealth, 
+            () => healthSlider.CurrentValue,
+            value => healthSlider.SetValue(value),
+            newHealth,
             0.2f
         );
-        healthText.text = newHealth.ToString();
+        if (healthText)
+        {
+            healthText.text = newHealth.ToString();
+        }
     }
 
     private void RenderEye(Labels _)

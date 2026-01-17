@@ -93,9 +93,7 @@ public class Hideable : MonoBehaviour
             colorChange.SetEnableRenderers(isRendered);
         } else
         {
-
-            var targetColor = isRendered ? new Color(1, 1, 1, 1) : new Color(1, 1, 1, 0);
-            colorChange.Tweak(targetColor);
+            colorChange.Fade(isRendered);
         }
         
         if (isRendered)

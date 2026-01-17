@@ -20,7 +20,7 @@ public class MapBorder : MonoBehaviour
         
         if (spookers)
         {
-            spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0), tween: false);
+            spookers.GetComponent<ColorChange>().Fade(false, immideate: true);
             spookers.SetActive(false);
         }
     }
@@ -46,7 +46,7 @@ public class MapBorder : MonoBehaviour
         if (spookers)
         {
             spookers.SetActive(true);
-            spookers.GetComponent<ColorChange>().Tweak(Color.white);
+            spookers.GetComponent<ColorChange>().Fade(true);
         }
         GameEvents.C?.APPROACH_MAP_BORDER.Invoke(Labels.Empty);
     }
@@ -60,7 +60,7 @@ public class MapBorder : MonoBehaviour
 
         if (spookers)
         {
-            await spookers.GetComponent<ColorChange>().Tweak(new Color(1,1,1,0));
+            await spookers.GetComponent<ColorChange>().Fade(false);
             spookers.SetActive(false);
         }
     }

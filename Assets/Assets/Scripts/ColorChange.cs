@@ -1,14 +1,19 @@
-using System.Collections.Generic;
+using System;
 using System.Linq;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using DG.Tweening;
+using Unity.VisualScripting;
 
 public class ColorChange : MonoBehaviour
 {
     private Renderer[] allRenderers;
-    private bool flickInProgress;
+    private float lastFlickAt;
+    private float flickSpeed = 1f;
+    private float fadeSpeed = 1f;
+    private float lastFadeAt;
+    private int fadeDirection = 1;
+    private float flickPhase;
+    private float fadePhase;
 
 
     Renderer[] EnsureAllRenderers()
@@ -22,12 +27,82 @@ public class ColorChange : MonoBehaviour
         return allRenderers;
     }
 
-
-    public async UniTask Tweak(Color target, float speed = 1f, bool tween = true)
+    private void Update()
     {
-        List<Task> tasks = new List<Task>();
+        Step();
+    }
+
+    private void Step()
+    {
+        Color color = default;
+        var alpha = -1f;
+
+        flickPhase = lastFlickAt == 0 ? 0 : (Time.time - lastFlickAt) * flickSpeed;
+        if (flickPhase > 1)
+        {
+            flickPhase = 1;
+            lastFlickAt = 0;
+        }
+        if (flickPhase is <= 1 and > 0)
+        {
+            var flickFactor = -Mathf.Abs(2 * flickPhase - 1) + 1;
+            color = Color.Lerp(Color.white, Color.red, flickFactor);
+        }
+
+        fadePhase = lastFadeAt == 0 ? 0 : (Time.time - lastFadeAt) * fadeSpeed;
+        if (fadePhase > 1)
+        {
+            fadePhase = 1;
+            lastFadeAt = 0;
+        }
+        if (fadePhase is <= 1 and > 0)
+        {
+            alpha = fadeDirection == 1 ? fadePhase : 1 - fadePhase;
+        }
+
+        if (color != default || alpha >= 0)
+        {
+            ChangeColorImmediately(color, alpha);
+        }
+    }
+
+
+    public async UniTask Fade(bool on, float speed = 1f, bool immideate = false)
+    {
+        var newFadeDirection = on ? 1 : -1;
+        if (fadeDirection == newFadeDirection)
+        {
+            return;
+        }
+
+        if (immideate)
+        {
+            ChangeColorImmediately(default, on ? 1 : 0);
+            lastFadeAt = 0;
+        }
+        
+        lastFadeAt = Time.time;
+        fadeSpeed = speed;   
+        fadeDirection = on ? 1 : -1;
+        await UniTask.Delay(TimeSpan.FromSeconds(1f / speed));
+    }
+
+    public async UniTask Flick(float speed = 1f)
+    {
+        lastFlickAt = Time.time;
+        flickSpeed = speed;
+        await UniTask.Delay(TimeSpan.FromSeconds(1f / speed));
+    }
+
+    private void ChangeColorImmediately(Color target, float alpha)
+    {
         foreach (var r in EnsureAllRenderers())
         {
+            if (!r)
+            {
+                continue;
+            }
+
             foreach (var mat in r.materials)
             {
                 if (!mat.HasColor("_Color"))
@@ -35,41 +110,25 @@ public class ColorChange : MonoBehaviour
                     continue;
                 }
 
-                if (tween)
+                var color = mat.color;
+                bool change = false;
+                if (target != default)
                 {
-                    tasks.Add(mat.DOColor(target, 1f / speed).AsyncWaitForCompletion());
+                    color = target;
+                    change = true;
                 }
-                else
+
+                if (alpha is >= 0 and <= 1)
                 {
-                    mat.color = target;
+                    color = color.WithAlpha(alpha);
+                    change = true;
+                }
+
+                if (change)
+                {
+                    mat.color = color;
                 }
             }
-        }
-
-        if (tasks.Count > 0)
-        {
-            await Task.WhenAll(tasks.ToArray());
-        }
-    }
-
-    public void Flick(Color target, float speed = 1f)
-    {
-        if (flickInProgress)
-        {
-            return;
-        }
-
-        flickInProgress = true;
-        foreach (var r in EnsureAllRenderers())
-        {
-            if (!r || !r.material.HasColor("_Color"))
-            {
-                continue;
-            }
-
-            var tween = r.material.DOColor(target, 1f / speed);
-            tween.OnComplete(() => tween.Rewind());
-            tween.OnRewind(() => flickInProgress = false);
         }
     }
 

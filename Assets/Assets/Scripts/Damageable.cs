@@ -33,7 +33,7 @@ public class Damageable : MonoBehaviour
 
         if (colorChange)
         {
-            colorChange.Flick(Color.red, 15f);
+            colorChange.Flick(15f);
         }
 
         currentHealth -= damage;

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Assets.Scripts.Narrative;
 using Unity.AppUI.Core;
 using Unity.Behavior;
@@ -10,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace Assets.Scripts.Configuration
 {
     [Serializable]
-    public class ShipConf
+    public class ShipConf : ICloneable
     {
         public string prefabPath;
         public bool inputControlled = false;
@@ -53,6 +55,39 @@ namespace Assets.Scripts.Configuration
         public float shockPushDistance = 8f;
         public float shockPushVelo = 10.5f;
         public LootConf loot;
+        
+        public object Clone()
+        {
+            var result = MemberwiseClone();
+            return result;
+        }
+
+        public ShipConf WithUpgrade(UpgradeConf upg)
+        {
+            var newConf = Clone() as ShipConf;
+
+            foreach (var e in upg.effects)
+            {
+                var field = typeof(ShipConf).GetField(e.field); 
+                if (field.FieldType == typeof(int))
+                {
+                    if (e.add != 0)
+                    {
+                        field.SetValue(newConf, (int)field.GetValue(newConf) + (int)e.add);
+                    }
+                }
+
+                if (field.FieldType == typeof(float))
+                {
+                    if (e.add != 0)
+                    {
+                        field.SetValue(newConf, (float)field.GetValue(newConf) + e.add);
+                    }
+                }
+            }
+            
+            return newConf;
+        }
 
         private GameObject LoadPrefab(string path)
         {

@@ -1,8 +1,9 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace Assets.Scripts.Narrative
 {
+    [Serializable]
     public struct Labels
     {
         public string type;

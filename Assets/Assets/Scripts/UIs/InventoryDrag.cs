@@ -1,5 +1,4 @@
 using DG.Tweening;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -9,35 +8,18 @@ namespace Assets.Scripts.UIs
 {
     public class InventoryDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
     {
-        [ContextMenuItem("Set slot position", "SetSlotPosition")]
-        [SerializeField] public Vector2 slotPosition;
-        private RectTransform rt;
+        public RectTransform home;
+        public string resourcePath;
+        
+        public RectTransform rt;
     
         public UnityEvent<InventoryDrag> OnDragStart = new();
         public UnityEvent<InventoryDrag> OnDragEnd = new();
 
-        void SetSlotPosition()
-        {
-            print("SET");
-            slotPosition = GetComponent<RectTransform>().anchoredPosition;
-            EditorUtility.SetDirty(this);
-        }
-
-        void Start()
-        {
-            rt = GetComponent<RectTransform>();
-            SyncShadow(false);
-        }
-    
-        void Update()
-        {
-        
-        }
-
         public void OnDrag(PointerEventData eventData)
         {
             rt.position = eventData.pointerCurrentRaycast.worldPosition;
-            rt.localRotation = Quaternion.Euler(0, 0, eventData.delta.x);
+            rt.localRotation = Quaternion.Euler(0, 0, Mathf.Clamp(3 * eventData.delta.x, -30f, 30f));
         }
 
         public void OnBeginDrag(PointerEventData eventData)
@@ -50,29 +32,33 @@ namespace Assets.Scripts.UIs
         public void OnEndDrag(PointerEventData eventData)
         {
             GetComponent<Image>().raycastTarget = true;
-            // MoveToSlotPosition();
             OnDragEnd.Invoke(this);
             SyncShadow(false);
         }
 
-        public void MoveToSlotPosition()
+        public void MoveToHomePosition(bool tween)
         {
-            MoveToPosition(slotPosition, true);
+            MoveToPosition(home.anchoredPosition, true, tween);
         }
-    
-        public void MoveToPosition(Vector2 pos, bool useAnchoredPosition)
+        
+        public void MoveToPosition(Vector2 pos, bool useAnchoredPosition, bool tween)
         {
             if (useAnchoredPosition)
             {
-                rt.DOAnchorPos(pos, 0.1f);
+                if (tween)
+                    rt.DOAnchorPos(pos, 0.1f);
+                else rt.anchoredPosition = pos;
             }
             else
             {
-                rt.DOMove(pos, 0.1f);
+                if (tween)
+                    rt.DOMove(pos, 0.1f);
+                else rt.position = pos;
             }
+            rt.rotation = Quaternion.identity;
         }
 
-        private void SyncShadow(bool on)
+        public void SyncShadow(bool on)
         {
             var shadow = GetComponent<Shadow>();
             if (!shadow)

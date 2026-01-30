@@ -580,63 +580,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorController
   enableFlightActionsOnAwake: 1
---- !u!1001 &7895658459329321859
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 601836013425481757, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_Name
-      value: ipad
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -15.79
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 13.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.08860388
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.028064316
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.98955464
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.110197045
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 192.305
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -10.708008
-      objectReference: {fileID: 0}
-    - target: {fileID: 1457355347963591728, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 184.407
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 12aa1a3718b064a72a79c185ccd92fb0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -646,4 +589,3 @@ SceneRoots:
   - {fileID: 1355889863}
   - {fileID: 1038076404}
   - {fileID: 559639236}
-  - {fileID: 7895658459329321859}

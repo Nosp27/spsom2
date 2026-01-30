@@ -1,4 +1,3 @@
-using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,7 +7,6 @@ namespace Assets.Scripts.UIs
 {
     public class InventoryModuleCell : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        public string[] allowedUpgrades;
         public Image stroke;
 
         private bool _active = true;
@@ -34,11 +32,6 @@ namespace Assets.Scripts.UIs
         {
             idleColor = stroke.color.WithAlpha(0);
             stroke.color = idleColor;
-        }
-
-        public bool CanPlaceUpgrade(string upgName)
-        {
-            return allowedUpgrades.Contains(upgName);
         }
 
         public void OnPointerEnter(PointerEventData eventData)

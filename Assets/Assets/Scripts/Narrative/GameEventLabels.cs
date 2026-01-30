@@ -8,6 +8,7 @@ namespace Assets.Scripts.Narrative
     {
         public string type;
         public string size;
+        public string upgradeResource;
 
         public static Labels Empty = new();
     }

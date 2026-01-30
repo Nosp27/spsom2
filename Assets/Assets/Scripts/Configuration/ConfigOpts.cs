@@ -10,9 +10,10 @@ namespace Assets.Scripts.Configuration
         public static string AbsPath(string path)
         {
             var baseDir = Application.persistentDataPath + "/GameStorage/";
-            if (!Directory.Exists(baseDir))
+            if (!Directory.Exists(baseDir) || !Directory.Exists(baseDir+"Saves/"))
             {
                 Directory.CreateDirectory(baseDir);
+                Directory.CreateDirectory(baseDir + "Saves/");
             }
             
             return baseDir + path;
@@ -50,8 +51,30 @@ namespace Assets.Scripts.Configuration
         public static T Load<T>(string path)
         {
             var abspath = AbsPath(path);
+            if (!File.Exists(abspath))
+            {
+                return default;
+            }
             var text = Encoding.UTF8.GetString(File.ReadAllBytes(abspath));
-            return JsonConvert.DeserializeObject<T>(text);
+            try
+            {
+                return JsonConvert.DeserializeObject<T>(text);
+            } catch (JsonSerializationException)
+            {
+                return default;
+            }
+        }
+
+        public static void Rm(string path)
+        {
+            var abspath = AbsPath(path);
+            
+            if (!File.Exists(abspath))
+            {
+                return;
+            }
+            
+            File.Delete(abspath);
         }
     }
 }

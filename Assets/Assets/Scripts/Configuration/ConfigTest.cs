@@ -1,3 +1,7 @@
+using System;
+using Assets.Scripts.UIs;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,7 +23,23 @@ namespace Assets.Scripts.Configuration
         {
             ConfigOpts.SaveConf(new WeaponConf(), "sample_weapon");
         }
-        
+
+        private async void Start()
+        {
+            for (;;)
+            {
+                await UniTask.Yield();
+                if (Keyboard.current.uKey.wasPressedThisFrame)
+                {
+                    var obj = Instantiate(Resources.Load<GameObject>("UIs/UpgradeIpad")).GetComponent<InventoryDragManager>();
+                    obj.transform.position = new Vector3(0, -60, 10);
+                    obj.transform.DOMove(new Vector3(0, -15, 10), 0.1f);
+                    var ups = await obj.RunInteractive(new[]{"Progression/U_HP_ADD_MID"});
+                    Destroy(obj.gameObject);
+                }
+            }
+        }
+
         private void Update()
         {
             if (Keyboard.current.bKey.wasPressedThisFrame)

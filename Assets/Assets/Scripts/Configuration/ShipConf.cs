@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Assets.Scripts.Narrative;
+using Assets.Scripts.UIs;
+using Assets.Scripts.Upgrades;
 using Unity.AppUI.Core;
 using Unity.Behavior;
 using Unity.VisualScripting;
@@ -60,33 +62,6 @@ namespace Assets.Scripts.Configuration
         {
             var result = MemberwiseClone();
             return result;
-        }
-
-        public ShipConf WithUpgrade(UpgradeConf upg)
-        {
-            var newConf = Clone() as ShipConf;
-
-            foreach (var e in upg.effects)
-            {
-                var field = typeof(ShipConf).GetField(e.field); 
-                if (field.FieldType == typeof(int))
-                {
-                    if (e.add != 0)
-                    {
-                        field.SetValue(newConf, (int)field.GetValue(newConf) + (int)e.add);
-                    }
-                }
-
-                if (field.FieldType == typeof(float))
-                {
-                    if (e.add != 0)
-                    {
-                        field.SetValue(newConf, (float)field.GetValue(newConf) + e.add);
-                    }
-                }
-            }
-            
-            return newConf;
         }
 
         private GameObject LoadPrefab(string path)
@@ -246,6 +221,36 @@ namespace Assets.Scripts.Configuration
             var comp = instance.AddComponent<ShockWavePush>();
             comp.accelleration = shockPushVelo;
             comp.threshold = shockPushDistance;
+        }
+
+        private void AssignUpgradeParams()
+        {
+            var atts = ConfigOpts.Load<IpadAttachmentConf[]>(InventoryDragManager.savePath);
+            foreach (var att in atts)
+            {
+                var uiPrefab = LoadPrefab(att.resourcePath);
+                var acp = uiPrefab.GetComponent<AssignConfParam>();
+                if (acp)
+                {
+                    acp.Apply(this);
+                }
+            }
+        }
+        
+        private void AttachUpgrades(GameObject instance)
+        {
+            var atts = ConfigOpts.Load<IpadAttachmentConf[]>(InventoryDragManager.savePath);
+            foreach (var att in atts)
+            {
+                var uiPrefab = LoadPrefab(att.resourcePath);
+                if (uiPrefab.GetComponent<AssignConfParam>())
+                {
+                    continue;
+                }
+                string upgPrefabRes = uiPrefab.GetComponent<GameEventLabels>().labels.upgradeResource;
+                var upgPrefab = LoadPrefab($"Progression/{upgPrefabRes}");
+                Object.Instantiate(upgPrefab, instance.transform);
+            }
         }
         
         // ReSharper disable Unity.PerformanceAnalysis

@@ -1,5 +1,14 @@
 [
   {
+    "category": "energy",
+    "possibleDrops": [
+      {
+        "item": "energy_jar",
+        "weight": 1
+      }
+    ]
+  },
+  {
     "category": "standart",
     "possibleDrops": [
       {

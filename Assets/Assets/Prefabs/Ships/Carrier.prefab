@@ -4864,7 +4864,7 @@ Transform:
   m_GameObject: {fileID: 2020915427322280870}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 500}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4913,14 +4913,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarrierExtraction
   arriveEffect: {fileID: 1527869555704690718}
-  dockEffect: {fileID: 7645260325648243213}
   flyAwayEffect: {fileID: 0}
-  arrivePoint: {fileID: 0}
   dockPoints:
   - {fileID: 7656190493264852420}
   - {fileID: 5952280075795576552}
   waypoint: {fileID: 0}
-  extractionTrigger: {fileID: 6204313801949938135}
 --- !u!1 &3609476961813990242
 GameObject:
   m_ObjectHideFlags: 0

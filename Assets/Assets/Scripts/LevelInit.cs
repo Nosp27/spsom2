@@ -1,7 +1,7 @@
+using System;
 using System.Linq;
 using Assets.Scripts.Configuration;
 using Assets.Scripts.Narrative;
-using DG.Tweening;
 using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -21,14 +21,31 @@ namespace Assets.Scripts
         private CinemachineCamera vcam;
         private Volume deathVolume;
         private PlayerStatsUI playerUI;
-        
+
+        private void Awake()
+        {
+            GameEvents.Init();
+        }
+
         private void Start()
         {
             Application.targetFrameRate = 60;
             // Spawn player
             cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
-            playerShip = ConfigOpts.LoadConf<ShipConf>(playerShipConf).Build();
+
+            // Upgrades
+            /*
+            var mainCam = Camera.main;
+            var ipad = Instantiate(Resources.Load<GameObject>("UIs/UpgradeIpad"), mainCam.transform);
+            ipad.transform.localPosition = new Vector3(0, -15, 30);
+            ipad.transform.LookAt(ipad.transform.position - mainCam.transform.forward, mainCam.transform.up);
+            await ipad.GetComponent<InventoryDragManager>().RunInteractive(new []{"Progression/U_HP_ADD_MID", "Progression/U_WEP_CANNON"});
+            Destroy(ipad);
+            */
+
+            var _shipConf = ConfigOpts.LoadConf<ShipConf>(playerShipConf);
+            playerShip = _shipConf.Build();
             playerShip.transform.position = playerSpawnPoint;
             playerShip.GetComponent<Damageable>().onKilled.AddListener(OnPlayerDie);
             playerShip.GetComponent<ShipMovement>().ToggleShipEngines(true);
@@ -48,16 +65,13 @@ namespace Assets.Scripts
             var ef = gameObject.AddComponent<EffectsController>();
             ef.deathVolume = deathVolume;
             
-            // Events
-            gameObject.AddComponent<GameEvents>();
-            
             // UIs
             if (!FindFirstObjectByType<EventSystem>())
             {
                 Instantiate(Resources.Load<GameObject>("Level/EventSystem"), transform);
             }
             var ui = Instantiate(Resources.Load<GameObject>("UIs/UI"), transform);
-            playerUI = Instantiate(Resources.Load<PlayerStatsUI>("UIs/PlayerUI"), ui.transform);
+            playerUI = ui.GetComponent<UIController>().PlayerStatsUI;
             var worldHUD = Instantiate(Resources.Load<GameObject>("UIs/WorldHUD"), playerShip.transform);
             playerUI.LinkPlayer(playerShip);
             playerUI.LinkWorldHUD(worldHUD);

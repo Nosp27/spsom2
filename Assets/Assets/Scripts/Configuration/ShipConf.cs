@@ -228,8 +228,8 @@ namespace Assets.Scripts.Configuration
             var atts = ConfigOpts.Load<IpadAttachmentConf[]>(InventoryDragManager.savePath);
             foreach (var att in atts)
             {
-                var uiPrefab = LoadPrefab(att.resourcePath);
-                var acp = uiPrefab.GetComponent<AssignConfParam>();
+                var upgPrefab = LoadPrefab(att.resourcePath);
+                var acp = upgPrefab.GetComponent<AssignConfParam>();
                 if (acp)
                 {
                     acp.Apply(this);
@@ -242,13 +242,11 @@ namespace Assets.Scripts.Configuration
             var atts = ConfigOpts.Load<IpadAttachmentConf[]>(InventoryDragManager.savePath);
             foreach (var att in atts)
             {
-                var uiPrefab = LoadPrefab(att.resourcePath);
-                if (uiPrefab.GetComponent<AssignConfParam>())
+                var upgPrefab = LoadPrefab(att.resourcePath);
+                if (upgPrefab.GetComponent<AssignConfParam>())
                 {
                     continue;
                 }
-                string upgPrefabRes = uiPrefab.GetComponent<GameEventLabels>().labels.upgradeResource;
-                var upgPrefab = LoadPrefab($"Progression/{upgPrefabRes}");
                 Object.Instantiate(upgPrefab, instance.transform);
             }
         }
@@ -256,6 +254,11 @@ namespace Assets.Scripts.Configuration
         // ReSharper disable Unity.PerformanceAnalysis
         public GameObject Build()
         {
+            if (inputControlled)
+            {
+                AssignUpgradeParams();
+            }
+            
             var prefab = LoadPrefab(prefabPath);
             var instance = Object.Instantiate(prefab);
 
@@ -271,6 +274,7 @@ namespace Assets.Scripts.Configuration
             {
                 instance.AddComponent<CollisionPushout>();
                 Player.Current = instance;
+                AttachUpgrades(instance);
             }
             else
             {

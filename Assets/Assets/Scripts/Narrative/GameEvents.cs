@@ -15,7 +15,7 @@ namespace Assets.Scripts.Narrative
         PLAYER_COLLECTS_ITEM
     }
 
-    public class GameEvents : MonoBehaviour
+    public class GameEvents
     {
         public UnityEvent<Labels> DAMAGEABLE_DESTROYED = new();
         public UnityEvent<Labels> ENEMY_START_TRACKING_PLAYER = new();
@@ -23,12 +23,13 @@ namespace Assets.Scripts.Narrative
         public UnityEvent<Labels> APPROACH_MAP_BORDER = new();
         public UnityEvent<Labels> PLAYER_COLLISION_ENTER = new();
         public UnityEvent<Labels> PLAYER_COLLECTS_ITEM = new();
+        public UnityEvent EXTRACTION = new();
 
         public static GameEvents C;
 
-        private void Awake()
+        public static void Init()
         {
-            C = this;
+            C = new GameEvents();
         }
     }
 }

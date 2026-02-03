@@ -18,5 +18,8 @@
   "viewRange": 100.0,
   "viewAllRange": 5.0,
   "viewAngle": 90.0,
-  "sonarWaves": true
+  "sonarWaves": true,
+  "loot": {
+    "exactItem": "energy_jar"
+  }
 }

@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Upgrades.AssignConfParam
   UIPrefabRef: {fileID: 2217374604963835808, guid: 495a25c1506f04040b8445a835e9b15f, type: 3}
-  weaponResource: Configs/weapon_evil
+  weaponResource: weapon_evil

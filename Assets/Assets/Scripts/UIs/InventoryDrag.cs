@@ -55,7 +55,7 @@ namespace Assets.Scripts.UIs
                     rt.DOMove(pos, 0.1f);
                 else rt.position = pos;
             }
-            rt.rotation = Quaternion.identity;
+            rt.localRotation = Quaternion.identity;
         }
 
         public void SyncShadow(bool on)

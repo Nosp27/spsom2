@@ -1,6 +1,6 @@
 using System;
-using System.Linq;
 using Assets.Scripts;
+using Assets.Scripts.Narrative;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
@@ -9,10 +9,9 @@ using UnityEngine.InputSystem;
 public class CarrierExtraction : MonoBehaviour
 {
     public GameObject arriveEffect;
-    public GameObject dockEffect;
     public GameObject flyAwayEffect;
     [SerializeField] private Transform[] dockPoints;
-    [SerializeField] private PlayerTrigger waypoint;
+    public PlayerTrigger waypoint;
 
     private InputAction useKey;
 
@@ -23,40 +22,24 @@ public class CarrierExtraction : MonoBehaviour
 
     private async UniTask ExtractionFlow()
     {
+        await UniTask.WaitUntil(() => waypoint);
         await waypoint.AsyncWaitForEnter();
         arriveEffect.SetActive(true);
         await Arrive();
-        await StopPlayer();
         await MovePlayerToDockPoints();
         DestroyObjectsAfterDockDone();
         FlyAway();
+        GameEvents.C.EXTRACTION.Invoke();
         await UniTask.Delay(TimeSpan.FromSeconds(1f));
-        // INVOKE
     }
 
     private async UniTask Arrive()
     {
-        var arrivePoint = Player.Current.transform;
-        transform.position = arrivePoint.position - arrivePoint.forward * 100;
-        transform.LookAt(arrivePoint.position);
-        await transform.DOMove(arrivePoint.position, 1f).SetEase(Ease.OutExpo).AsyncWaitForCompletion();
-    }
-
-    private async UniTask StopPlayer()
-    {
-        var player = Player.Current;
-        if (!player)
-        {
-            return;
-        }
-
-        player.GetComponent<ShipMovement>().enabled = false;
-        player.GetComponentsInChildren<Collider>().Select(x => x.enabled = false).ToArray();
-
-        var rb = player.GetComponent<Rigidbody>();
-        rb.linearDamping = 15f;
-        await UniTask.WaitUntil(() => rb.linearVelocity.magnitude < 0.05f);
-        rb.linearVelocity = Vector3.zero;
+        var startPoint = Player.Position - Player.Current.transform.forward * 100;
+        var endPoint = Player.Position + Player.Current.transform.forward * 10;
+        transform.position = startPoint;
+        transform.LookAt(endPoint);
+        await transform.DOMove(endPoint, 1f).SetEase(Ease.OutQuint).AsyncWaitForCompletion();
     }
 
     private async UniTask MovePlayerToDockPoints()
@@ -66,15 +49,12 @@ public class CarrierExtraction : MonoBehaviour
         {
             return;
         }
-        
-        foreach (var point in dockPoints)
-        {
-            if (!player)
-                return;
 
-            await player.transform.DOLookAt(point.position, 0.3f).AsyncWaitForCompletion();
-            await player.transform.DOMove(point.position, 1f).AsyncWaitForCompletion();
-        }
+        var rb = player.GetComponent<Rigidbody>();
+        rb.linearVelocity = Vector3.zero;
+        var point = dockPoints[^1];
+        player.transform.DOLookAt(point.position, 0.3f).AsyncWaitForCompletion();
+        await player.transform.DOMove(point.position, 1f).AsyncWaitForCompletion();
     }
 
     private void DestroyObjectsAfterDockDone()
@@ -89,7 +69,8 @@ public class CarrierExtraction : MonoBehaviour
         {
             flyAwayEffect.SetActive(true);
         }
-        await transform.DOMove(Vector3.down * 30, 2).SetEase(Ease.InOutQuint).AsyncWaitForCompletion();
-        await transform.DOMove(transform.forward * 500, 6).AsyncWaitForCompletion();
+
+        await transform.DOMove(transform.position + Vector3.down * 30, 0.7f).SetEase(Ease.Linear).AsyncWaitForCompletion();
+        await transform.DOMove(transform.position + transform.forward * 500, 6).SetEase(Ease.OutCirc).AsyncWaitForPosition(0.4f);
     }
 }

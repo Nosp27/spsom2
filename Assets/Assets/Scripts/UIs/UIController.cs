@@ -16,6 +16,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private MessageLogSpawner Messages;
     [SerializeField] private Transform NotificationWindow;
     [SerializeField] private GameObject NotificationPrefab;
+    public PlayerStatsUI PlayerStatsUI;
     
     private void OnDestroy()
     {
@@ -38,6 +39,7 @@ public class UIController : MonoBehaviour
         {
             GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(ItemCollectListener);
         }
+        GameEvents.C.EXTRACTION.AddListener(ShowSuccessfulExtractWindow);
     }
 
     public static void SetDialogueWindow(bool visible)
@@ -52,6 +54,8 @@ public class UIController : MonoBehaviour
     
     public static void ShowGameoverWindow()
     {
+        C.Messages.gameObject.SetActive(false);
+        C.PlayerStatsUI.gameObject.SetActive(false);
         C.GameoverWindow.SetActive(true);
     }
     
@@ -62,6 +66,8 @@ public class UIController : MonoBehaviour
 
     public static void ShowSuccessfulExtractWindow()
     {
+        C.Messages.gameObject.SetActive(false);
+        C.PlayerStatsUI.gameObject.SetActive(false);
         C.SuccessfulExtractWindow.SetActive(true);
     }
 

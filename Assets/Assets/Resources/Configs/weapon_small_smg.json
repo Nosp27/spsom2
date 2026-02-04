@@ -8,5 +8,6 @@
   "heatCooldownRate": 32.0,
   "autoFire": true,
   "spreadAngle": 4.0,
-  "alternatingFire": true
+  "alternatingFire": true,
+  "homing": true
 }

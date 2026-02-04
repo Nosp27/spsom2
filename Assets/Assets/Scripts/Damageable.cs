@@ -9,6 +9,7 @@ public class Damageable : MonoBehaviour
     public int initialHealth = 100;
     public int currentHealth = 100;
     public GameObject deathEffectInstance;
+    public ParticleSystem dmgEffect;
     public float deathEffectDuration = 0.3f;
 
     public UnityEvent<int> onHealthChanged = new();
@@ -34,6 +35,11 @@ public class Damageable : MonoBehaviour
         if (colorChange)
         {
             colorChange.Flick(15f);
+        }
+
+        if (dmgEffect)
+        {
+            dmgEffect.Play(true);
         }
 
         currentHealth -= damage;

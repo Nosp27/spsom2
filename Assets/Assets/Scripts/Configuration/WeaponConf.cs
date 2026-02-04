@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Assets.Scripts.Configuration
 {
@@ -19,6 +20,7 @@ namespace Assets.Scripts.Configuration
         public float spreadAngle = 7f;
         public bool alternatingFire = true;
         public float alternationDelay = 0.1f;
+        public bool homing;
 
         private GameObject LoadPrefab(string path)
         {
@@ -27,12 +29,15 @@ namespace Assets.Scripts.Configuration
 
         private GameObject SetupProjectile(GameObject parent)
         {
-            var instance = GameObject.Instantiate(LoadPrefab(projectileResource), parent.transform);
+            var instance = Object.Instantiate(LoadPrefab(projectileResource), parent.transform);
             instance.layer = inputControlled
                 ? LayerMask.NameToLayer("PlayerProjectile")
                 : LayerMask.NameToLayer("NonPlayerProjectile");
-            instance.GetComponent<Projectile>().damageLayers =
+            var projectile = instance.GetComponent<Projectile>();
+            projectile.damageLayers =
                 LayerMask.GetMask("Default", "Dynamic", inputControlled ? "Enemy" : "Player");
+            projectile.homingLayers =
+                LayerMask.GetMask(inputControlled ? "Enemy" : "Player");
             instance.SetActive(false);
             return instance;
         }
@@ -66,6 +71,7 @@ namespace Assets.Scripts.Configuration
             swl.spreadAngle = spreadAngle;
             swl.alternatingFire = alternatingFire;
             swl.alternationDelay = alternationDelay;
+            swl.homing = homing;
         }
     }
 }

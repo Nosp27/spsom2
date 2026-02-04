@@ -34,16 +34,6 @@ namespace Assets.Scripts
             cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
 
-            // Upgrades
-            /*
-            var mainCam = Camera.main;
-            var ipad = Instantiate(Resources.Load<GameObject>("UIs/UpgradeIpad"), mainCam.transform);
-            ipad.transform.localPosition = new Vector3(0, -15, 30);
-            ipad.transform.LookAt(ipad.transform.position - mainCam.transform.forward, mainCam.transform.up);
-            await ipad.GetComponent<InventoryDragManager>().RunInteractive(new []{"Progression/U_HP_ADD_MID", "Progression/U_WEP_CANNON"});
-            Destroy(ipad);
-            */
-
             var _shipConf = ConfigOpts.LoadConf<ShipConf>(playerShipConf);
             playerShip = _shipConf.Build();
             playerShip.transform.position = playerSpawnPoint;

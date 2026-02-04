@@ -20,6 +20,8 @@ public class ShipWeaponLayout : MonoBehaviour
     public bool alternatingFire;
     public float alternationDelay;
 
+    public bool homing;
+
     public GameObject projectilePrefab;
     public Transform[] firePoints;
     public ParticleSystem overheatParticles;
@@ -153,7 +155,7 @@ public class ShipWeaponLayout : MonoBehaviour
         Projectile projComponent = projectile.GetComponent<Projectile>();
         if (projComponent != null)
         {
-            projComponent.Initialize(projectileSpeed, ProjectileLifetime, damage);
+            projComponent.Initialize(projectileSpeed, ProjectileLifetime, damage, homing);
         }
         else
         {

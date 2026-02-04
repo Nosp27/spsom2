@@ -133,6 +133,7 @@ namespace Assets.Scripts.Configuration
             var dam = instance.AddComponent<Damageable>();
             dam.initialHealth = health;
             dam.currentHealth = health;
+            dam.dmgEffect = instance.transform.Find("dmgEffect")?.GetComponent<ParticleSystem>();
             dam.deathEffectInstance = instance.transform.Find("deathEffect")?.gameObject;
         }
 

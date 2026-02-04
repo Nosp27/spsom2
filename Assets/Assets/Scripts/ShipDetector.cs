@@ -18,6 +18,8 @@ namespace Assets.Scripts
         private static HashSet<ShipDetector> nowTrackingSet = new();
         public static int NowTracking => nowTrackingSet.Count;
 
+        private float lastPlayerCollision = 0;
+
         private void Start()
         {
             damageable = GetComponent<Damageable>();
@@ -61,6 +63,11 @@ namespace Assets.Scripts
                 return false;
             }
 
+            if (lastPlayerCollision > 0 && Time.time - lastPlayerCollision < 2f)
+            {
+                return true;
+            }
+
             var playerPosition = player.transform.position;
             var selfPosition = transform.position;
 
@@ -83,6 +90,14 @@ namespace Assets.Scripts
             }
 
             return false;
+        }
+
+        private void OnCollisionEnter(Collision other)
+        {
+            if (U.FitsMask(other.gameObject, LayerMask.GetMask("Player")))
+            {
+                lastPlayerCollision = Time.time;
+            }
         }
     }
 }

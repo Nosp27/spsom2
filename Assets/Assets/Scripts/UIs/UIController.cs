@@ -40,6 +40,8 @@ public class UIController : MonoBehaviour
             GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(ItemCollectListener);
         }
         GameEvents.C.EXTRACTION.AddListener(ShowSuccessfulExtractWindow);
+        
+        // Pool notifications
     }
 
     public static void SetDialogueWindow(bool visible)

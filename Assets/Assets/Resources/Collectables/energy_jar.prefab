@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4986700247830313800}
   - component: {fileID: 4848205670182810509}
   - component: {fileID: 5880553509710597163}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: energy_jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 8070357871649230804}
   - component: {fileID: 5446887183372024777}
   - component: {fileID: 4806642641210021678}
-  m_Layer: 12
+  m_Layer: 6
   m_Name: enrgy_jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

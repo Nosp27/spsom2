@@ -14,7 +14,7 @@
   "aiAttackRange": 60.0,
   "useAvoidance": true,
   "navRadius": 3.0,
-  "reduceSpeed": true,
+  "reduceSpeed": false,
   "viewRange": 100.0,
   "viewAllRange": 5.0,
   "viewAngle": 90.0,

@@ -82,7 +82,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.039
+    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.045
     - Vector1_c876e6d03818445db3f2e66a2ca650fe: 1
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
@@ -103,6 +103,8 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
+    - _NoiseMix: 0
+    - _NoiseScale: 2000
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
@@ -118,7 +120,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - Color_7003e483417c4ba0a23e2e15e287d401: {r: 0.095580004, g: 0.14584802, b: 0.177, a: 1}
+    - Color_7003e483417c4ba0a23e2e15e287d401: {r: 0.095579974, g: 0.14584798, b: 0.17699996, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

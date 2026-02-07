@@ -45,6 +45,8 @@ public class ShipMovement : MonoBehaviour
     private float speedMultiplierOverride = 1f;
 
     public float totalSpeedMultiplier => speedMultiplier * speedMultiplierOverride;
+    private Vector3 lastLinearVelocity;
+    private Vector3 deltaV => rb.linearVelocity - lastLinearVelocity;
 
 
     void Start()
@@ -60,6 +62,8 @@ public class ShipMovement : MonoBehaviour
             Debug.LogError("Rigidbody component required!");
             return;
         }
+
+        InitEngineParticles();
     }
 
     private void OnDisable()
@@ -111,6 +115,7 @@ public class ShipMovement : MonoBehaviour
         }
 
         MaybeApplyDrag();
+        lastLinearVelocity = rb.linearVelocity;
     }
 
     private void OnEnable()
@@ -252,21 +257,53 @@ public class ShipMovement : MonoBehaviour
         mesh.transform.localRotation = targetTilt;
     }
 
+
+    private float[] ps_rateOverTime;
+    private float[] ps_startSpeed;
+    private float[] ps_startSize;
+    private float[] ps_startLifetime;
+
+    private void InitEngineParticles()
+    {
+        ps_rateOverTime = new float[engineParticles.Length];
+            ps_startSpeed = new float[engineParticles.Length];
+        ps_startSize = new float[engineParticles.Length];
+            ps_startLifetime = new float[engineParticles.Length];
+            
+        for (int i = 0; i < engineParticles.Length; i++)
+        {
+            var particles = engineParticles[i];
+            var main = particles.main;
+            var emission = particles.emission;
+
+            ps_rateOverTime[i] = emission.rateOverTimeMultiplier;
+            ps_startSpeed[i] = main.startSpeedMultiplier;
+            ps_startSize[i] = main.startSizeMultiplier;
+            ps_startLifetime[i] = main.startLifetimeMultiplier;
+        }
+    }
+    
     private void UpdateEngineParticles()
     {
         float engineIntensity = Mathf.Clamp01(currentAcceleration / acceleration);
         engineIntensity *= engineIntensity;
         engineIntensity *= totalSpeedMultiplier;
 
-        foreach (var particles in engineParticles)
+        for (int i = 0; i < engineParticles.Length; i++)
         {
-            var emission = particles.emission;
-            emission.rateOverTime = Mathf.Lerp(8f, 25f, engineIntensity);
-
+            var particles = engineParticles[i];
+            // velocity projection
+            var vp = Mathf.Clamp(Vector3.Dot(deltaV, -particles.transform.forward), 0f, 1);
+            var multiplier = engineIntensity * vp;
+            //
+            
             var main = particles.main;
-            main.startSpeed = Mathf.Lerp(8f, 15f, engineIntensity);
-            main.startSizeMultiplier = Mathf.Lerp(.7f, 1f, engineIntensity);
-            main.startLifetime = Mathf.Lerp(0.2f, 0.4f, engineIntensity);
+            var emission = particles.emission;
+
+            emission.rateOverTimeMultiplier = Mathf.Lerp(.85f, 1f, multiplier) * ps_rateOverTime[i];
+            main.startSpeedMultiplier = Mathf.Lerp(.3f, 1, multiplier) * ps_startSpeed[i];
+            main.startSizeMultiplier = Mathf.Lerp(0.6f, 1f, multiplier) * ps_startSize[i];
+            main.startLifetimeMultiplier = Mathf.Lerp(.3f, 1f, multiplier) * ps_startLifetime[i];
         }
     }
 

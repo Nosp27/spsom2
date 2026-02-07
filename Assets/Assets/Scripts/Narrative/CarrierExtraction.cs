@@ -36,7 +36,7 @@ public class CarrierExtraction : MonoBehaviour
     private async UniTask Arrive()
     {
         var startPoint = Player.Position - Player.Current.transform.forward * 100;
-        var endPoint = Player.Position + Player.Current.transform.forward * 10;
+        var endPoint = Player.Position + Player.Current.transform.forward * 20;
         transform.position = startPoint;
         transform.LookAt(endPoint);
         await transform.DOMove(endPoint, 1f).SetEase(Ease.OutQuint).AsyncWaitForCompletion();
@@ -51,6 +51,7 @@ public class CarrierExtraction : MonoBehaviour
         }
 
         var rb = player.GetComponent<Rigidbody>();
+        player.GetComponent<ShipMovement>().ToggleShipEngines(false);
         rb.linearVelocity = Vector3.zero;
         var point = dockPoints[^1];
         player.transform.DOLookAt(point.position, 0.3f).AsyncWaitForCompletion();

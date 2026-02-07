@@ -34,12 +34,12 @@ public class UIController : MonoBehaviour
         {
             IntroWindow.SetActive(true);
         }
-
+        
         if (NotificationWindow && NotificationPrefab)
         {
-            GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(ItemCollectListener);
+            GameEvents.C?.PLAYER_COLLECTS_ITEM.AddListener(ItemCollectListener);
         }
-        GameEvents.C.EXTRACTION.AddListener(ShowSuccessfulExtractWindow);
+        GameEvents.C?.EXTRACTION.AddListener(ShowSuccessfulExtractWindow);
         
         // Pool notifications
     }

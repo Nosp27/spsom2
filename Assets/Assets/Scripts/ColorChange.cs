@@ -10,7 +10,7 @@ public class ColorChange : MonoBehaviour
     private float lastFlickAt;
     private float flickSpeed = 1f;
     private float fadeSpeed = 1f;
-    private float lastFadeAt;
+    private float lastFadeAt = -1;
     private int fadeDirection = 1;
     private float flickPhase;
     private float fadePhase;
@@ -49,13 +49,13 @@ public class ColorChange : MonoBehaviour
             color = Color.Lerp(Color.white, Color.red, flickFactor);
         }
 
-        fadePhase = lastFadeAt == 0 ? 0 : (Time.time - lastFadeAt) * fadeSpeed;
+        fadePhase = lastFadeAt == -1 ? 0 : (Time.time - lastFadeAt) * fadeSpeed;
         if (fadePhase > 1)
         {
             fadePhase = 1;
-            lastFadeAt = 0;
+            lastFadeAt = -1;
         }
-        if (fadePhase is <= 1 and > 0)
+        if (fadePhase is > 0 and <= 1)
         {
             alpha = fadeDirection == 1 ? fadePhase : 1 - fadePhase;
         }

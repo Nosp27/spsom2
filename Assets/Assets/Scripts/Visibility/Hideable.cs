@@ -78,7 +78,7 @@ public class Hideable : MonoBehaviour
         }
     }
 
-    private void UpdateVisibility(bool force = false)
+    public void UpdateVisibility(bool force = false)
     {
         bool changed = force || (oldIsRendered != isRendered);
         oldIsRendered = isRendered;

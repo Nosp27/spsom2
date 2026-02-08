@@ -68,5 +68,6 @@ public class MapBorder : MonoBehaviour
     private void InvokeGameover()
     {
         Player.Current.GetComponent<Damageable>().Die();
+        UIController.ShowGameoverWindow();
     }
 }

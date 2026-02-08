@@ -1,5 +1,6 @@
 using System;
 using Assets.Scripts;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -48,13 +49,11 @@ public class ShipMovement : MonoBehaviour
     private Vector3 lastLinearVelocity;
     private Vector3 deltaV => rb.linearVelocity - lastLinearVelocity;
 
-
     void Start()
     {
         toggleEngineAction = InputSystem.actions.FindAction("ToggleEngine");
         brakeAction = InputSystem.actions.FindAction("Brake");
         rb = GetComponent<Rigidbody>();
-        rb.linearDamping = 0f;
         rb.angularDamping = 0.5f;
 
         if (rb == null)
@@ -81,17 +80,17 @@ public class ShipMovement : MonoBehaviour
             speedMultiplierOverride = 0.2f;
             if (!enginesEnabled)
             {
-                rb.linearDamping = 2f;
+                // rb.linearDamping = 2f;
             }
             else
             {
-                rb.linearDamping = 0;
+                // rb.linearDamping = 0;
             }
         }
         else
         {
             speedMultiplierOverride = 1f;
-            rb.linearDamping = 0;
+            // rb.linearDamping = 0;
         }
     }
 
@@ -109,9 +108,9 @@ public class ShipMovement : MonoBehaviour
 
         UpdateEngineParticles();
 
-        if (inputControlled && toggleEngineAction.WasPressedThisFrame())
+        if (inputControlled)
         {
-            ToggleShipEngines(null);
+            ToggleShipEngines(toggleEngineAction.IsPressed());
         }
 
         MaybeApplyDrag();
@@ -180,7 +179,11 @@ public class ShipMovement : MonoBehaviour
 
     public void ToggleShipEngines(bool? targetState)
     {
-        enginesEnabled = targetState ?? !enginesEnabled;
+        var newEnginesEnabled = targetState ?? !enginesEnabled;
+        if (newEnginesEnabled == enginesEnabled)
+            return;
+
+        enginesEnabled = newEnginesEnabled;
 
         if (enginesEnabled && rb)
         {
@@ -198,6 +201,7 @@ public class ShipMovement : MonoBehaviour
                 ps.Stop(true);
             }
         }
+
         EngineSwitched.Invoke(enginesEnabled);
     }
 
@@ -257,7 +261,6 @@ public class ShipMovement : MonoBehaviour
         mesh.transform.localRotation = targetTilt;
     }
 
-
     private float[] ps_rateOverTime;
     private float[] ps_startSpeed;
     private float[] ps_startSize;
@@ -266,10 +269,10 @@ public class ShipMovement : MonoBehaviour
     private void InitEngineParticles()
     {
         ps_rateOverTime = new float[engineParticles.Length];
-            ps_startSpeed = new float[engineParticles.Length];
+        ps_startSpeed = new float[engineParticles.Length];
         ps_startSize = new float[engineParticles.Length];
-            ps_startLifetime = new float[engineParticles.Length];
-            
+        ps_startLifetime = new float[engineParticles.Length];
+
         for (int i = 0; i < engineParticles.Length; i++)
         {
             var particles = engineParticles[i];
@@ -282,7 +285,7 @@ public class ShipMovement : MonoBehaviour
             ps_startLifetime[i] = main.startLifetimeMultiplier;
         }
     }
-    
+
     private void UpdateEngineParticles()
     {
         float engineIntensity = Mathf.Clamp01(currentAcceleration / acceleration);
@@ -296,7 +299,7 @@ public class ShipMovement : MonoBehaviour
             var vp = Mathf.Clamp(Vector3.Dot(deltaV, -particles.transform.forward), 0f, 1);
             var multiplier = engineIntensity * vp;
             //
-            
+
             var main = particles.main;
             var emission = particles.emission;
 

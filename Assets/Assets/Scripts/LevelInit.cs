@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Assets.Scripts.Configuration;
 using Assets.Scripts.Narrative;

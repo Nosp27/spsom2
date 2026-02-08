@@ -38,6 +38,7 @@ namespace Assets.Scripts.Configuration
         public float deceleration = 2;
         public float rotationSpeed = 2;
         public float lateralDriftCompensation = 0.6f;
+        public float drag = 1;
         public float tiltAmount = 1.5f;
         public float maxTiltAngle = 30;
 
@@ -76,7 +77,8 @@ namespace Assets.Scripts.Configuration
             rb.useGravity = false;
             rb.isKinematic = false;
             rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX |
-                             RigidbodyConstraints.FreezeRotationZ;
+                             RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationY;
+            rb.linearDamping = drag;
         }
 
         void SetupShipDetector(GameObject instance)
@@ -149,6 +151,7 @@ namespace Assets.Scripts.Configuration
             var h = instance.AddComponent<Hideable>();
             h.controlColor = true;
             h.pinnable = true;
+            h.SetVisible(false);
         }
 
         private void SetupEmitSonarWave(GameObject instance)

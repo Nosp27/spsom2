@@ -8,7 +8,7 @@
   "weaponConfPath": "weapon_small_smg",
   "mass": 300.0,
   "maxSpeed": 40.0,
-  "acceleration": 0.70,
+  "acceleration": 2,
   "deceleration": 4.0,
   "rotationSpeed": 4.0,
   "lateralDriftCompensation": 0.1

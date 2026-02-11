@@ -1,55 +1,52 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.Configuration;
+using Unity.Behavior;
 using UnityEditor;
 using UnityEngine;
-
-[Serializable]
-public struct PatrolPoint
-{
-    public Vector3 point;
-    public float sleep;
-}
+using UnityEngine.Splines;
 
 public class EnemySpawnPoint : MonoBehaviour
 {
     public string shipConf;
-    public int nPatrolPoints = 3;
-    public PatrolPoint[] patrolPoints;
-    public Vector3 rootPos;
+    private SplineContainer spline;
 
-    private void OnValidate()
+    private List<Vector3> AbsPoints()
     {
-        rootPos = transform.position;
-        var oldLen = patrolPoints?.Length ?? 0;
-        Array.Resize(ref patrolPoints, nPatrolPoints);
-        if (nPatrolPoints > oldLen)
+        if (!spline)
         {
-            for (int i = oldLen; i < nPatrolPoints && i > 0; i++)
-            {
-                patrolPoints[i].point = patrolPoints[i - 1].point + Vector3.forward * 5;
-            }
+            spline = GetComponent<SplineContainer>();
         }
 
-        if (patrolPoints.Length > 0)
+        if (!spline)
         {
-            patrolPoints[0].point = transform.position;
+            throw new Exception("No spline container found");
         }
+        
+        return spline.Spline.Knots
+            .Select(k => (Vector3)k.Position)
+            .Select(p => spline.transform.TransformPoint(p))
+            .ToList();
     }
 
     private void OnDrawGizmos()
     {
-        if (Vector3.Distance(transform.position, rootPos) > 0.02f)
+        int i = 0;
+        foreach (var p in AbsPoints())
         {
-            OnValidate();
+            var text = $"[ {i} ]";
+            Handles.Label(p + Vector3.forward * 1.4f, text);
+            i += 1;
         }
-        var points = patrolPoints;
-        for (int i = 0; i < points.Length; i++)
-        {
-            Gizmos.DrawWireSphere(points[i].point, 0.3f);
-            Handles.DrawLine(points[i].point, points[(i + 1) % points.Length].point);
-            if (points[i].sleep > 0)
-            {
-                Handles.Label(points[i].point + Vector3.forward * .7f, $"sleep {points[i].sleep}");
-            }
-        }
+    }
+
+    public void Spawn(Transform parent)
+    {
+        var enemyShip = ConfigOpts.LoadConf<ShipConf>(shipConf).Build();
+        enemyShip.transform.position = transform.position;
+        enemyShip.GetComponent<BehaviorGraphAgent>().Graph.BlackboardReference
+            .SetVariableValue("PatrolPoints", AbsPoints());
+        enemyShip.transform.parent = parent;
     }
 }

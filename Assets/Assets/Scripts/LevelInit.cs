@@ -1,7 +1,5 @@
-using System.Linq;
 using Assets.Scripts.Configuration;
 using Assets.Scripts.Narrative;
-using Unity.Behavior;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,6 +11,7 @@ namespace Assets.Scripts
     {
         public string playerShipConf;
         public Vector3 playerSpawnPoint;
+        public bool generateMap;
 
         private CursorController cursorController;
         private GameObject playerShip;
@@ -29,6 +28,20 @@ namespace Assets.Scripts
         private void Start()
         {
             Application.targetFrameRate = 60;
+            // Spawn cell map
+            if (generateMap)
+            {
+                var map = new GameObject("Cell Map").AddComponent<CellMap>();
+                // map.globalSeed = 0;
+            }
+            else
+            {
+                foreach (var sp in FindObjectsByType<EnemySpawnPoint>(FindObjectsSortMode.None))
+                {
+                    sp.Spawn(null);
+                }
+            }
+            
             // Spawn player
             cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
@@ -64,16 +77,6 @@ namespace Assets.Scripts
             var worldHUD = Instantiate(Resources.Load<GameObject>("UIs/WorldHUD"), playerShip.transform);
             playerUI.LinkPlayer(playerShip);
             playerUI.LinkWorldHUD(worldHUD);
-            
-            // Enemy ships
-            foreach (var sp in FindObjectsByType<EnemySpawnPoint>(FindObjectsSortMode.None))
-            {
-                var enemyShip = ConfigOpts.LoadConf<ShipConf>(sp.shipConf).Build();
-                enemyShip.transform.position = sp.transform.position;
-                var val = sp.patrolPoints.Select(x => x.point).ToList();
-                enemyShip.GetComponent<BehaviorGraphAgent>().Graph.BlackboardReference
-                    .SetVariableValue("PatrolPoints", val);
-            }
         }
 
         void OnPlayerDie()

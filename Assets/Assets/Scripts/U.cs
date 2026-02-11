@@ -58,4 +58,20 @@ public class U : MonoBehaviour
         );
         return !obstacle;
     }
+
+    public static Vector3Int[] Neighbours(Vector3Int pos)
+    {
+        return new[]
+        {
+            pos,
+            pos + Vector3Int.right,
+            pos + Vector3Int.forward,
+            pos + Vector3Int.left,
+            pos + Vector3Int.back,
+            pos + Vector3Int.back + Vector3Int.right,
+            pos + Vector3Int.back + Vector3Int.left,
+            pos + Vector3Int.forward + Vector3Int.right,
+            pos + Vector3Int.forward + Vector3Int.left,
+        };
+    }
 }

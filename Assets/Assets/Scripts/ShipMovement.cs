@@ -168,10 +168,13 @@ public class ShipMovement : MonoBehaviour
 
     private void UpdateAvoidPoint()
     {
-        var newAvoidPoint =
-            Navigation.MaybeGetAvoidPoint(transform.position, flightDestination, lastAvoidPoint, navRadius);
+        var newAvoidPoint = Navigation.MaybeGetAvoidPoint(
+            transform.position, flightDestination, lastAvoidPoint, navRadius
+        );
+
         if (newAvoidPoint != default)
         {
+            newAvoidPoint += Navigation.MaintainShipProximity(transform.position);
             lastAvoidPoint = newAvoidPoint;
             targetDirection = lastAvoidPoint - transform.position;
         }
@@ -314,8 +317,8 @@ public class ShipMovement : MonoBehaviour
     {
         return distance switch
         {
-            < 15 => 0.1f,
-            < 30 => 0.5f,
+            < 15 => 0.4f,
+            < 30 => 0.7f,
             < 50 => 0.9f,
             _ => 1f
         };

@@ -1,10 +1,12 @@
+using System.Linq;
 using UnityEngine;
 
 namespace Assets.Scripts
 {
     public class Navigation
     {
-        public static Vector3 MaybeGetAvoidPoint(Vector3 from, Vector3 to, Vector3 lastIntermediatePosition, float radius)
+        public static Vector3 MaybeGetAvoidPoint(Vector3 from, Vector3 to, Vector3 lastIntermediatePosition,
+            float radius)
         {
             var intermediatePosition = lastIntermediatePosition;
 
@@ -13,7 +15,11 @@ namespace Assets.Scripts
                 return to;
             }
 
-            if (intermediatePosition != default && U.IsClearView(intermediatePosition, to, radius) && U.IsClearView(from, intermediatePosition, radius))
+            if (
+                intermediatePosition != default
+                && U.IsClearView(intermediatePosition, to, radius)
+                && U.IsClearView(from, intermediatePosition, radius)
+            )
             {
                 return intermediatePosition;
             }
@@ -48,6 +54,24 @@ namespace Assets.Scripts
 
 
             return default;
+        }
+
+        public static Vector3 MaintainShipProximity(Vector3 from)
+        {
+            var radius = 15f;
+            var mask = LayerMask.GetMask("Enemy");
+            var cols = Physics.OverlapSphere(from, radius, mask);
+            Vector3 avgVec = Vector3.zero;
+            foreach (var c in cols)
+            {
+                
+                avgVec += from - c.transform.position;
+            }
+
+            avgVec /= cols.Length;
+            avgVec *= 3f;
+            Debug.DrawRay(from, avgVec, Color.orange);
+            return avgVec;
         }
     }
 }

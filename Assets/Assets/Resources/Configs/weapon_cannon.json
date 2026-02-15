@@ -1,0 +1,12 @@
+{
+  "damage": 3,
+  "projectileResource": "Projectiles/CannonProjectile",
+  "fireRpm": 200.0,
+  "projectileSpeed": 80.0,
+  "range": 160.0,
+  "heatLimit": 135.0,
+  "heatCooldownRate": 42.0,
+  "autoFire": true,
+  "spreadAngle": 3.0,
+  "alternatingFire": true
+}

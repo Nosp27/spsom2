@@ -1,0 +1,17 @@
+{
+  "prefabPath": "RawShips/BigCargoShip",
+  "inputControlled": false,
+  "health": 1000,
+  "eventLabels": {
+    "type": "enemy"
+  },
+  "weaponConfPath": "weapon_cannon",
+  "mass": 1300.0,
+  "maxSpeed": 13.0,
+  "acceleration": 1,
+  "deceleration": 4.0,
+  "rotationSpeed": 0.4,
+  "lateralDriftCompensation": 0.5,
+  "tiltAmount": 1.8,
+  "maxTiltAngle": 30.0
+}

@@ -5069,7 +5069,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 4
+  m_Constraints: 36
   m_CollisionDetection: 0
 --- !u!114 &5043396729573159584
 MonoBehaviour:
@@ -5089,3 +5089,6 @@ MonoBehaviour:
   damageLayers:
     serializedVersion: 2
     m_Bits: 577
+  homingLayers:
+    serializedVersion: 2
+    m_Bits: 0

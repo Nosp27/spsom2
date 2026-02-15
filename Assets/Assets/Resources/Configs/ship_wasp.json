@@ -1,0 +1,17 @@
+{
+  "prefabPath": "RawShips/WaspShip",
+  "inputControlled": false,
+  "health": 80,
+  "eventLabels": {
+    "type": "enemy"
+  },
+  "weaponConfPath": "weapon_small_smg",
+  "mass": 340.0,
+  "maxSpeed": 15.0,
+  "acceleration": 3,
+  "deceleration": 4.0,
+  "rotationSpeed": 2.0,
+  "lateralDriftCompensation": 0.2,
+  "tiltAmount": 2.8,
+  "maxTiltAngle": 90.0
+}

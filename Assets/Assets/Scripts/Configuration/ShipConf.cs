@@ -1,13 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
 using Assets.Scripts.Narrative;
 using Assets.Scripts.UIs;
 using Assets.Scripts.Upgrades;
 using Unity.AppUI.Core;
 using Unity.Behavior;
-using Unity.VisualScripting;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

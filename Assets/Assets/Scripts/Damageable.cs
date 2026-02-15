@@ -27,6 +27,7 @@ public class Damageable : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        damage = 0;
         if (indicator)
         {
             indicator.Indicate(damage);

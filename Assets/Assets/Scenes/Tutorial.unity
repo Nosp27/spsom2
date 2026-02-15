@@ -272,7 +272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.LevelInit
   playerShipConf: ship_fast
   playerSpawnPoint: {x: -41.63501, y: 0, z: -54.234375}
-  generateMap: 0
+  generateMap: 1
 --- !u!1001 &708749397
 PrefabInstance:
   m_ObjectHideFlags: 0

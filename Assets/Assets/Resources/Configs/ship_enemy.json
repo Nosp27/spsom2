@@ -7,7 +7,7 @@
   },
   "weaponConfPath": "weapon_evil",
   "mass": 300.0,
-  "maxSpeed": 6.0,
+  "maxSpeed": 26.0,
   "aiGraphPath": "AI/Enemy",
   "aiSpotRange": 40.0,
   "aiLoseRange": 100.0,

@@ -45,8 +45,10 @@ public class EnemySpawnPoint : MonoBehaviour
     {
         var enemyShip = ConfigOpts.LoadConf<ShipConf>(shipConf).Build();
         enemyShip.transform.position = transform.position;
+        var points = AbsPoints();
         enemyShip.GetComponent<BehaviorGraphAgent>().Graph.BlackboardReference
-            .SetVariableValue("PatrolPoints", AbsPoints());
+            .SetVariableValue("PatrolPoints", points);
         enemyShip.transform.parent = parent;
+        enemyShip.transform.position = points[0];
     }
 }

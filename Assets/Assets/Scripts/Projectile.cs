@@ -76,7 +76,7 @@ public class Projectile : MonoBehaviour
     {
         if (((1 << other.gameObject.layer) & damageLayers) != 0)
         {
-            Damageable damageable = other.collider.GetComponentInParent<Damageable>();
+            Damageable damageable = U.ColliderDamageable(other.collider);
             if (damageable != null)
             {
                 damageable.TakeDamage(damage);

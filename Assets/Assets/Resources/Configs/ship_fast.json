@@ -14,5 +14,6 @@
   "rotationSpeed": 2.0,
   "lateralDriftCompensation": 0.1,
   "tiltAmount": 2.8,
-  "maxTiltAngle": 90.0
+  "maxTiltAngle": 90.0,
+  "viewAngle": 120
 }

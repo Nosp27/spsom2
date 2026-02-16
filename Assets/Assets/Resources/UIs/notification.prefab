@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 6211125270665994530}
   - component: {fileID: 5976402079009735167}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

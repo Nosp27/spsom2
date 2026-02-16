@@ -83,7 +83,6 @@ public class U : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     public static void OnBeforeSceneLoad()
     {
-        Debug.Log("Static class initialized before first scene load.");
         SceneManager.sceneLoaded += (_, _) => _colDamageableCache.Clear();
         _colDamageableCache.Clear();
     }

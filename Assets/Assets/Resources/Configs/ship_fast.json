@@ -5,7 +5,7 @@
   "eventLabels": {
     "type": "player"
   },
-  "weaponConfPath": "weapon_small_smg",
+  "weaponConfPath": "weapon_laser",
   "mass": 300.0,
   "maxSpeed": 40.0,
   "acceleration": 2,

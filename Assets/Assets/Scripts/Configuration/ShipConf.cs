@@ -75,6 +75,7 @@ namespace Assets.Scripts.Configuration
             rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX |
                              RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationY;
             rb.linearDamping = drag;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
         }
 
         void SetupShipDetector(GameObject instance)
@@ -252,7 +253,7 @@ namespace Assets.Scripts.Configuration
         }
         
         // ReSharper disable Unity.PerformanceAnalysis
-        public GameObject Build()
+        public GameObject Build(Transform parent=null, Vector3 position=default, Quaternion rotation=default)
         {
             if (inputControlled)
             {
@@ -260,7 +261,15 @@ namespace Assets.Scripts.Configuration
             }
             
             var prefab = LoadPrefab(prefabPath);
-            var instance = Object.Instantiate(prefab);
+            GameObject instance;
+            if (parent == null && position == default && rotation == default)
+            {
+                instance = Object.Instantiate(prefab);
+            }
+            else
+            {
+                instance = Object.Instantiate(prefab, position, rotation, parent);
+            }
 
             SetupLayers(instance);
             SetupRigidbody(instance);

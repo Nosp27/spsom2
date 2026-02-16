@@ -25,9 +25,9 @@ public class FireOneShot : Action
             return Status.Failure;
         }
         
-        var wl = Self.Value.GetComponent<ShipWeaponLayout>();
+        var wl = Self.Value.GetComponent<IWeapon>();
 
-        if (!wl)
+        if (wl == null)
         {
             return Status.Failure;
         }

@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class U : MonoBehaviour
 {
@@ -73,5 +75,32 @@ public class U : MonoBehaviour
             pos + Vector3Int.forward + Vector3Int.right,
             pos + Vector3Int.forward + Vector3Int.left,
         };
+    }
+
+    
+    private static Dictionary<int, Damageable> _colDamageableCache = new();
+    
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    public static void OnBeforeSceneLoad()
+    {
+        Debug.Log("Static class initialized before first scene load.");
+        SceneManager.sceneLoaded += (_, _) => _colDamageableCache.Clear();
+        _colDamageableCache.Clear();
+    }
+    
+    public static Damageable ColliderDamageable(Collider col)
+    {
+        if (col == null)
+        {
+            return null;
+        }
+        
+        var id = col.GetInstanceID();
+        if (!_colDamageableCache.ContainsKey(id))
+        {
+            _colDamageableCache[id] = col.GetComponentInParent<Damageable>();
+        }
+
+        return _colDamageableCache[id];
     }
 }

@@ -2,14 +2,14 @@ namespace Assets.Scripts.Upgrades
 {
     public class StealthAttack : BaseShipUpgrade
     {
-        private ShipWeaponLayout comp;
+        private IWeapon comp;
         private int increment;
         private bool applied;
 
         private void Start()
         {
-            comp = GetComponentInParent<ShipWeaponLayout>();
-            increment = comp.damage;
+            comp = GetComponentInParent<IWeapon>();
+            increment = comp.Damage;
         }
 
         private void Update()
@@ -18,12 +18,12 @@ namespace Assets.Scripts.Upgrades
             if (!applied && cond)
             {
                 applied = true;
-                comp.damage += increment;
+                comp.Damage += increment;
             }
             else if (applied && !cond)
             {
                 applied = false;
-                comp.damage -= increment;
+                comp.Damage -= increment;
             }
         }
     }

@@ -3,24 +3,35 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Scripts
 {
-    public class ShipBeamWeapon : MonoBehaviour
+    public class ShipBeamWeapon : MonoBehaviour, IWeapon
     {
         public bool inputControlled;
-        public float range;
+        public float Range { get; set; } = 20;
+        public int Damage { get; set; } = 1;
         public Transform debugAimTarget;
         public bool debugFiring;
-        public string beamResource;
+        public GameObject beamPrefab;
         private LineRenderer beam;
         private Transform beamEnd;
         private float nSecondsRelease = 0.1f;
         private Vector3 currentAimTarget;
         private float lastFireTime;
 
-        private LayerMask hitMask;
+        public OverheatTracker __overheatTracker = new();
+        public OverheatTracker Heat => __overheatTracker;
 
+        private LayerMask hitMask;
+        
+        private InputAction attackAction;
+        
         private void Start()
         {
-            var beamInst = Instantiate(Resources.Load<GameObject>(beamResource), transform);
+            if (inputControlled)
+            {
+                attackAction = InputSystem.actions.FindAction("Attack");
+            }
+            
+            var beamInst = Instantiate(beamPrefab, transform);
             beamInst.transform.localPosition = Vector3.zero;
             beam = beamInst.GetComponentInChildren<LineRenderer>();
             beam.useWorldSpace = true;
@@ -35,11 +46,11 @@ namespace Assets.Scripts
             {
                 hitMask = LayerMask.GetMask("Default", "Player");
             }
-            
-            SetBeam(default);
+
+            SetBeam(default, false);
         }
 
-        private void SetBeam(Vector3 target)
+        private void SetBeam(Vector3 target, bool collides)
         {
             var oldSwitch = beam.gameObject.activeInHierarchy;
             var newSwitch = target != default;
@@ -47,24 +58,24 @@ namespace Assets.Scripts
             {
                 beam.gameObject.SetActive(newSwitch);
             }
-            
+
             if (!newSwitch)
             {
                 beamEnd.gameObject.SetActive(false);
                 return;
             }
 
-            var (to, collides) = BeamEndPoint(target);
             beam.SetPosition(0, transform.position);
-            beam.SetPosition(1, to);
-            
+            beam.SetPosition(1, target);
+
             if (collides)
             {
                 if (!beamEnd.gameObject.activeInHierarchy)
                 {
                     beamEnd.gameObject.SetActive(true);
                 }
-                beamEnd.position = to;
+
+                beamEnd.position = target;
                 beamEnd.LookAt(transform.position);
             }
             else
@@ -80,45 +91,54 @@ namespace Assets.Scripts
 
         public void Fire()
         {
+            if (Heat.isOverheated)
+            {
+                return;
+            }
+
+            Heat.AddHeat(1);
+
             lastFireTime = Time.time;
-            SetBeam(currentAimTarget);
+            var (target, col) = BeamEndPoint(currentAimTarget);
+            var dmg = U.ColliderDamageable(col);
+            if (dmg)
+            {
+                dmg.TakeContinuousDamage(Damage * Time.deltaTime);
+            }
+
+            SetBeam(target, (bool)col);
         }
 
-        private (Vector3, bool) BeamEndPoint(Vector3 target)
+        private (Vector3, Collider) BeamEndPoint(Vector3 target)
         {
             RaycastHit hit;
             Ray ray = new Ray(transform.position, target - transform.position);
-            bool hasHit = Physics.Raycast(ray, out hit, range, hitMask);
+            bool hasHit = Physics.Raycast(ray, out hit, Range, hitMask);
 
             Debug.DrawRay(ray.origin, ray.direction);
             if (hasHit)
             {
-                return (hit.point, true);
+                return (hit.point, hit.collider);
             }
 
-            return (transform.position + (target - transform.position).normalized * range, false);
+            return (transform.position + (target - transform.position).normalized * Range, null);
         }
 
         private void Update()
         {
             if (lastFireTime == 0 || lastFireTime + nSecondsRelease * Time.deltaTime < Time.time)
             {
-                SetBeam(default);
+                SetBeam(default, false);
+                Heat.DissolveTick();
             }
 
-            if (debugAimTarget && Keyboard.current.fKey.isPressed)
+            if (inputControlled)
             {
-                debugFiring = !debugFiring;
-            }
-
-            if (debugFiring)
-            {
-                Fire();
-            }
-
-            if (debugAimTarget)
-            {
-                SetAimTarget(debugAimTarget.position);
+                SetAimTarget(CursorController.CurrentMousePosition);
+                if (attackAction.WasPerformedThisFrame() || (attackAction.inProgress))
+                {
+                    Fire();
+                }
             }
         }
     }

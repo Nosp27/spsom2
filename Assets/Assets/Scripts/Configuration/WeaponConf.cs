@@ -9,6 +9,7 @@ namespace Assets.Scripts.Configuration
     {
         [NonSerialized] public bool inputControlled;
 
+        public bool isBeam = false;
         public int damage = 1;
         public string projectileResource = "Projectiles/SimpleProjectile";
         public float fireRpm = 400;
@@ -57,21 +58,32 @@ namespace Assets.Scripts.Configuration
 
         public void SetupShipWeaponLayout(GameObject ship)
         {
-            var swl = ship.AddComponent<ShipWeaponLayout>();
-            swl.inputControlled = inputControlled;
-            swl.damage = damage;
-            swl.projectilePrefab = SetupProjectile(ship);
-            swl.firePoints = FindFirePoints(ship);
-            swl.fireRpm = fireRpm;
-            swl.projectileSpeed = projectileSpeed;
-            swl.range = range;
-            swl.heatLimit = heatLimit;
-            swl.heatCooldownRate = heatCooldownRate;
-            swl.autoFire = autoFire;
-            swl.spreadAngle = spreadAngle;
-            swl.alternatingFire = alternatingFire;
-            swl.alternationDelay = alternationDelay;
-            swl.homing = homing;
+            if (isBeam)
+            {
+                var bwep = ship.AddComponent<ShipBeamWeapon>();
+                bwep.inputControlled = inputControlled;
+                bwep.Damage = damage;
+                bwep.beamPrefab = Resources.Load<GameObject>(projectileResource);
+                bwep.Range = range;
+            }
+            else
+            {
+                var swl = ship.AddComponent<ShipProjectileWeapon>();
+                swl.inputControlled = inputControlled;
+                swl.Damage = damage;
+                swl.projectilePrefab = SetupProjectile(ship);
+                swl.firePoints = FindFirePoints(ship);
+                swl.fireRpm = fireRpm;
+                swl.projectileSpeed = projectileSpeed;
+                swl.Range = range;
+                swl.Heat.heatLimit = heatLimit;
+                swl.Heat.heatCooldownRate = heatCooldownRate;
+                swl.autoFire = autoFire;
+                swl.spreadAngle = spreadAngle;
+                swl.alternatingFire = alternatingFire;
+                swl.alternationDelay = alternationDelay;
+                swl.homing = homing;   
+            }
         }
     }
 }

@@ -17,7 +17,7 @@ public class PlayerStatsUI : MonoBehaviour
 
     private Damageable playerDamageable;
     private ShipMovement playerMovement;
-    private ShipWeaponLayout playerWeapon;
+    private IWeapon playerWeapon;
 
     public void LinkPlayer(GameObject player)
     {
@@ -27,8 +27,8 @@ public class PlayerStatsUI : MonoBehaviour
         healthSlider.SetValue(playerDamageable.initialHealth);
         playerDamageable.onHealthChanged.AddListener(HealthChangedListener);
         playerMovement = player.GetComponent<ShipMovement>();
-        playerWeapon = player.GetComponent<ShipWeaponLayout>();
-        playerWeapon.OnHeatChanged.AddListener(HeatChangedListener);
+        playerWeapon = player.GetComponent<IWeapon>();
+        playerWeapon.Heat.OnHeatChanged.AddListener(HeatChangedListener);
         overheatSlider.Init();
         overheatSlider.SetValue(0);
         

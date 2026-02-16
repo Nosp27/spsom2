@@ -1,0 +1,8 @@
+{
+  "isBeam": true,
+  "damage": 50,
+  "projectileResource": "Projectiles/Laser",
+  "range": 60.0,
+  "heatLimit": 3500000.0,
+  "heatCooldownRate": 32.0
+}

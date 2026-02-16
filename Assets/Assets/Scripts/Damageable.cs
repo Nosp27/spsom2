@@ -17,6 +17,9 @@ public class Damageable : MonoBehaviour
 
     public float LastBeenShotAt { get; private set; }
 
+    private float continuousDamageAcc;
+    private float continuousDamageThreshold = 5;
+
     private void Start()
     {
         currentHealth = initialHealth;
@@ -27,7 +30,6 @@ public class Damageable : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        damage = 0;
         if (indicator)
         {
             indicator.Indicate(damage);
@@ -52,6 +54,24 @@ public class Damageable : MonoBehaviour
             currentHealth = 0;
             Die();
             onKilled.Invoke();
+        }
+    }
+
+    public void TakeContinuousDamage(float frameDamage)
+    {
+        if (Time.time - LastBeenShotAt > 3f)
+        {
+            continuousDamageAcc = 0;
+        }
+        
+        LastBeenShotAt = Time.time;
+        continuousDamageAcc += frameDamage;
+
+        if (continuousDamageAcc > continuousDamageThreshold)
+        {
+            var intDmg = (int)continuousDamageAcc;
+            TakeDamage(intDmg);
+            continuousDamageAcc -= intDmg;
         }
     }
 

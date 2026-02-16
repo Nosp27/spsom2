@@ -18,7 +18,7 @@ namespace Assets.Scripts.Upgrades
         {
             var ship = transform.parent;
             var hp = ship.GetComponent<Damageable>();
-            var wep = ship.GetComponent<ShipWeaponLayout>();
+            var wep = ship.GetComponent<IWeapon>();
             var mov = ship.GetComponent<ShipMovement>();
             
             switch (type)
@@ -28,7 +28,7 @@ namespace Assets.Scripts.Upgrades
                     hp.currentHealth += (int)value;
                     break;
                 case StatsBonusType.DMG_ADD:
-                    wep.damage += (int)value;
+                    wep.Damage += (int)value;
                     break;
                 case StatsBonusType.AGILITY_ADD:
                     mov.maxSpeed += value;

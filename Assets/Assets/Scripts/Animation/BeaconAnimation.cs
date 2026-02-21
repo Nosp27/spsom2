@@ -20,13 +20,33 @@ public class BeaconAnimation : MonoBehaviour
     {
         currentEnergy = 0;
         pendingEnergy = 0;
+        transform.position = new Vector3(0, 1000, 0);
+
+        GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(labels => pendingEnergy += labels.type == "energy_jar" ? 1 : 0);
+        await UniTask.WaitUntil(() => pendingEnergy == 3);
+
+        transform.position = Player.Position + (Vector3)Random.insideUnitCircle.normalized * 15f;
+        foreach (
+            var x in Physics.OverlapSphere(
+                transform.position,
+                5,
+                LayerMask.GetMask("Default"),
+                QueryTriggerInteraction.Ignore
+            )
+        )
+        {
+            if (!x.transform.IsChildOf(transform))
+            {
+                Destroy(x.gameObject);
+            }
+        }
 
         transform.DOScale(0, 1f).SetEase(Ease.InOutExpo).From();
         transform.DOMoveY(3, 1f).From();
         batteryRed.GetComponent<Image>().DOFade(0, 2f).SetLoops(-1);
 
-        GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(labels => pendingEnergy += labels.type == "energy_jar" ? 1 : 0);
         TransferEnergy();
+
         await UniTask.WaitUntil(() => currentEnergy == 3);
 
         if (!Player.Current)

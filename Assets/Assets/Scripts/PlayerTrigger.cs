@@ -1,3 +1,4 @@
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,6 +9,7 @@ public class PlayerTrigger : MonoBehaviour
     public UnityEvent<Collider> onEnter { get; private set; }
     public UnityEvent<Collider> onExit { get; private set; }
     public bool Entered { get; private set; }
+    public float LastSeenInside { get; private set; }
 
     private LayerMask playerLayerMask;
 
@@ -41,6 +43,14 @@ public class PlayerTrigger : MonoBehaviour
         }
         Entered = false;
         onExit.Invoke(other);
+    }
+
+    private void Update()
+    {
+        if (Entered)
+        {
+            LastSeenInside = Time.time;
+        }
     }
 
     private bool IsPlayer(Collider col)

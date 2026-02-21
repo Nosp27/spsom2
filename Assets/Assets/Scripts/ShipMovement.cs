@@ -31,8 +31,9 @@ public class ShipMovement : MonoBehaviour
     private Vector3 targetDirection;
     private float currentSpeed;
     private bool isMoving;
-    private float speedMultiplier = 1f;
+    public float speedMultiplier = 1f;
     private bool enginesEnabled = true;
+    
     public bool EnginesEnabled => enginesEnabled;
     [NonSerialized] public Vector3 lastAvoidPoint;
     private Vector3 flightDestination;

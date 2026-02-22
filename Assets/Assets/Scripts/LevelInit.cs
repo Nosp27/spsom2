@@ -45,10 +45,11 @@ namespace Assets.Scripts
             // Spawn player
             cursorController = gameObject.AddComponent<CursorController>();
             cursorController.enableFlightActionsOnAwake = true;
+            Cursor.visible = false;
+            Instantiate(Resources.Load<GameObject>("UIs/Crosshair"));
 
             var _shipConf = ConfigOpts.LoadConf<ShipConf>(playerShipConf);
-            playerShip = _shipConf.Build();
-            playerShip.transform.position = playerSpawnPoint;
+            playerShip = _shipConf.Build(position: playerSpawnPoint);
             playerShip.GetComponent<Damageable>().onKilled.AddListener(OnPlayerDie);
             playerShip.GetComponent<ShipMovement>().ToggleShipEngines(true);
             playerShip.GetComponent<Rigidbody>().linearVelocity = playerShip.transform.forward * 3f;

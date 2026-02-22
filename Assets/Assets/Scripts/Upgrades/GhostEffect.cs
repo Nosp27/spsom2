@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace Assets.Scripts.Upgrades
@@ -7,7 +8,7 @@ namespace Assets.Scripts.Upgrades
         public float damagePerSecond;
         private ShipMovement _sm;
         private Damageable _dam;
-        private MeshRenderer _ghe;
+        private SpriteRenderer _ghe;
 
         private float oldLatDrift;
         private float oldRotationSpeed;
@@ -21,10 +22,10 @@ namespace Assets.Scripts.Upgrades
             oldRotationSpeed = _sm.rotationSpeed;
             _sm.rotationSpeed /= 2;
             
-            _ghe = _sm.transform.Find("ghost_effect").GetComponent<MeshRenderer>();
+            _ghe = _sm.transform.Find("ghost_effect").GetComponent<SpriteRenderer>();
             if (_ghe)
             {
-                _ghe.enabled = true;
+                _ghe.DOFade(1, 0.8f);
             }
         }
 
@@ -47,7 +48,7 @@ namespace Assets.Scripts.Upgrades
             _sm.rotationSpeed = oldRotationSpeed;
             if (_ghe)
             {
-                _ghe.enabled = false;
+                _ghe.DOFade(0, 0.2f);
             }
         }
     }

@@ -25,7 +25,9 @@ public class BeaconAnimation : MonoBehaviour
         GameEvents.C.PLAYER_COLLECTS_ITEM.AddListener(labels => pendingEnergy += labels.type == "energy_jar" ? 1 : 0);
         await UniTask.WaitUntil(() => pendingEnergy == 3);
 
-        transform.position = Player.Position + (Vector3)Random.insideUnitCircle.normalized * 15f;
+        var endPos = Player.Position + (Vector3)Random.insideUnitCircle.normalized * 15f;
+        endPos.y = 0;
+        transform.position = endPos;
         foreach (
             var x in Physics.OverlapSphere(
                 transform.position,

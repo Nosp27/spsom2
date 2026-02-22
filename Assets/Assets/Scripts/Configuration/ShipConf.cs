@@ -253,7 +253,7 @@ namespace Assets.Scripts.Configuration
         }
         
         // ReSharper disable Unity.PerformanceAnalysis
-        public GameObject Build(Transform parent=null, Vector3 position=default, Quaternion rotation=default)
+        public GameObject Build(Transform parent=null, Vector3 position=default, Quaternion rotation=default, bool enableAI = true)
         {
             if (inputControlled)
             {
@@ -299,7 +299,7 @@ namespace Assets.Scripts.Configuration
                     SetupEmitSonarWave(instance);
                 }
 
-                if (aiGraphPath.Length > 0)
+                if (aiGraphPath.Length > 0 && enableAI)
                 {
                     SetupAIGraph(instance);
                 }

@@ -12,6 +12,7 @@ public class MeshRandomizer : MonoBehaviour
         }
     }
 
+    [ContextMenu("Randomize")]
     public void Randomize()
     {
         var mf = GetComponent<MeshFilter>();

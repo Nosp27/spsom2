@@ -17,6 +17,7 @@
   "reduceSpeed": false,
   "viewRange": 100.0,
   "viewAllRange": 5.0,
+  "rotationSpeed": 2.0,
   "viewAngle": 90.0,
   "sonarWaves": true,
   "loot": {

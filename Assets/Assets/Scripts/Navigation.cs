@@ -56,21 +56,27 @@ namespace Assets.Scripts
             return default;
         }
 
-        public static Vector3 MaintainShipProximity(Vector3 from)
+        public static Vector3 MaintainShipProximity(Vector3 from, Vector3 vel)
         {
-            var radius = 15f;
-            var mask = LayerMask.GetMask("Enemy");
+            var radius = 35f;
+            var mask = LayerMask.GetMask("Enemy", "Player");
             var cols = Physics.OverlapSphere(from, radius, mask);
+            
             Vector3 avgVec = Vector3.zero;
             foreach (var c in cols)
             {
+                var dir = from - c.transform.parent.position;
+                var velMul = Vector3.Dot(dir.normalized, vel.normalized);
                 
-                avgVec += from - c.transform.position;
+                if (dir.magnitude > 15 && velMul < 0.4f) // ???
+                {
+                    continue;
+                }
+                
+                var mul = Mathf.Lerp(8f, 0f, Mathf.Pow(Mathf.Clamp(dir.magnitude, 1, radius) / radius, 2));
+                avgVec += dir.normalized * (mul * velMul);
             }
 
-            avgVec /= cols.Length;
-            avgVec *= 3f;
-            Debug.DrawRay(from, avgVec, Color.orange);
             return avgVec;
         }
     }

@@ -29,6 +29,7 @@ public class ShipMovement : MonoBehaviour
     private float currentAcceleration;
     private float angularVelocityValue;
     private Vector3 targetDirection;
+    private Vector3 wantTarget;
     private float currentSpeed;
     private bool isMoving;
     public float speedMultiplier = 1f;
@@ -101,6 +102,10 @@ public class ShipMovement : MonoBehaviour
         {
             UpdateTargetForPlayerInput();
         }
+        else
+        {
+            UpdateTarget();
+        }
 
         if (!inputControlled && useAvoidance)
         {
@@ -128,10 +133,11 @@ public class ShipMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        Debug.DrawRay(transform.position, targetDirection, Color.blue);
         HandleMovement();
         HandleRotation();
         ApplyVisualTilt();
-        Debug.DrawRay(transform.position, velocity, Color.blue);
+        // Debug.DrawRay(transform.position, velocity, Color.blue);
     }
 
     public void SetTarget(Vector3 target, float speedMultiplier = 1)
@@ -141,16 +147,17 @@ public class ShipMovement : MonoBehaviour
             return;
         }
 
+        wantTarget = target;
+        this.speedMultiplier = speedMultiplier;
+    }
 
+    private void UpdateTarget()
+    {
+        var target = wantTarget;
         speedMultiplier = Mathf.Clamp01(speedMultiplier);
         if (reduceSpeed)
         {
-            this.speedMultiplier =
-                speedMultiplier * ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
-        }
-        else
-        {
-            this.speedMultiplier = speedMultiplier;
+            speedMultiplier *= ReduceSpeedMultiplier(Vector3.Distance(transform.position, target));
         }
 
         targetDirection = target - transform.position;
@@ -173,11 +180,29 @@ public class ShipMovement : MonoBehaviour
             transform.position, flightDestination, lastAvoidPoint, navRadius
         );
 
+        var avoidanceDirection = Vector3.zero;
+
         if (newAvoidPoint != default)
         {
-            newAvoidPoint += Navigation.MaintainShipProximity(transform.position);
+            avoidanceDirection += newAvoidPoint - transform.position;
+            avoidanceDirection = avoidanceDirection.normalized * Mathf.Clamp(avoidanceDirection.magnitude, 0, 10f);
+        }
+
+        var proximityCorrection = Navigation.MaintainShipProximity(transform.position, targetDirection);
+        if (proximityCorrection != default && avoidanceDirection != default)
+        {
+            avoidanceDirection = Vector3.Lerp(avoidanceDirection, proximityCorrection, 0.6f);
+        } else
+        {
+            avoidanceDirection = proximityCorrection != default ? proximityCorrection : avoidanceDirection;
+        }
+        
+        if (avoidanceDirection != default)
+        {
+            newAvoidPoint = transform.position + avoidanceDirection;
             lastAvoidPoint = newAvoidPoint;
             targetDirection = lastAvoidPoint - transform.position;
+            Debug.DrawLine(transform.position, newAvoidPoint, Color.orange);
         }
     }
 

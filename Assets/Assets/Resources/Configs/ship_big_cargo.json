@@ -6,6 +6,7 @@
     "type": "enemy"
   },
   "weaponConfPath": "weapon_cannon",
+  "aiGraphPath": "AI/Enemy",
   "mass": 1300.0,
   "maxSpeed": 13.0,
   "acceleration": 1,

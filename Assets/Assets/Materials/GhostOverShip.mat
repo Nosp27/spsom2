@@ -128,24 +128,25 @@ Material:
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
-    - _alphaPower: 3
-    - _distortionAmount: 1
+    - _alphaPower: 0.2
+    - _bordersFade: 0
+    - _distortionAmount: 2
     - _distortionNoiseScale: 4
-    - _distortionSpeed: 0.1
-    - _fade: 3.5
-    - _fadeAwayDistance: 1
+    - _distortionSpeed: 0.4
+    - _fade: 1
+    - _fadeAwayDistance: 1000
     - _fadeAwayMul: 0
-    - _glow: 19.3
-    - _positionDistortion: 0.02
-    - _positionDistortionSpeed: 0
-    - _speed: 1
+    - _glow: 5
+    - _positionDistortion: 0.12
+    - _positionDistortionSpeed: 0.35
+    - _speed: 4
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.30308828, g: 0.33492348, b: 0.46226412, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _MainColor: {r: 0.49803907, g: 0.5333333, b: 0.6392157, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _emission: {r: 2.490566, g: 1.6799573, b: 1.6799573, a: 1}
-    - _tiling: {r: 5, g: 5, b: 0, a: 0}
+    - _tiling: {r: 0.3, g: 0.3, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

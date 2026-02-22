@@ -78,11 +78,13 @@ public class ColorChange : MonoBehaviour
         if (immideate)
         {
             ChangeColorImmediately(default, on ? 1 : 0);
-            lastFadeAt = 0;
+            lastFadeAt = -1;
+            fadeDirection = on ? 1 : -1;
+            return;
         }
         
         lastFadeAt = Time.time;
-        fadeSpeed = speed;   
+        fadeSpeed = speed;
         fadeDirection = on ? 1 : -1;
         await UniTask.Delay(TimeSpan.FromSeconds(1f / speed));
     }

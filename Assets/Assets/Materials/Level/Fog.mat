@@ -82,8 +82,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.05
-    - Vector1_c876e6d03818445db3f2e66a2ca650fe: 1
+    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.1
+    - Vector1_c876e6d03818445db3f2e66a2ca650fe: 0.5
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0

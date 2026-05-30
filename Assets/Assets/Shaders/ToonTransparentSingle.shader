@@ -1,4 +1,4 @@
-Shader "Custom/URPToonOutlineBloom_EmissionMap"
+Shader "Custom/URPToonOutlineBloom_FinalDepthFix"
 {
     Properties
     {
@@ -13,7 +13,6 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
         _ShadowIntensity ("Shadow Intensity", Range(0, 1)) = 0.3
 
         [Header(Bloom or Emission)]
-        // Added the texture slot for the emission mask layout map
         [NoScaleOffset] _EmissionMap ("Emission Map (Glow Mask)", 2D) = "white" {}
         [HDR] _EmissionColor ("Emission Color (Bloom multiplier)", Color) = (0,0,0,0)
 
@@ -28,7 +27,7 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
         LOD 100
 
         // ----------------------------------------------------------------
-        // PASS 1: THE CORE OBJECT MESH
+        // PASS 1: CORE OBJECT MESH
         // ----------------------------------------------------------------
         Pass
         {
@@ -36,6 +35,7 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
             Tags { "LightMode"="UniversalForward" }
             Cull Back
             ZWrite On
+            ZTest LEqual
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -64,12 +64,10 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
 
             Texture2D _MainTex;
             SamplerState sampler_MainTex;
-            
-            // Added variables for the emission sampler register
             Texture2D _EmissionMap;
             SamplerState sampler_EmissionMap;
 
-            float4 _Color; // Safely mapped to your C# script target
+            float4 _Color; 
             float _DitherSize;
             float _LightThreshold;
             float _LightSmoothness;
@@ -90,9 +88,7 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
             half4 frag(Varyings input) : SV_Target
             {
                 half4 texColor = _MainTex.Sample(sampler_MainTex, input.uv);
-                half masterAlpha = texColor.a * _Color.a;
-
-                // Screen space pixel clumping logic
+                
                 float2 screenSpaceUV = (input.screenPos.xy / input.screenPos.w) * _ScreenParams.xy;
                 screenSpaceUV /= max(1.0, _DitherSize);
                 
@@ -104,9 +100,8 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
                 };
                 
                 uint index = (uint(screenSpaceUV.x) % 4) * 4 + (uint(screenSpaceUV.y) % 4);
-                clip(masterAlpha - ditherMatrix[index]);
+                clip((texColor.a * _Color.a) - ditherMatrix[index]);
 
-                // Apply lighting calculations normally
                 float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
                 Light mainLight = GetMainLight(shadowCoord);
 
@@ -115,20 +110,13 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
                 float halfLambert = NdotL * 0.5 + 0.5;
 
                 float toonLight = smoothstep(_LightThreshold - _LightSmoothness, _LightThreshold + _LightSmoothness, halfLambert);
-                float attenuation = mainLight.shadowAttenuation;
-                float finalLightStep = toonLight * attenuation;
+                float finalLightStep = toonLight * mainLight.shadowAttenuation;
 
                 float3 shadowColor = (texColor.rgb * _Color.rgb) * _ShadowIntensity;
                 float3 diffuseColor = lerp(shadowColor, (texColor.rgb * _Color.rgb), finalLightStep) * mainLight.color;
                 
-                // NEW: Sample the emission map and multiply it by your HDR color profile properties
                 float3 emitTex = _EmissionMap.Sample(sampler_EmissionMap, input.uv).rgb;
-                float3 finalEmission = emitTex * emitTex * _EmissionColor.rgb;
-
-                // Combine diffuse shading paths with localized emissive glow vectors
-                float3 finalColor = diffuseColor + finalEmission;
-
-                return half4(finalColor, 1.0);
+                return half4(diffuseColor + (emitTex * _EmissionColor.rgb), 1.0);
             }
             ENDHLSL
         }
@@ -139,9 +127,10 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
         Pass
         {
             Name "Outline"
-            Tags { "LightMode"="SRPDefaultUnlit" }
+            Tags { "LightMode"="UniversalForwardOnly" }
             Cull Front 
             ZWrite On
+            ZTest LEqual
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -162,14 +151,14 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
 
             float4 _OutlineColor;
             float _OutlineThickness;
-            float4 _Color; // Updated to match script target here as well
+            float4 _Color; 
             float _DitherSize;
 
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                
-                float3 positionVS = TransformWorldToView(TransformObjectToWorld(input.positionOS.xyz));
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 positionVS = TransformWorldToView(positionWS);
                 float3 normalVS = TransformWorldToViewDir(TransformObjectToWorldNormal(input.normalOS));
                 
                 normalVS.z = -0.1; 
@@ -204,6 +193,58 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
                 clip(_Color.a - ditherMatrix[index]);
 
                 return half4(_OutlineColor.rgb, 1.0);
+            }
+            ENDHLSL
+        }
+
+        // ----------------------------------------------------------------
+        // PASS 3: FORCED DEPTH ONLY PASS
+        // ----------------------------------------------------------------
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+
+            Cull Back
+            ZWrite On
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            struct Attributes
+            {
+                float4 positionOS   : POSITION;
+                float2 uv           : TEXCOORD0;
+            };
+
+            struct Varyings
+            {
+                float4 positionCS   : SV_POSITION;
+                float2 uv           : TEXCOORD0;
+            };
+
+            Texture2D _MainTex;
+            SamplerState sampler_MainTex;
+            float4 _Color;
+
+            Varyings vert(Attributes input)
+            {
+                Varyings output;
+                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.uv = input.uv;
+                return output;
+            }
+
+            half4 frag(Varyings input) : SV_Target
+            {
+                // FORCE COMPILER ACTION: Sampling the texture and clipping 
+                // forces URP to retain this pass instead of optimizing it away.
+                half4 c = _MainTex.Sample(sampler_MainTex, input.uv);
+                clip(c.a * _Color.a - 0.01);
+                return 0;
             }
             ENDHLSL
         }

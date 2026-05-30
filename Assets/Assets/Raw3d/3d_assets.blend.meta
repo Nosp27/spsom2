@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Pallette
-    second: {fileID: 2100000, guid: 296e66fe1208e4cbd9f7838c481da864, type: 2}
+    second: {fileID: 2100000, guid: ef789e364dfd84519a95e301e5b814aa, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

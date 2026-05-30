@@ -1,0 +1,18 @@
+{
+  "prefabPath": "RawShips/PrismShip",
+  "inputControlled": false,
+  "health": 400,
+  "eventLabels": {
+    "type": "enemy"
+  },
+  "weaponConfPath": "weapon_cannon",
+  "aiGraphPath": "AI/Enemy",
+  "mass": 350.0,
+  "maxSpeed": 43.0,
+  "acceleration": 2,
+  "deceleration": 4.0,
+  "rotationSpeed": 1.9,
+  "lateralDriftCompensation": 0.6,
+  "tiltAmount": 2.8,
+  "maxTiltAngle": 40.0
+}

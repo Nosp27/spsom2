@@ -137,7 +137,7 @@ Material:
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _OutlineThickness: 0.01
+    - _OutlineThickness: 0.019
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0

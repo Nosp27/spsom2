@@ -123,7 +123,7 @@ Shader "Custom/URPToonOutlineBloom_EmissionMap"
                 
                 // NEW: Sample the emission map and multiply it by your HDR color profile properties
                 float3 emitTex = _EmissionMap.Sample(sampler_EmissionMap, input.uv).rgb;
-                float3 finalEmission = emitTex * _EmissionColor.rgb;
+                float3 finalEmission = emitTex * emitTex * _EmissionColor.rgb;
 
                 // Combine diffuse shading paths with localized emissive glow vectors
                 float3 finalColor = diffuseColor + finalEmission;

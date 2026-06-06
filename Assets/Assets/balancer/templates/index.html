@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Balancer — spsom</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1><span>Game Balancer</span></h1>
+        <div class="subtitle">spsom — конфигурация и баланс</div>
+      </div>
+      <span id="status-badge" style="font-size:12px;color:var(--text-secondary)">загрузка...</span>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="weapons">Оружие</button>
+      <button class="tab-btn" data-tab="ships">Корабли</button>
+      <button class="tab-btn" data-tab="loot">Лут</button>
+      <button class="tab-btn" data-tab="upgrades">Апгрейды</button>
+    </div>
+
+    <div id="tab-weapons" class="tab-pane active"></div>
+    <div id="tab-ships" class="tab-pane" style="display:none"></div>
+    <div id="tab-loot" class="tab-pane" style="display:none"></div>
+    <div id="tab-upgrades" class="tab-pane" style="display:none"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CONFIG = {
+      weaponSections: [
+        { name: 'Основные', fields: [
+          { key: 'isBeam', label: 'Beam', type: 'boolean' },
+          { key: 'damage', label: 'DMG', type: 'number' },
+          { key: 'fireRpm', label: 'RPM', type: 'number' },
+          { key: 'projectileSpeed', label: 'Spd', type: 'number' },
+          { key: 'range', label: 'Range', type: 'number' },
+          { key: 'projectileResource', label: 'ProjRes', type: 'text' },
+        ]},
+        { name: 'Тепло', fields: [
+          { key: 'heatLimit', label: 'HeatCap', type: 'number' },
+          { key: 'heatCooldownRate', label: 'Cool', type: 'number' },
+        ]},
+        { name: 'Поведение', fields: [
+          { key: 'autoFire', label: 'Auto', type: 'boolean' },
+          { key: 'spreadAngle', label: 'Spread', type: 'number' },
+          { key: 'alternatingFire', label: 'Alt', type: 'boolean' },
+          { key: 'alternationDelay', label: 'AltDly', type: 'number' },
+          { key: 'homing', label: 'Homing', type: 'boolean' },
+        ]},
+        { name: 'Производные', derived: true, fields: [
+          { key: 'dps', label: 'DPS' },
+          { key: 'ttk100', label: 'TTK100' },
+          { key: 'overheatTime', label: 'Overheat' },
+          { key: 'burstDamage', label: 'BurstDMG' },
+          { key: 'travelTime', label: 'Travel' },
+        ]},
+      ],
+      shipSections: [
+        { name: 'Основные', fields: [
+          { key: 'prefabPath', label: 'Prefab', type: 'text' },
+          { key: 'inputControlled', label: 'Player', type: 'boolean' },
+          { key: 'health', label: 'HP', type: 'number' },
+          { key: 'weaponConfPath', label: 'Weapon', type: 'weaponSelect' },
+          { key: 'eventLabels.type', label: 'EvType', type: 'text' },
+          { key: 'viewRange', label: 'ViewRng', type: 'number' },
+          { key: 'viewAllRange', label: 'SeeAll', type: 'number' },
+          { key: 'viewAngle', label: 'FOV', type: 'number' },
+        ]},
+        { name: 'Движение', fields: [
+          { key: 'mass', label: 'Mass', type: 'number' },
+          { key: 'maxSpeed', label: 'Speed', type: 'number' },
+          { key: 'acceleration', label: 'Accel', type: 'number' },
+          { key: 'deceleration', label: 'Decel', type: 'number' },
+          { key: 'rotationSpeed', label: 'Rot', type: 'number' },
+          { key: 'lateralDriftCompensation', label: 'Drift', type: 'number' },
+          { key: 'drag', label: 'Drag', type: 'number' },
+          { key: 'tiltAmount', label: 'Tilt', type: 'number' },
+          { key: 'maxTiltAngle', label: 'TiltAng', type: 'number' },
+          { key: 'useAvoidance', label: 'Avoid', type: 'boolean' },
+          { key: 'navRadius', label: 'NavR', type: 'number' },
+          { key: 'reduceSpeed', label: 'Slow', type: 'boolean' },
+        ]},
+        { name: 'AI', fields: [
+          { key: 'aiGraphPath', label: 'Graph', type: 'text' },
+          { key: 'aiSpotRange', label: 'Spot', type: 'number' },
+          { key: 'aiSpotProjection', label: 'SProj', type: 'number' },
+          { key: 'aiLoseRange', label: 'Lose', type: 'number' },
+          { key: 'aiAttackRange', label: 'AtkRng', type: 'number' },
+        ]},
+        { name: 'Сонар', fields: [
+          { key: 'sonarWaves', label: 'Sonar', type: 'boolean' },
+          { key: 'sonarWaveResource', label: 'SRes', type: 'text' },
+          { key: 'sonarWavesInterval', label: 'SInt', type: 'number' },
+          { key: 'sonarWavesJitter', label: 'SJit', type: 'number' },
+          { key: 'sonarWaveRadius', label: 'SRad', type: 'number' },
+          { key: 'sonarWaveDuration', label: 'SDur', type: 'number' },
+          { key: 'sonarWaveHideDelay', label: 'SHide', type: 'number' },
+          { key: 'sonarWaveWidth', label: 'SW', type: 'number' },
+        ]},
+        { name: 'Шок.волна', fields: [
+          { key: 'useWavePush', label: 'Push', type: 'boolean' },
+          { key: 'shockPushDistance', label: 'PDist', type: 'number' },
+          { key: 'shockPushVelo', label: 'PVelo', type: 'number' },
+        ]},
+        { name: 'Лут', fields: [
+          { key: 'loot.exactItem', label: 'DropItem', type: 'text' },
+        ]},
+        { name: 'Производные', derived: true, fields: [
+          { key: 'weaponDps', label: 'W-DPS' },
+          { key: 'accelTime', label: 'AccelT' },
+          { key: 'agility', label: 'Agility' },
+          { key: 'combatPower', label: 'Power' },
+          { key: 'ehp', label: 'EHP' },
+        ]},
+      ],
+    };
+
+    const state = {
+      tab: 'weapons',
+      weapons: [],
+      ships: [],
+      loot: null,
+      upgrades: null,
+      weaponNames: [],
+      originals: {},   // 'weapon_cannon' -> { deep copy of data }
+      dirtyItems: new Map(), // 'weapon_cannon' -> Set of field keys, or simply 'weapon_cannon' -> true
+      hoverTd: null,
+      nextNewIdx: 0,
+    };
+
+    function getNested(obj, path) {
+      return path.split('.').reduce((acc, part) => (acc != null ? acc[part] : undefined), obj);
+    }
+    function setNested(obj, path, value) {
+      const parts = path.split('.');
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+      cur[parts[parts.length - 1]] = value;
+    }
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + type + ' show';
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...opts.headers },
+        ...opts,
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: res.statusText }));
+        throw new Error(err.error || res.statusText);
+      }
+      return res.json();
+    }
+
+    async function loadAll() {
+      document.getElementById('status-badge').textContent = 'загрузка...';
+      try {
+        const [weapons, ships, loot, upgrades] = await Promise.all([
+          api('/api/weapons'),
+          api('/api/ships'),
+          api('/api/loot'),
+          api('/api/upgrades'),
+        ]);
+        state.weapons = weapons;
+        state.ships = ships;
+        state.loot = loot;
+        state.upgrades = upgrades;
+        state.weaponNames = weapons.map(w => w.name);
+
+        storeOriginals();
+
+        document.getElementById('status-badge').textContent =
+          `${weapons.length} оружия, ${ships.length} кораблей`;
+
+        renderTab(state.tab);
+      } catch (e) {
+        document.getElementById('status-badge').textContent = 'ошибка';
+        showToast('Ошибка загрузки: ' + e.message, 'error');
+      }
+    }
+
+    function storeOriginals() {
+      state.originals = {};
+      state.dirtyItems = new Map();
+      state.weapons.forEach(w => { state.originals[w.name] = JSON.parse(JSON.stringify(w.data)); });
+      state.ships.forEach(s => { state.originals[s.name] = JSON.parse(JSON.stringify(s.data)); });
+    }
+
+    function isDirty(type, name) {
+      return state.dirtyItems.has(name);
+    }
+    function countChanges() {
+      return state.dirtyItems.size;
+    }
+
+    function getOriginal(type, name) {
+      return state.originals[name];
+    }
+
+    function getItems(type) {
+      return type === 'weapons' ? state.weapons : state.ships;
+    }
+
+    /* ── Tab rendering ── */
+
+    function renderTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+      const pane = document.getElementById('tab-' + tab);
+      pane.style.display = '';
+
+      if (tab === 'weapons') renderWeapons(pane);
+      else if (tab === 'ships') renderShips(pane);
+      else if (tab === 'loot') renderLoot(pane);
+      else if (tab === 'upgrades') renderUpgrades(pane);
+    }
+
+    function buildToolbar(extra) {
+      const changes = countChanges();
+      let h = '<div class="toolbar">';
+      h += extra || '';
+      h += '<span class="spacer"></span>';
+      h += `<span class="changes-badge" id="changes-badge" style="${changes ? '' : 'display:none'}">${changes} изменений</span>`;
+      h += `<button class="btn btn-success" id="btn-save-all" onclick="saveAll()" ${changes ? '' : 'disabled'}>💾 Save All</button>`;
+      h += `<button class="btn btn-ghost" id="btn-revert-all" onclick="revertAll()" ${changes ? '' : 'disabled'}>↺ Revert</button>`;
+      h += '</div>';
+      return h;
+    }
+
+    function updateToolbar() {
+      const changes = countChanges();
+      const badge = document.getElementById('changes-badge');
+      const saveBtn = document.getElementById('btn-save-all');
+      const revertBtn = document.getElementById('btn-revert-all');
+      if (badge) {
+        badge.textContent = changes + ' изменений';
+        badge.style.display = changes ? '' : 'none';
+      }
+      if (saveBtn) saveBtn.disabled = !changes;
+      if (revertBtn) revertBtn.disabled = !changes;
+    }
+
+    /* ── Weapons table ── */
+
+    function renderWeapons(pane) {
+      const sections = CONFIG.weaponSections;
+      let html = buildToolbar('<button class="btn btn-primary" onclick="addNew(\'weapons\')">+ Add Weapon</button>');
+      html += '<div class="table-wrap"><table id="weapons-table">';
+
+      html += '<thead>';
+      html += '<tr class="section-header"><th class="name-col">Name</th>';
+      sections.forEach(s => {
+        html += `<th colspan="${s.fields.length}" style="${s.derived ? 'color:var(--accent-yellow)' : ''}">${s.name}</th>`;
+      });
+      html += '<th class="actions" style="min-width:55px"></th></tr>';
+
+      html += '<tr><th class="name-col"></th>';
+      sections.forEach(s => {
+        s.fields.forEach(f => {
+          const cls = s.derived ? 'derived' : '';
+          html += `<th class="${cls}" style="font-size:10px">${f.label}</th>`;
+        });
+      });
+      html += '<th class="actions"></th></tr>';
+      html += '</thead><tbody>';
+
+      state.weapons.forEach((wpn, idx) => {
+        html += renderWeaponRow(wpn, idx);
+      });
+
+      html += '</tbody></table></div>';
+      pane.innerHTML = html;
+      updateToolbar();
+    }
+
+    function renderWeaponRow(wpn, idx) {
+      const sections = CONFIG.weaponSections;
+      const derived = wpn.derived;
+      const dirty = isDirty('weapons', wpn.name);
+
+      let html = `<tr data-type="weapons" data-name="${wpn.name}">`;
+      html += `<td class="name-col${dirty ? ' modified' : ''}">${wpn.name}</td>`;
+
+      sections.forEach(s => {
+        s.fields.forEach(f => {
+          if (s.derived) {
+            const val = derived ? derived[f.key] : null;
+            const disp = val != null ? val : '—';
+            const dVal = (typeof val === 'number' && isFinite(val)) ? val : '';
+            html += `<td class="derived" data-field="${f.key}" data-compare="number" data-value="${dVal}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><span>${disp}</span></td>`;
+          } else {
+            html += editableCell(f, wpn.data, 'weapons', wpn.name);
+          }
+        });
+      });
+
+      html += '<td class="actions">';
+      html += `<button class="btn btn-danger" onclick="deleteRow('weapons','${wpn.name}')" style="padding:2px 6px">✕</button>`;
+      html += '</td></tr>';
+      return html;
+    }
+
+    /* ── Ships table ── */
+
+    function renderShips(pane) {
+      const sections = CONFIG.shipSections.map(s => ({
+        ...s,
+        fields: s.fields.map(f => f.type === 'weaponSelect' ? { ...f, options: state.weaponNames } : f),
+      }));
+
+      let html = buildToolbar('<button class="btn btn-primary" onclick="addNew(\'ships\')">+ Add Ship</button>');
+      html += '<div class="table-wrap"><table id="ships-table">';
+
+      html += '<thead>';
+      html += '<tr class="section-header"><th class="name-col">Name</th>';
+      sections.forEach(s => {
+        html += `<th colspan="${s.fields.length}" style="${s.derived ? 'color:var(--accent-yellow)' : ''}">${s.name}</th>`;
+      });
+      html += '<th class="actions" style="min-width:55px"></th></tr>';
+
+      html += '<tr><th class="name-col"></th>';
+      sections.forEach(s => {
+        s.fields.forEach(f => {
+          const cls = s.derived ? 'derived' : '';
+          html += `<th class="${cls}" style="font-size:10px">${f.label}</th>`;
+        });
+      });
+      html += '<th class="actions"></th></tr>';
+      html += '</thead><tbody>';
+
+      state.ships.forEach((shp, idx) => {
+        html += renderShipRow(shp, idx, sections);
+      });
+
+      html += '</tbody></table></div>';
+      pane.innerHTML = html;
+      updateToolbar();
+    }
+
+    function renderShipRow(shp, idx, sections) {
+      const derived = shp.derived;
+      const dirty = isDirty('ships', shp.name);
+
+      let html = `<tr data-type="ships" data-name="${shp.name}">`;
+      html += `<td class="name-col${dirty ? ' modified' : ''}">${shp.name}</td>`;
+
+      sections.forEach(s => {
+        s.fields.forEach(f => {
+          if (s.derived) {
+            const val = derived ? derived[f.key] : null;
+            const disp = val != null ? val : '—';
+            const dVal = (typeof val === 'number' && isFinite(val)) ? val : '';
+            html += `<td class="derived" data-field="${f.key}" data-compare="number" data-value="${dVal}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><span>${disp}</span></td>`;
+          } else {
+            html += editableCell(f, shp.data, 'ships', shp.name);
+          }
+        });
+      });
+
+      html += '<td class="actions">';
+      html += `<button class="btn btn-danger" onclick="deleteRow('ships','${shp.name}')" style="padding:2px 6px">✕</button>`;
+      html += '</td></tr>';
+      return html;
+    }
+
+    /* ── Cell rendering ── */
+
+    function editableCell(field, data, type, name) {
+      const key = field.key;
+      const val = getNested(data, key);
+      const orig = getOriginal(type, name);
+      const origVal = orig ? getNested(orig, key) : undefined;
+      const isModified = orig !== undefined && String(val) !== String(origVal)
+        && !(val === null && origVal === undefined)
+        && !(val === undefined && origVal === null);
+      const cls = isModified ? ' modified' : '';
+      const cmp = (field.type === 'number') ? 'number' : 'off';
+
+      if (field.type === 'boolean') {
+        const checked = val ? 'checked' : '';
+        return `<td data-field="${key}" data-compare="off" class="${cls}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><input type="checkbox" ${checked} data-field="${key}" data-type="${type}" data-name="${name}" onchange="onCellChange(this)"></td>`;
+      }
+      if (field.type === 'number') {
+        const v = val != null ? val : '';
+        return `<td data-field="${key}" data-compare="number" class="${cls}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><input type="number" value="${v}" step="any" data-field="${key}" data-type="${type}" data-name="${name}" oninput="onCellChange(this)"></td>`;
+      }
+      if (field.type === 'weaponSelect' || field.options) {
+        const opts = field.options || [];
+        let s = `<td data-field="${key}" data-compare="off" class="${cls}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><select data-field="${key}" data-type="${type}" data-name="${name}" onchange="onCellChange(this)">`;
+        s += `<option value="">—</option>`;
+        opts.forEach(o => {
+          s += `<option value="${o}" ${String(val) === o ? 'selected' : ''}>${o}</option>`;
+        });
+        s += '</select></td>';
+        return s;
+      }
+      const v = val != null ? String(val).replace(/"/g,'&quot;') : '';
+      return `<td data-field="${key}" data-compare="off" class="${cls}" onmouseenter="onCellEnter(event)" onmouseleave="onCellLeave(event)"><input type="text" value="${v}" data-field="${key}" data-type="${type}" data-name="${name}" oninput="onCellChange(this)"></td>`;
+    }
+
+    /* ── Change tracking ── */
+
+    function getInputValue(input) {
+      if (input.type === 'checkbox') return input.checked;
+      if (input.type === 'number') return input.value === '' ? null : Number(input.value);
+      return input.value;
+    }
+
+    function deriveWeapon(data) {
+      const isBeam = data.isBeam || false;
+      const dmg = data.damage || 0;
+      const rpm = data.fireRpm || 0;
+      const spd = data.projectileSpeed || 0;
+      const rng = data.range || 0;
+      const hl = data.heatLimit || 0;
+      const hc = data.heatCooldownRate || 1;
+      const dps = isBeam ? dmg : dmg * rpm / 60;
+      const ttk = dps > 0 ? +(100 / dps).toFixed(2) : null;
+      const ot = hc > 0 && hl > 0 ? +(hl / hc).toFixed(2) : null;
+      return {
+        dps: +dps.toFixed(2),
+        ttk100: ttk,
+        overheatTime: ot,
+        burstDamage: ot ? Math.round(dps * ot) : null,
+        travelTime: spd > 0 && rng > 0 ? +(rng / spd).toFixed(2) : null,
+      };
+    }
+
+    function deriveShip(data, weaponsMap) {
+      const ms = data.maxSpeed || 0;
+      const acc = data.acceleration || 0;
+      const rs = data.rotationSpeed || 0;
+      const hp = data.health || 0;
+      const wpn = data.weaponConfPath || '';
+      const wdps = (weaponsMap && wpn in weaponsMap) ? weaponsMap[wpn] : null;
+      return {
+        weaponDps: wdps,
+        accelTime: acc > 0 && ms > 0 ? +(ms / acc).toFixed(2) : null,
+        agility: rs > 0 && ms > 0 ? +(rs * ms).toFixed(2) : null,
+        combatPower: (wdps != null && hp > 0) ? Math.round(hp * wdps) : null,
+        ehp: hp,
+      };
+    }
+
+    function rebuildWeaponsMap() {
+      const m = {};
+      state.weapons.forEach(w => { m[w.name] = (w.derived && w.derived.dps) || 0; });
+      return m;
+    }
+
+    function onCellChange(input) {
+      const td = input.closest('td');
+      const fieldKey = input.dataset.field;
+      const type = input.dataset.type;
+      const name = input.dataset.name;
+      if (!fieldKey || !type || !name) return;
+
+      const curVal = getInputValue(input);
+
+      const items = getItems(type);
+      const item = items.find(i => i.name === name);
+      if (item) {
+        setNested(item.data, fieldKey, curVal);
+        if (type === 'weapons') {
+          item.derived = deriveWeapon(item.data);
+          state.weaponNames = state.weapons.map(w => w.name);
+          const wm = rebuildWeaponsMap();
+          state.ships.forEach(s => { s.derived = deriveShip(s.data, wm); });
+        } else {
+          const wm = rebuildWeaponsMap();
+          item.derived = deriveShip(item.data, wm);
+        }
+      }
+
+      const orig = getOriginal(type, name);
+      const isNew = orig === undefined;
+      const origVal = orig !== undefined ? getNested(orig, fieldKey) : undefined;
+      const modified = isNew || (origVal !== undefined && String(curVal) !== String(origVal)
+        && !(curVal === null && origVal === undefined));
+
+      if (modified) {
+        state.dirtyItems.set(name, true);
+        td.classList.add('modified');
+      } else {
+        td.classList.remove('modified');
+        const row = td.closest('tr');
+        const anyModified = row.querySelector('td.modified');
+        if (!anyModified) {
+          state.dirtyItems.delete(name);
+        }
+      }
+      updateToolbar();
+    }
+
+    function readRowData(row) {
+      const data = {};
+      row.querySelectorAll('[data-field]').forEach(inp => {
+        const key = inp.dataset.field;
+        const val = getInputValue(inp);
+        setNested(data, key, val);
+      });
+      return data;
+    }
+
+    /* ── Save / Revert ── */
+
+    async function saveAll() {
+      const dirty = Array.from(state.dirtyItems.keys());
+      if (!dirty.length) return;
+
+      const btn = document.getElementById('btn-save-all');
+      if (btn) btn.disabled = true;
+      document.getElementById('status-badge').textContent = 'сохранение...';
+
+      let success = [];
+      let errors = [];
+
+      for (const name of dirty) {
+        let type = 'weapons';
+        const row = document.querySelector(`tr[data-name="${name}"]`);
+        if (!row) continue;
+        type = row.dataset.type;
+        const data = readRowData(row);
+
+        const isNew = !state.originals[name];
+        try {
+          if (isNew) {
+            data.name = name;
+            const result = await api(`/api/${type}`, {
+              method: 'POST',
+              body: JSON.stringify({ name, ...data }),
+            });
+            const items = getItems(type);
+            const idx = items.findIndex(i => i.name === name);
+            if (idx >= 0) items[idx] = result;
+            state.originals[name] = JSON.parse(JSON.stringify(data));
+            success.push(name);
+          } else {
+            const result = await api(`/api/${type}/${name}`, {
+              method: 'PUT',
+              body: JSON.stringify({ name, ...data }),
+            });
+            const items = getItems(type);
+            const idx = items.findIndex(i => i.name === name);
+            if (idx >= 0) items[idx] = result;
+            state.originals[name] = JSON.parse(JSON.stringify(data));
+            success.push(name);
+          }
+        } catch (e) {
+          errors.push(name + ': ' + e.message);
+        }
+      }
+
+      state.dirtyItems.clear();
+      if (errors.length) {
+        showToast('Ошибки: ' + errors.join('; '), 'error');
+      } else {
+        showToast(`Сохранено: ${success.length} элементов`);
+      }
+      state.weaponNames = state.weapons.map(w => w.name);
+      renderTab(state.tab);
+      document.getElementById('status-badge').textContent =
+        `${state.weapons.length} оружия, ${state.ships.length} кораблей`;
+    }
+
+    function revertAll() {
+      const dirty = Array.from(state.dirtyItems.keys());
+      if (!dirty.length) return;
+      if (!confirm(`Отменить ${dirty.length} изменений?`)) return;
+
+      for (const name of dirty) {
+        if (state.originals[name]) {
+          const items = state.weapons.find(w => w.name === name) ? state.weapons : state.ships;
+          const item = items.find(i => i.name === name);
+          if (item) {
+            item.data = JSON.parse(JSON.stringify(state.originals[name]));
+          }
+        } else {
+          state.weapons = state.weapons.filter(i => i.name !== name);
+          state.ships = state.ships.filter(i => i.name !== name);
+        }
+      }
+      state.dirtyItems.clear();
+      if (state.weaponNames.length !== state.weapons.length) {
+        state.weaponNames = state.weapons.map(w => w.name);
+      }
+      renderTab(state.tab);
+      showToast('Изменения отменены');
+    }
+
+    /* ── Hover comparison ── */
+
+    function getCellNumericValue(td) {
+      if (td.classList.contains('derived')) {
+        const v = td.dataset.value;
+        if (v === '' || v === undefined) return NaN;
+        return Number(v);
+      }
+      const input = td.querySelector('input, select');
+      if (!input) return NaN;
+      if (input.type === 'number') {
+        return input.value === '' ? NaN : Number(input.value);
+      }
+      return Number(input.value);
+    }
+
+    function onCellEnter(e) {
+      const td = e.currentTarget;
+      const table = td.closest('table');
+      if (!table) return;
+      const refRow = td.closest('tr');
+      if (!refRow) return;
+
+      state.hoverTd = td;
+
+      const refValues = {};
+      refRow.querySelectorAll('td[data-compare="number"]').forEach(refTd => {
+        const fk = refTd.dataset.field;
+        if (fk) refValues[fk] = getCellNumericValue(refTd);
+      });
+
+      if (!Object.keys(refValues).length) return;
+
+      table.querySelectorAll('tbody tr').forEach(otherRow => {
+        if (otherRow === refRow) return;
+
+        otherRow.querySelectorAll('td[data-compare="number"]').forEach(otherTd => {
+          const fk = otherTd.dataset.field;
+          if (!fk || !(fk in refValues)) return;
+          const rv = refValues[fk];
+          const ov = getCellNumericValue(otherTd);
+          if (isNaN(rv) || isNaN(ov)) return;
+
+          if (ov > rv) {
+            otherTd.classList.add('hl-higher');
+          } else if (ov < rv) {
+            otherTd.classList.add('hl-lower');
+          }
+        });
+      });
+    }
+
+    function onCellLeave(e) {
+      const td = e.currentTarget;
+      const table = td.closest('table');
+      if (!table) return;
+
+      table.querySelectorAll('.hl-higher, .hl-lower').forEach(el => {
+        el.classList.remove('hl-higher', 'hl-lower');
+      });
+      state.hoverTd = null;
+    }
+
+    /* ── CRUD ── */
+
+    async function deleteRow(type, name) {
+      if (!confirm(`Удалить ${name}?`)) return;
+      try {
+        await api(`/api/${type}/${name}`, { method: 'DELETE' });
+        if (type === 'weapons') {
+          state.weapons = state.weapons.filter(i => i.name !== name);
+          state.weaponNames = state.weapons.map(w => w.name);
+        } else {
+          state.ships = state.ships.filter(i => i.name !== name);
+        }
+        delete state.originals[name];
+        state.dirtyItems.delete(name);
+        showToast(`Удалено: ${name}`);
+        renderTab(state.tab);
+      } catch (e) {
+        showToast('Ошибка: ' + e.message, 'error');
+      }
+    }
+
+    function addNew(type) {
+      const emptyData = type === 'weapons'
+        ? { isBeam: false, damage: 1, projectileResource: 'Projectiles/SimpleProjectile', fireRpm: 400, projectileSpeed: 40, range: 120, heatLimit: 200, heatCooldownRate: 60, autoFire: false, spreadAngle: 7, alternatingFire: true, alternationDelay: 0.1, homing: false }
+        : { prefabPath: '', inputControlled: false, health: 100, viewRange: 100, viewAllRange: 15, viewAngle: 90, eventLabels: { type: 'new', size: '', upgradeResource: '' }, weaponConfPath: '', mass: 300, maxSpeed: 12, acceleration: 1, deceleration: 2, rotationSpeed: 2, lateralDriftCompensation: 0.6, drag: 1, tiltAmount: 1.5, maxTiltAngle: 30, useAvoidance: true, navRadius: 3, reduceSpeed: false, aiGraphPath: '', aiSpotRange: 50, aiSpotProjection: 0.2, aiLoseRange: 100, aiAttackRange: 30, sonarWaves: true, sonarWaveResource: 'UIs/SonarWave', sonarWavesInterval: 5, sonarWavesJitter: 3, sonarWaveRadius: 17, sonarWaveDuration: 1.2, sonarWaveHideDelay: 3, sonarWaveWidth: 3, useWavePush: true, shockPushDistance: 8, shockPushVelo: 10.5, loot: null };
+
+      const prefix = type === 'weapons' ? 'weapon_' : 'ship_';
+      const baseName = prefix + 'new';
+      let name = baseName;
+      let n = state.nextNewIdx || 1;
+      const items = getItems(type);
+      while (items.find(i => i.name === name)) {
+        name = baseName + '_' + (n++);
+      }
+      state.nextNewIdx = n;
+
+      const mock = { name, data: JSON.parse(JSON.stringify(emptyData)), derived: {} };
+      items.push(mock);
+      state.dirtyItems.set(name, true);
+      renderTab(state.tab);
+
+      setTimeout(() => {
+        const firstInput = document.querySelector(`tr[data-name="${name}"] input, tr[data-name="${name}"] select`);
+        if (firstInput) firstInput.focus();
+      }, 50);
+    }
+
+    /* ── Loot tab ── */
+
+    function renderLoot(pane) {
+      const loot = state.loot;
+      if (!Array.isArray(loot)) {
+        pane.innerHTML = '<p style="color:var(--text-secondary);padding:20px">Нет конфигурации лута</p>';
+        return;
+      }
+
+      let html = '<div class="toolbar">';
+      html += '<button class="btn btn-primary" onclick="saveLoot()">Сохранить лут</button>';
+      html += '<button class="btn btn-ghost" onclick="addLootCategory()">+ Категория</button>';
+      html += '</div>';
+
+      html += '<div id="loot-editor">';
+      loot.forEach((cat, ci) => {
+        html += `<div class="editor-section" data-loot-idx="${ci}">`;
+        html += `<div style="display:flex;justify-content:space-between;align-items:center">`;
+        html += `<h3>Категория: <input type="text" class="loot-cat-name" value="${cat.category || cat.name || ''}" style="background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-primary);padding:4px 8px;border-radius:4px;font-size:14px"></h3>`;
+        html += `<button class="btn btn-danger" onclick="removeLootCategory(${ci})">Удалить</button>`;
+        html += `</div>`;
+        html += `<div style="margin-top:8px">`;
+        (cat.possibleDrops || []).forEach((drop, di) => {
+          html += `<div class="field-row" data-cat="${ci}" data-drop="${di}">`;
+          html += `<label>Item:</label> <input type="text" class="loot-drop-item" value="${drop.item || ''}">`;
+          html += `<label>Weight:</label> <input type="number" class="loot-drop-weight" value="${drop.weight || 0}" step="0.1" style="width:80px">`;
+          html += `<button class="btn btn-danger" onclick="removeLootDrop(${ci},${di})" style="padding:2px 8px;font-size:11px">✕</button>`;
+          html += `</div>`;
+        });
+        html += `<button class="btn btn-ghost" onclick="addLootDrop(${ci})" style="margin-top:4px;font-size:12px">+ Drop</button>`;
+        html += `</div></div>`;
+      });
+      html += '</div>';
+      pane.innerHTML = html;
+    }
+
+    function collectLootData() {
+      const cats = [];
+      document.querySelectorAll('.editor-section[data-loot-idx]').forEach(el => {
+        const nameInput = el.querySelector('.loot-cat-name');
+        if (!nameInput) return;
+        const name = nameInput.value.trim();
+        if (!name) return;
+        const drops = [];
+        el.querySelectorAll('.field-row[data-cat]').forEach(row => {
+          const item = row.querySelector('.loot-drop-item')?.value?.trim();
+          const weight = parseFloat(row.querySelector('.loot-drop-weight')?.value) || 0;
+          if (item) drops.push({ item, weight });
+        });
+        cats.push({ category: name, possibleDrops: drops });
+      });
+      return cats;
+    }
+
+    async function saveLoot() {
+      const data = collectLootData();
+      try {
+        await api('/api/loot', { method: 'PUT', body: JSON.stringify(data) });
+        state.loot = data;
+        showToast('Лут сохранён');
+      } catch (e) {
+        showToast('Ошибка: ' + e.message, 'error');
+      }
+    }
+
+    function addLootCategory() {
+      state.loot.push({ category: 'new_category', possibleDrops: [{ item: 'new_item', weight: 1 }] });
+      renderLoot(document.getElementById('tab-loot'));
+    }
+    function removeLootCategory(idx) {
+      state.loot.splice(idx, 1);
+      renderLoot(document.getElementById('tab-loot'));
+    }
+    function addLootDrop(catIdx) {
+      const cat = state.loot[catIdx];
+      if (cat) {
+        if (!cat.possibleDrops) cat.possibleDrops = [];
+        cat.possibleDrops.push({ item: '', weight: 1 });
+        renderLoot(document.getElementById('tab-loot'));
+      }
+    }
+    function removeLootDrop(catIdx, dropIdx) {
+      const cat = state.loot[catIdx];
+      if (cat && cat.possibleDrops) cat.possibleDrops.splice(dropIdx, 1);
+      renderLoot(document.getElementById('tab-loot'));
+    }
+
+    /* ── Upgrades tab ── */
+
+    function renderUpgrades(pane) {
+      const upgrades = state.upgrades;
+      if (!Array.isArray(upgrades)) {
+        pane.innerHTML = '<p style="color:var(--text-secondary);padding:20px">Нет конфигурации апгрейдов</p>';
+        return;
+      }
+
+      let html = '<div class="toolbar">';
+      html += '<button class="btn btn-primary" onclick="saveUpgrades()">Сохранить апгрейды</button>';
+      html += '<button class="btn btn-ghost" onclick="addUpgrade()">+ Апгрейд</button>';
+      html += '</div>';
+
+      upgrades.forEach((upg, ui) => {
+        html += `<div class="editor-section" data-upg-idx="${ui}">`;
+        html += `<div class="field-row"><label>Name:</label><input type="text" class="upg-name" value="${(upg.name || '').replace(/"/g,'&quot;')}" style="flex:1"></div>`;
+        html += `<div class="field-row"><label>Desc:</label><textarea class="upg-desc" style="flex:1">${(upg.description || '').replace(/"/g,'&quot;')}</textarea></div>`;
+        html += `<div class="field-row"><label>Effects:</label></div>`;
+        (upg.effects || []).forEach((eff, ei) => {
+          html += `<div class="field-row" style="padding-left:100px">`;
+          html += `<label>field:</label><input type="text" class="upg-eff-field" value="${eff.field || ''}" style="width:120px">`;
+          html += `<label>add:</label><input type="number" class="upg-eff-add" value="${eff.add || 0}" style="width:80px">`;
+          html += `<button class="btn btn-danger" onclick="removeUpgradeEffect(${ui},${ei})" style="padding:2px 8px;font-size:11px">✕</button>`;
+          html += `</div>`;
+        });
+        html += `<button class="btn btn-ghost" onclick="addUpgradeEffect(${ui})" style="margin-left:100px;font-size:12px">+ Effect</button>`;
+        html += `<div style="margin-top:8px"><button class="btn btn-danger" onclick="removeUpgrade(${ui})" style="font-size:12px">Удалить апгрейд</button></div>`;
+        html += '</div>';
+      });
+      pane.innerHTML = html;
+    }
+
+    function collectUpgradeData() {
+      const upgrades = [];
+      document.querySelectorAll('.editor-section[data-upg-idx]').forEach(el => {
+        const name = el.querySelector('.upg-name')?.value?.trim() || '';
+        const desc = el.querySelector('.upg-desc')?.value?.trim() || '';
+        const effects = [];
+        el.querySelectorAll('.upg-eff-field').forEach((fld, i) => {
+          const field = fld.value?.trim();
+          const addInputs = el.querySelectorAll('.upg-eff-add');
+          const add = parseFloat(addInputs[i]?.value) || 0;
+          if (field) effects.push({ field, add });
+        });
+        if (name) upgrades.push({ name, description: desc, effects });
+      });
+      return upgrades;
+    }
+
+    async function saveUpgrades() {
+      const data = collectUpgradeData();
+      try {
+        await api('/api/upgrades', { method: 'PUT', body: JSON.stringify(data) });
+        state.upgrades = data;
+        showToast('Апгрейды сохранены');
+      } catch (e) {
+        showToast('Ошибка: ' + e.message, 'error');
+      }
+    }
+
+    function addUpgrade() {
+      state.upgrades.push({ name: 'Новый апгрейд', description: '', effects: [{ field: 'health', add: 10 }] });
+      renderUpgrades(document.getElementById('tab-upgrades'));
+    }
+    function removeUpgrade(idx) {
+      state.upgrades.splice(idx, 1);
+      renderUpgrades(document.getElementById('tab-upgrades'));
+    }
+    function addUpgradeEffect(idx) {
+      if (!state.upgrades[idx].effects) state.upgrades[idx].effects = [];
+      state.upgrades[idx].effects.push({ field: '', add: 0 });
+      renderUpgrades(document.getElementById('tab-upgrades'));
+    }
+    function removeUpgradeEffect(idx, ei) {
+      state.upgrades[idx].effects.splice(ei, 1);
+      renderUpgrades(document.getElementById('tab-upgrades'));
+    }
+
+    /* ── Init ── */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (btn) renderTab(btn.dataset.tab);
+      });
+      loadAll();
+    });
+  </script>
+</body>
+</html>

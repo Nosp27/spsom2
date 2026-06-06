@@ -16,7 +16,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3001
+  m_CustomRenderQueue: 2950
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -82,8 +82,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.03
-    - Vector1_c876e6d03818445db3f2e66a2ca650fe: 1
+    - Vector1_82eef15147c44170ba54d3f6f8d4791e: 0.1
+    - Vector1_c876e6d03818445db3f2e66a2ca650fe: 0.5
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
@@ -107,7 +107,7 @@ Material:
     - _NoiseScale: 2000
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _QueueControl: 1
+    - _QueueControl: 0
     - _QueueOffset: -50
     - _ReceiveShadows: 1
     - _Smoothness: 0.5

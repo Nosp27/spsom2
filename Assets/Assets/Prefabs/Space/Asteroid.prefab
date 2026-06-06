@@ -79,9 +79,8 @@ MonoBehaviour:
   initialHealth: 100
   currentHealth: 100
   deathEffectInstance: {fileID: 0}
-  dmgEffect: {fileID: 0}
   deathEffectDuration: 0.3
-  onHealthChanged:
+  onHit:
     m_PersistentCalls:
       m_Calls: []
   onKilled:
@@ -142,7 +141,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ef789e364dfd84519a95e301e5b814aa, type: 2}
+  - {fileID: 2100000, guid: 296e66fe1208e4cbd9f7838c481da864, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
